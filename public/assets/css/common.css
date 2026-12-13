@@ -63,7 +63,7 @@ input, button, select, textarea {
   align-items: center;
   justify-content: center;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.1px;
   padding: 0 54px;
   border-bottom: 1px solid rgba(36, 31, 12, 0.06);
@@ -251,7 +251,7 @@ input, button, select, textarea {
   background: var(--primary);
   color: #ffffff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -401,7 +401,7 @@ input, button, select, textarea {
 }
 .nss-title {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink);
 }
 .nss-close {
