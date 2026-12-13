@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Complete Payment | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 12px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pay-top-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .pt-lbl { font-size: 12px; color: var(--muted); }
+    .pt-amt { font-size: 28px; font-weight: 800; color: var(--primary); margin: 4px 0 8px; }
+    .pt-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-color-grey);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .qr-box {
+      width: 210px;
+      height: 210px;
+      margin: 8px auto 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(196, 2, 51, 0.2);
+      padding: 8px;
+      background: #fff;
+    }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .btn-save {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-color3);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .copy-pill {
+      background: var(--bg-color-grey);
+      color: var(--primary);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upi-apps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .upi-app-btn {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 6px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .upi-app-btn img { width: 28px; height: 28px; object-fit: contain; }
+
+    .utr-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" style="padding-bottom:24px;">
+    <div class="top-header">
+      <a class="back-btn" href="/app/recharge"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Complete Payment</span>
+    </div>
+
+    <div class="wrap">
+      <div class="pay-top-card">
+        <div class="pt-lbl">Payable Amount</div>
+        <div class="pt-amt" id="payAmount">₹0.00</div>
+        <div class="pt-timer"><i class="fa-regular fa-clock"></i> Expires in <span id="payTimer">00:10:00</span></div>
+      </div>
+
+      <div class="qr-card">
+        <div style="font-size:13px;font-weight:700;color:var(--ink);">Scan QR Code with any UPI App</div>
+        <div class="qr-box"><img id="qrImg" src="" alt="UPI QR" /></div>
+        <a id="saveQrBtn" class="btn-save" download="nova_upi_qr.png" href="#">
+          <i class="fa-solid fa-download"></i> Save QR Code
+        </a>
+      </div>
+
+      <div class="upi-apps">
+        <a id="btnPhonePe" class="upi-app-btn" href="#"><img src="/assets/icons/upi-phonepe.png" alt="PhonePe" /><span>PhonePe</span></a>
+        <a id="btnGPay" class="upi-app-btn" href="#"><img src="/assets/icons/upi-gpay.png" alt="GPay" /><span>GPay</span></a>
+        <a id="btnPaytm" class="upi-app-btn" href="#"><img src="/assets/icons/upi-paytm.png" alt="Paytm" /><span>Paytm</span></a>
+        <a id="btnMore" class="upi-app-btn" href="#"><img src="/assets/icons/upi-more.png" alt="More" /><span>UPI App</span></a>
+      </div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <span style="color:var(--muted);">Amount</span>
+          <div><strong id="amtRawVal">0</strong> <button type="button" class="copy-pill" onclick="copyField('amtRawVal')">Copy</button></div>
+        </div>
+        <div class="info-row">
+          <span style="color:var(--muted);">UPI ID</span>
+          <div><strong id="upiIdVal">---</strong> <button type="button" class="copy-pill" onclick="copyField('upiIdVal')">Copy</button></div>
+        </div>
+        <div class="info-row">
+          <span style="color:var(--muted);">Remark</span>
+          <div><strong id="remarkVal">---</strong> <button type="button" class="copy-pill" onclick="copyField('remarkVal')">Copy</button></div>
+        </div>
+      </div>
+
+      <form class="utr-card" id="utrForm">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">Enter 12-Digit UTR / Reference Number</div>
+        <div class="lg-input-box" style="margin-bottom:12px;">
+          <input type="text" id="utrInput" placeholder="Enter 12-digit UTR number" required />
+        </div>
+        <button type="submit" class="lg-btn-primary" id="submitUtrBtn">Submit UTR</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    const orderId = new URLSearchParams(window.location.search).get('order_id');
+    let expiresAtMs = Date.now() + 10 * 60 * 1000;
+    let timerInterval = null;
+    let upiQuery = '';
+
+    function copyField(id) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt).then(() => Gritzo.toast('Copied: ' + txt)).catch(() => Gritzo.toast(txt));
+    }
+
+    function tickTimer() {
+      const diff = Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000));
+      const m = String(Math.floor(diff / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      document.getElementById('payTimer').textContent = `00:${m}:${s}`;
+      if (diff <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('submitUtrBtn').disabled = true;
+        document.getElementById('submitUtrBtn').textContent = 'Expired';
+      }
+    }
+
+    (async () => {
+      const res = await Gritzo.api('/api/pay/' + encodeURIComponent(orderId));
+      if (!res.ok) {
+        Gritzo.toast(res.error || 'Order not found');
+        setTimeout(() => { window.location.href = '/app/recharge'; }, 1500);
+        return;
+      }
+      document.getElementById('payAmount').textContent = Gritzo.formatINR(res.order.amount);
+      document.getElementById('amtRawVal').textContent = res.order.amount;
+      document.getElementById('upiIdVal').textContent = res.upi_id;
+      document.getElementById('remarkVal').textContent = 'GRZ' + res.order.id;
+
+      upiQuery = `pa=${encodeURIComponent(res.upi_id)}&pn=${encodeURIComponent(res.upi_name || 'NOVA Pay')}&am=${res.order.amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('GRZ' + res.order.id)}`;
+
+      document.getElementById('btnPhonePe').href = 'phonepe://pay?' + upiQuery;
+      document.getElementById('btnGPay').href = 'tez://upi/pay?' + upiQuery;
+      document.getElementById('btnPaytm').href = 'paytmmp://pay?' + upiQuery;
+      document.getElementById('btnMore').href = 'upi://pay?' + upiQuery;
+
+      const qrSrc = res.custom_qr_image ? res.custom_qr_image : `/api/pay/qr/${res.order.id}`;
+      document.getElementById('qrImg').src = qrSrc;
+      document.getElementById('saveQrBtn').href = qrSrc;
+
+      if (res.order.utr_ref) {
+        document.getElementById('utrInput').value = res.order.utr_ref;
+      }
+
+      expiresAtMs = res.expires_at_ms || (Date.now() + 10 * 60 * 1000);
+      tickTimer();
+      timerInterval = setInterval(tickTimer, 1000);
+    })();
+
+    document.getElementById('utrForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitUtrBtn');
+      btn.disabled = true;
+      try {
+        const res = await Gritzo.api(`/api/pay/${encodeURIComponent(orderId)}/utr`, {
+          method: 'POST',
+          body: JSON.stringify({ utr_ref: document.getElementById('utrInput').value.trim() }),
+        });
+        Gritzo.toast(res.message || res.error, 2600);
+        if (res.ok) {
+          setTimeout(() => { window.location.href = res.redirect || '/app/profit?tab=recharge'; }, 1200);
+        } else {
+          btn.disabled = false;
+        }
+      } catch {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

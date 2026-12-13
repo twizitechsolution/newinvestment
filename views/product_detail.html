@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Product Details | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .app-shell { padding-bottom: 84px; }
+    .hero-box {
+      width: 100%;
+      height: 280px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-wrap {
+      padding: 0 12px 18px;
+      position: relative;
+    }
+    .product-info-card {
+      background: #ffffff;
+      border-radius: 12px;
+      margin-top: -26px;
+      padding: 54px 14px 16px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+    .circle-badge {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--bg-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .circle-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pi-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .pi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+      font-size: 13.5px;
+    }
+    .pi-row:last-of-type { border-bottom: none; }
+    .pi-row span { color: var(--muted-dark); }
+    .pi-row strong { color: var(--ink); font-weight: 700; }
+    .pi-row strong.crimson { color: var(--primary); font-size: 15px; }
+
+    .prog-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: #efeae0;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .explain-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-top: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .explain-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .explain-card p {
+      font-size: 13px;
+      color: var(--muted-dark);
+      line-height: 1.65;
+    }
+
+    .buy-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: var(--bg-color);
+      border-top: 1px solid rgba(36, 31, 12, 0.08);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 99;
+    }
+    .buy-bar-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .buy-bar-btn {
+      width: 124px;
+      height: 36px;
+      border-radius: 6px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Sheet */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+    }
+    .sheet-overlay.open { display: flex; }
+    .buy-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .bs-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.08);
+      position: relative;
+    }
+    .bs-thumb {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(196, 2, 51, 0.2);
+      flex-shrink: 0;
+    }
+    .bs-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .bs-rows {
+      padding: 14px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .bs-row { display: flex; justify-content: space-between; align-items: center; }
+    .bs-row span { color: var(--muted-dark); }
+    .bs-row strong { color: var(--ink); font-weight: 600; }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: none;
+      background: #e4decd;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-val {
+      min-width: 32px;
+      height: 28px;
+      border-radius: 4px;
+      background: #f5f2ea;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="javascript:history.back()"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Product Details</span>
+    </div>
+
+    <div class="hero-box">
+      <img id="heroImg" src="/assets/ref/products/p1.png" alt="Plan" />
+    </div>
+
+    <div class="detail-wrap">
+      <div class="product-info-card">
+        <div class="circle-badge"><img id="badgeImg" src="/assets/ref/products/p1.png" alt="Thumb" /></div>
+        <div class="pi-title" id="planTitle">Loading...</div>
+        <div class="pi-row"><span>Purchase Price</span><strong class="crimson" id="planPrice">₹0.00</strong></div>
+        <div class="pi-row"><span>Daily Income</span><strong id="planDaily" style="color:var(--success-dark);">₹0.00</strong></div>
+        <div class="pi-row"><span>Working Time</span><strong id="planCycle">0 DAYS</strong></div>
+        <div class="pi-row"><span>Total Income</span><strong id="planTotal">₹0.00</strong></div>
+
+        <div class="prog-wrap">
+          <div class="prog-head">
+            <span style="color:var(--muted-dark);">Sales Progress</span>
+            <strong style="color:var(--primary);" id="planProgTxt">89.88%</strong>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="planProgBar" style="width:89%"></div></div>
+        </div>
+      </div>
+
+      <div class="explain-card">
+        <h3>Product Explanation</h3>
+        <p>
+          Daily income is settled automatically every 24 hours into your withdrawable balance. Principal and daily profits are transparently tracked in your Bills &amp; Records section. Amount is deducted from your recharge wallet upon confirmation.
+        </p>
+      </div>
+    </div>
+
+    <div class="buy-bar">
+      <div class="buy-bar-price" id="barPrice">₹0.00</div>
+      <button type="button" class="buy-bar-btn" onclick="openBuySheet()">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet -->
+  <div class="sheet-overlay" id="buyModal">
+    <form class="buy-sheet" id="buyPlanForm">
+      <input type="hidden" id="buyProductId" />
+      <div class="bs-head">
+        <img class="bs-thumb" id="bsThumb" src="/assets/ref/products/p1.png" alt="Plan" />
+        <div>
+          <div style="font-size:21px;font-weight:700;color:var(--primary);" id="bsPrice">₹0.00</div>
+          <div style="font-size:11.5px;color:var(--muted);margin:2px 0 6px;">Purchase quantity: <span id="bsQtyTop">1</span></div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);" id="bsTitle">Plan</div>
+        </div>
+        <button type="button" class="bs-close" onclick="closeBuySheet()">&times;</button>
+      </div>
+      <div class="bs-rows">
+        <div class="bs-row"><span>Profit Ratio</span><strong id="bsRatio">0.00% (Daily)</strong></div>
+        <div class="bs-row"><span>Revenue Cycle</span><strong id="bsCycle">0 DAYS</strong></div>
+        <div class="bs-row"><span>Daily Income</span><strong id="bsDaily">₹0.00</strong></div>
+        <div class="bs-row">
+          <span>Purchase Quantity</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" onclick="changeQty(-1)">&minus;</button>
+            <span class="qty-val" id="bsQtyVal">1</span>
+            <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="lg-btn-primary" id="confirmBuyBtn" style="border-radius:22px;height:45px;">Sure</button>
+    </form>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    const planId = parseInt(new URLSearchParams(window.location.search).get('id') || '0', 10);
+    let currentPlan = null;
+
+    let buyQty = 1;
+
+    function updateSheetQtyUI() {
+      if (!currentPlan) return;
+      document.getElementById('bsQtyTop').textContent = buyQty;
+      document.getElementById('bsQtyVal').textContent = buyQty;
+      document.getElementById('bsPrice').textContent = Gritzo.formatINR(currentPlan.price * buyQty);
+      document.getElementById('bsDaily').textContent = Gritzo.formatINR(currentPlan.daily_income * buyQty);
+    }
+
+    function changeQty(delta) {
+      buyQty = Math.min(10, Math.max(1, buyQty + delta));
+      updateSheetQtyUI();
+    }
+
+    function renderPlan(plans) {
+      const idx = plans.findIndex((p) => p.id === planId);
+      currentPlan = idx >= 0 ? plans[idx] : plans[0];
+      if (!currentPlan) return;
+      const thumb = currentPlan.image_url || '/img/nova-p1.jpg';
+      const pct = Math.min(96, 78 + ((currentPlan.id * 7) % 19));
+      const ratio = currentPlan.price > 0 ? ((currentPlan.daily_income / currentPlan.price) * 100).toFixed(2) : '0.00';
+
+      document.getElementById('heroImg').src = thumb;
+      document.getElementById('badgeImg').src = thumb;
+      document.getElementById('bsThumb').src = thumb;
+      document.getElementById('planTitle').textContent = currentPlan.title;
+      document.getElementById('planPrice').textContent = Gritzo.formatINR(currentPlan.price);
+      document.getElementById('barPrice').textContent = Gritzo.formatINR(currentPlan.price);
+      document.getElementById('planDaily').textContent = Gritzo.formatINR(currentPlan.daily_income);
+      document.getElementById('planCycle').textContent = `${currentPlan.cycle_days} DAYS`;
+      document.getElementById('planTotal').textContent = Gritzo.formatINR(currentPlan.total_income);
+      document.getElementById('planProgTxt').textContent = `${pct}.88%`;
+      document.getElementById('planProgBar').style.width = `${pct}%`;
+
+      document.getElementById('buyProductId').value = currentPlan.id;
+      document.getElementById('bsTitle').textContent = currentPlan.title;
+      document.getElementById('bsRatio').textContent = `${ratio}% (Daily)`;
+      document.getElementById('bsCycle').textContent = `${currentPlan.cycle_days} DAYS`;
+      buyQty = 1;
+      updateSheetQtyUI();
+    }
+
+    function openBuySheet() {
+      if (!currentPlan) return;
+      buyQty = 1;
+      updateSheetQtyUI();
+      document.getElementById('buyModal').classList.add('open');
+    }
+    function closeBuySheet() {
+      document.getElementById('buyModal').classList.remove('open');
+    }
+    document.getElementById('buyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'buyModal') closeBuySheet();
+    });
+
+    document.getElementById('buyPlanForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('confirmBuyBtn');
+      btn.disabled = true;
+      Gritzo.showLoader();
+      try {
+        let lastRes = null;
+        for (let i = 0; i < buyQty; i++) {
+          lastRes = await Gritzo.api('/api/plans/buy', {
+            method: 'POST',
+            body: JSON.stringify({ product_id: document.getElementById('buyProductId').value }),
+          });
+          if (!lastRes.ok) break;
+        }
+        Gritzo.hideLoader();
+        if (!lastRes || !lastRes.ok) {
+          Gritzo.toast(lastRes?.error || 'Purchase failed', 2600);
+        } else {
+          Gritzo.toast(lastRes.message || 'Success');
+          closeBuySheet();
+          Gritzo.navigate('/app/purchase');
+        }
+      } finally {
+        Gritzo.hideLoader();
+        btn.disabled = false;
+      }
+    });
+
+    if (window.__PAGE_DATA__ && window.__PAGE_DATA__.plans) {
+      renderPlan(window.__PAGE_DATA__.plans);
+      window.__PAGE_DATA__ = null;
+    } else {
+      Gritzo.api('/api/plans').then((r) => { if (r.ok) renderPlan(r.plans || []); });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Register | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    body { background: var(--bg-color); min-height: 100vh; }
+    .auth-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-color);
+      padding-bottom: 30px;
+    }
+    .reg-body {
+      padding: 6px 20px 24px;
+    }
+    .brand-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(196, 2, 51, 0.25);
+    }
+    .brand-word {
+      font-size: 28px;
+      font-weight: 800;
+      color: #5b5856;
+      letter-spacing: 2px;
+    }
+    .reg-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #2d2614;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .field-wrap { margin-bottom: 18px; }
+    .phone-prefix {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      padding-right: 8px;
+      border-right: 1px solid rgba(36, 31, 12, 0.15);
+      flex-shrink: 0;
+    }
+    .field-icon {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .agree-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 20px;
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.45;
+    }
+    .agree-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .agree-row a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .switch-row {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted-dark);
+    }
+    .switch-row a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      color: var(--ink);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
+    .modal-close { background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="top-header" style="font-weight:600;color:#2d2614;">
+      <a class="back-btn" href="/h5/pages/reset/login"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Sign Up</span>
+    </div>
+
+    <div class="reg-body">
+      <div class="brand-hero">
+        <img src="/assets/img/logo_a.svg" alt="NOVA" style="width:48px;height:48px;display:block;" />
+        <div class="brand-word">NOVA</div>
+      </div>
+
+      <h1 class="reg-title">Create your account</h1>
+
+      <form id="registerForm" autocomplete="off">
+        <div class="field-wrap">
+          <div class="lg-input-box">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.75)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            <input type="text" id="nameInput" placeholder="Please enter your full name" required />
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <div class="lg-input-box">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="phoneInput" maxlength="10" placeholder="Please enter mobile number" required />
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <div class="lg-input-box">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.75)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <input type="password" id="passwordInput" placeholder="Create login password" required />
+            <button type="button" id="togglePassBtn" style="background:none;border:none;color:#6b655c;cursor:pointer;">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <div class="lg-input-box">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.75)"><path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zM13 17.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/></svg>
+            <input type="text" id="refInput" placeholder="Invite Code (Optional)" />
+          </div>
+        </div>
+
+        <label class="agree-row">
+          <input type="checkbox" id="gAgree" checked />
+          <span>I have read and agree to the <a href="#" id="openTermsLink">Service Agreement &amp; Privacy Policy</a></span>
+        </label>
+
+        <button type="submit" class="lg-btn-primary" id="gSubmit">Sign Up</button>
+
+        <div class="switch-row">
+          Already have an account? <a href="/h5/pages/reset/login">Login</a>
+        </div>
+      </form>
+
+      <div style="margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+          <span style="width:26px;height:26px;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/youtube.svg" alt="YouTube" style="width:20px;height:20px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#1877f2;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/facebook.svg" alt="Facebook" style="width:18px;height:18px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/instagram.svg" alt="Instagram" style="width:20px;height:20px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#1da1f2;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/twitter.svg" alt="Twitter" style="width:18px;height:18px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/whatsapp.svg" alt="WhatsApp" style="width:20px;height:20px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#2ca5e0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/telegram.svg" alt="Telegram" style="width:18px;height:18px;" /></span>
+          <span style="width:26px;height:26px;border-radius:6px;background:#00c300;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,0.08);"><img src="/assets/ref/icons/line.svg" alt="Line" style="width:18px;height:18px;" /></span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+          <img src="/assets/ref/icons/sbh.svg" alt="SBH" style="height:18px;" />
+          <img src="/assets/ref/icons/hdfc.svg" alt="HDFC" style="height:18px;" />
+          <img src="/assets/ref/icons/icici.svg" alt="ICICI" style="height:18px;" />
+          <img src="/assets/ref/icons/uco.svg" alt="UCO" style="height:18px;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="termsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Service Agreement &amp; Privacy Policy</h3>
+        <button type="button" class="modal-close" id="closeTermsBtn">&times;</button>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#4b463c;">
+        By registering on NOVA, you confirm that you are at least 18 years old, agree to provide accurate account information, and understand the daily investment plan cycles, withdrawal hours, and referral commission structure (50% - 3% - 2%).
+      </p>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('ref')) {
+      document.getElementById('refInput').value = params.get('ref');
+    } else if (params.get('id')) {
+      document.getElementById('refInput').value = params.get('id');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('gToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('togglePassBtn').addEventListener('click', () => {
+      const inp = document.getElementById('passwordInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    const termsModal = document.getElementById('termsModal');
+    document.getElementById('openTermsLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      termsModal.classList.add('open');
+    });
+    document.getElementById('closeTermsBtn').addEventListener('click', () => termsModal.classList.remove('open'));
+    termsModal.addEventListener('click', (e) => { if (e.target === termsModal) termsModal.classList.remove('open'); });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('gSubmit');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('nameInput').value.trim(),
+            phone: document.getElementById('phoneInput').value.trim(),
+            password: document.getElementById('passwordInput').value,
+            rcode: document.getElementById('refInput').value.trim(),
+            agree_terms: document.getElementById('gAgree').checked,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(data.error || 'Registration failed');
+          btn.disabled = false;
+          return;
+        }
+        showToast(data.message || 'Registration Successful!');
+        setTimeout(() => { window.location.href = data.redirect || '/app/home'; }, 700);
+      } catch {
+        showToast('Network error.');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

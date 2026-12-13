@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deposit | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--card-shadow);
+    }
+    .bal-lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .bal-val { font-size: 22px; font-weight: 800; color: var(--ink); }
+
+    .amt-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 8px;
+    }
+    .amt-input-wrap {
+      height: 48px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid rgba(36, 31, 12, 0.08);
+      margin-bottom: 10px;
+    }
+    .amt-input-wrap:focus-within { border-color: var(--primary); }
+    .amt-input-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      width: 100%;
+    }
+    .amt-curr { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .preset-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(36, 31, 12, 0.1);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: rgba(196, 2, 51, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .gw-option {
+      height: 50px;
+      border-radius: 12px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(0, 232, 162, 0.24), rgba(0, 232, 162, 0.06));
+      border: 1.5px solid var(--primary);
+    }
+    .gw-title { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .gw-sub { font-size: 11px; color: var(--muted-dark); }
+
+    .reminder-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .rem-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .rem-list {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted-dark);
+      padding-left: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/home"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Deposit</span>
+      <a class="right-action" href="/app/profit?tab=recharge" title="Deposit Records">
+        <i class="fa-solid fa-file-invoice"></i>
+      </a>
+    </div>
+
+    <div class="wrap">
+      <form id="rechargeForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="lg-frosted-panel">
+          <div class="bal-box">
+            <div class="bal-lbl">Total balance</div>
+            <div class="bal-val" id="depBalVal">₹0.00</div>
+          </div>
+
+          <div class="amt-label">Please select amount</div>
+          <div class="amt-input-wrap">
+            <input type="number" id="rechargeAmt" name="amo" value="1000" min="1" required />
+            <span class="amt-curr">INR</span>
+          </div>
+
+          <div class="preset-grid">
+            <button type="button" class="preset-btn active" onclick="setAmt(1000, this)">₹1,000</button>
+            <button type="button" class="preset-btn" onclick="setAmt(300, this)">₹300</button>
+            <button type="button" class="preset-btn" onclick="setAmt(1700, this)">₹1,700</button>
+            <button type="button" class="preset-btn" onclick="setAmt(5000, this)">₹5,000</button>
+            <button type="button" class="preset-btn" onclick="setAmt(7500, this)">₹7,500</button>
+            <button type="button" class="preset-btn" onclick="setAmt(10000, this)">₹10,000</button>
+          </div>
+        </div>
+
+        <div class="lg-frosted-panel">
+          <div class="amt-label" style="margin-top:0;">Deposit method</div>
+          <div class="gw-option" onclick="selectGateway('pay_a')">
+            <div>
+              <div class="gw-title">NOVA-PAY</div>
+              <div class="gw-sub">Instant UPI &amp; WatchPay Gateway</div>
+            </div>
+            <i class="fa-solid fa-circle-check" style="color:var(--primary);font-size:18px;"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="lg-btn-primary" id="rechargeBtn" style="height:48px;">Submit</button>
+      </form>
+
+      <div class="reminder-card">
+        <div class="rem-title">Recharge Reminder</div>
+        <ol class="rem-list">
+          <li>This platform supports instant UPI payment methods. Funds are credited automatically upon successful verification.</li>
+          <li>Please maintain a stable network and do not close the payment page until the confirmation screen appears.</li>
+          <li>If funds do not arrive after payment, contact customer service with your order number or UTR.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+    let selectedGateway = 'pay_a';
+
+    function applyBal(me) {
+      if (me && me.user) {
+        document.getElementById('depBalVal').textContent = Gritzo.formatINR(me.user.balance);
+      }
+    }
+    if (window.__USER_ME__) {
+      applyBal(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((r) => { if (r.ok) applyBal(r); });
+    }
+
+    function setAmt(val, btn) {
+      document.getElementById('rechargeAmt').value = val;
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function selectGateway(gw) {
+      selectedGateway = gw;
+    }
+
+    document.getElementById('rechargeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rechargeBtn');
+      btn.disabled = true;
+      try {
+        const res = await Gritzo.api('/api/recharge', {
+          method: 'POST',
+          body: JSON.stringify({
+            amo: document.getElementById('rechargeAmt').value,
+            gateway: selectedGateway,
+          }),
+        });
+        if (!res.ok) {
+          Gritzo.toast(res.error || 'Failed to create order', 2600);
+          return;
+        }
+        window.location.href = res.redirect || `/app/pay?order_id=${res.deposit_id}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

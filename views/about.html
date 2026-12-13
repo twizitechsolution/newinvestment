@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Company Profile | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      background: #1a1816;
+    }
+    .hero-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .hero-sub {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.88);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2b2723;
+      margin: 0 0 8px;
+    }
+    .card p, .card li {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted-dark);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .card p + p {
+      margin-top: 8px;
+    }
+    .card ul {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+    .card li + li {
+      margin-top: 5px;
+    }
+    .promise-banner {
+      background: linear-gradient(135deg, #c40233 0%, #9b0228 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .promise-banner .kicker {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .promise-banner .headline {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 4px 0 6px;
+      letter-spacing: -0.2px;
+    }
+    .promise-banner p {
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.92);
+      margin: 0;
+    }
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f7f5ef;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--primary);
+    }
+    .pillar-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(196, 2, 51, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    .pillar-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2b2723;
+      margin-bottom: 2px;
+    }
+    .pillar-desc {
+      font-size: 12.2px;
+      color: var(--muted-dark);
+      line-height: 1.45;
+    }
+    .brand-id-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f7f5ef;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .brand-id-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(196, 2, 51, 0.22);
+    }
+    .brand-id-logo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .culture-box {
+      background: #f7f5ef;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .culture-box .label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .culture-box .val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2b2723;
+      line-height: 1.4;
+    }
+    .sub-photo {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      display: block;
+    }
+    .hr-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .hr-card {
+      border: 1px solid #ece7db;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fcfbf8;
+    }
+    .hr-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2b2723;
+      margin-bottom: 4px;
+    }
+    .hr-card-head i {
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .esg-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .esg-badge {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #2b2723;
+      background: #f2efe6;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .calendar-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px 14px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(196, 2, 51, 0.14);
+    }
+    .cal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .cal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f7f5ef;
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .cal-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .cal-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #2b2723;
+      flex: 1;
+    }
+    .cal-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-cal-primary {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: 21px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .btn-cal-secondary {
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid #d7d1c3;
+      border-radius: 21px;
+      background: #fff;
+      color: #2b2723;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    @media print {
+      .top-header, .bottom-nav, .cal-actions { display: none !important; }
+      body { background: #fff; }
+      .app-shell { max-width: 100%; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="javascript:void(0)" onclick="if(history.length>1){history.back();}else{Gritzo.navigate('/app/home');}"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Company Profile</span>
+    </div>
+
+    <div class="wrap">
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <img class="hero-img" src="/assets/ref/banners/nova-promo1.jpg" alt="NOVA Company Profile" />
+        <div class="hero-overlay">
+          <div class="hero-tag"><i class="fa-solid fa-building"></i> Brand Mission &amp; Talent Development</div>
+          <h1 class="hero-title">Innovation for a Better Life</h1>
+          <div class="hero-sub">Smart wealth &amp; lifestyle solutions built on human-centered innovation and transparent growth.</div>
+        </div>
+      </div>
+
+      <!-- About NOVA (Admin Synced) -->
+      <div class="card">
+        <div class="section-kicker">Company Overview</div>
+        <h3>About NOVA</h3>
+        <p id="aboutDescText">
+          NOVA is a smart life and wealth solution platform dedicated to improving everyday lives and building sustainable value across hardware, digital platforms, and daily-income investment programs across India.
+        </p>
+        <p>
+          Through continuous innovation and people-oriented management, NOVA connects global technology standards with reliable daily returns, transparent operations, and long-term partner growth.
+        </p>
+      </div>
+
+      <!-- Brand Promise & Core Values -->
+      <div class="promise-banner">
+        <div class="kicker">Brand Promise</div>
+        <div class="headline">Life's Good with NOVA.</div>
+        <p>
+          A good life means enjoying meaningful everyday moments with financial peace of mind. NOVA empowers members with dependable technology, automated daily income plans, and responsive partner support.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">Brand Mission &amp; Value</div>
+        <h3>Brand Core Values</h3>
+        <div class="pillar-list">
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-solid fa-award"></i></div>
+            <div>
+              <div class="pillar-title">Uncompromising Customer Experience</div>
+              <div class="pillar-desc">Delivering clear daily profit schedules, verified bank settlements, and dependable platform stability.</div>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div>
+              <div class="pillar-title">Human-Centered Innovation</div>
+              <div class="pillar-desc">Designing accessible smart-investment tools, intuitive mobile workflows, and inclusive partner programs.</div>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon"><i class="fa-regular fa-face-smile"></i></div>
+            <div>
+              <div class="pillar-title">Warmth to Power a Smile</div>
+              <div class="pillar-desc">Supporting members, families, and local communities through fair rewards and 24/7 service care.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corporate Identity -->
+      <div class="card">
+        <div class="section-kicker">Corporate Identity</div>
+        <h3>The Face of NOVA</h3>
+        <div class="brand-id-row">
+          <div class="brand-id-logo"><img src="/assets/img/logo_a.svg" alt="NOVA Emblem" /></div>
+          <div style="font-size:12.5px;color:var(--muted-dark);line-height:1.5;">
+            The <strong>NOVA</strong> emblem represents forward motion, clarity, humanity, and trust — uniting our Active Crimson identity with modern digital design.
+          </div>
+        </div>
+        <p>
+          Unified under the NOVA corporate identity, our brand brings together smart consumer ecosystems, energy-efficient living solutions, and structured wealth participation under one transparent standard.
+        </p>
+      </div>
+
+      <!-- Organizational Culture -->
+      <div class="card">
+        <div class="section-kicker">NOVA Way</div>
+        <h3>Organizational Culture</h3>
+        <p>
+          Guided by Value Creation for Customers and People-Oriented Management, NOVA fosters an open culture of innovation, accountability, and shared success.
+        </p>
+        <div class="culture-grid">
+          <div class="culture-box">
+            <div class="label">Mission</div>
+            <div class="val">Innovation for a Better Life</div>
+          </div>
+          <div class="culture-box">
+            <div class="label">Vision</div>
+            <div class="val">Smart Life Solution Company</div>
+          </div>
+          <div class="culture-box">
+            <div class="label">Core Values</div>
+            <div class="val">Customer, Challenge, Excellence, Respect, Integrity</div>
+          </div>
+          <div class="culture-box">
+            <div class="label">Management</div>
+            <div class="val">REINVENT NOVA &amp; Open Leadership</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Talent Development & HR System -->
+      <div class="card">
+        <div class="section-kicker">Innovation Begins With People</div>
+        <h3>Talent Development &amp; Work-Life Balance</h3>
+        <img class="sub-photo" src="/assets/ref/banners/nova-promo2.jpg" alt="NOVA Team Collaboration" />
+        <p>
+          We build a healthy, barrier-free organizational culture that embraces diversity, fair opportunity, and continuous learning for every team member and partner.
+        </p>
+        <div class="hr-grid">
+          <div class="hr-card">
+            <div class="hr-card-head"><i class="fa-solid fa-scale-balanced"></i> Fair &amp; Transparent Evaluation</div>
+            <p>Ongoing performance management, 360-degree feedback, and merit-based recognition committees.</p>
+          </div>
+          <div class="hr-card">
+            <div class="hr-card-head"><i class="fa-solid fa-graduation-cap"></i> Talent Development &amp; Upskilling</div>
+            <p>1:1 Career Development Programs (CDP), coaching &amp; mentoring, job credit frameworks, and AI/eco-tech reskilling.</p>
+          </div>
+          <div class="hr-card">
+            <div class="hr-card-head"><i class="fa-solid fa-heart-pulse"></i> Welfare &amp; Family-Friendly Support</div>
+            <p>Flexible work schedules, remote collaboration, parental leave support, and annual culture &amp; wellness programs.</p>
+          </div>
+          <div class="hr-card">
+            <div class="hr-card-head"><i class="fa-solid fa-comments"></i> Open Communication &amp; Trust</div>
+            <p>Leadership town halls, quarterly performance briefings, Knowledge Concerts, and Culture Day exchanges.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Contribution Vision -->
+      <div class="card">
+        <div class="section-kicker">ESG &amp; Community</div>
+        <h3>Social Contribution Vision</h3>
+        <p>
+          NOVA pursues <strong>"Better Life for ALL"</strong> by aligning business growth with environmental responsibility, technical vocational training, digital accessibility, and community volunteer initiatives.
+        </p>
+        <div class="esg-badges">
+          <span class="esg-badge">Skill &amp; TVET Training</span>
+          <span class="esg-badge">Global Volunteer Day</span>
+          <span class="esg-badge">ESG Academy</span>
+          <span class="esg-badge">Digital Accessibility</span>
+          <span class="esg-badge">Community Support</span>
+        </div>
+      </div>
+
+      <!-- Corporate Calendar & Profile Download -->
+      <div class="calendar-card">
+        <div class="section-kicker">Official Schedule &amp; Downloads</div>
+        <h3>NOVA 2026 Corporate Calendar</h3>
+        <p style="margin-bottom:6px;">
+          Download the official NOVA 2026 Corporate &amp; Partner Event Calendar (.ics) to sync key milestones, briefings, and community dates directly to your phone or calendar app.
+        </p>
+        <div class="cal-list">
+          <div class="cal-item">
+            <span class="cal-date">Jan 15</span>
+            <span class="cal-name">NOVA Annual Foundation &amp; Partner Summit</span>
+          </div>
+          <div class="cal-item">
+            <span class="cal-date">Apr 10</span>
+            <span class="cal-name">Q1 Performance &amp; Smart Solutions Briefing</span>
+          </div>
+          <div class="cal-item">
+            <span class="cal-date">Jul 20</span>
+            <span class="cal-name">NOVA Knowledge Concert &amp; Culture Day</span>
+          </div>
+          <div class="cal-item">
+            <span class="cal-date">Oct 15</span>
+            <span class="cal-name">Global Volunteer Day &amp; Diwali Community Drive</span>
+          </div>
+        </div>
+        <div class="cal-actions">
+          <button type="button" class="btn-cal-primary" onclick="downloadNovaCalendar()">
+            <i class="fa-solid fa-calendar-arrow-down"></i> Download Calendar (.ics)
+          </button>
+          <button type="button" class="btn-cal-secondary" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Save / Print
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('home');
+    if (window.__USER_ME__ && window.__USER_ME__.settings?.about_description) {
+      document.getElementById('aboutDescText').textContent = window.__USER_ME__.settings.about_description;
+      window.__USER_ME__ = null;
+    }
+
+    function downloadNovaCalendar() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//NOVA//Corporate Calendar 2026//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:nova-2026-0115@nova',
+        'DTSTART;VALUE=DATE:20260115',
+        'DTEND;VALUE=DATE:20260116',
+        'SUMMARY:NOVA Annual Foundation & Partner Summit',
+        'DESCRIPTION:Annual corporate keynote, brand mission review, and partner recognition.',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:nova-2026-0410@nova',
+        'DTSTART;VALUE=DATE:20260410',
+        'DTEND;VALUE=DATE:20260411',
+        'SUMMARY:NOVA Q1 Performance & Smart Solutions Briefing',
+        'DESCRIPTION:Quarterly operational briefing and product roadmap update.',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:nova-2026-0720@nova',
+        'DTSTART;VALUE=DATE:20260720',
+        'DTEND;VALUE=DATE:20260721',
+        'SUMMARY:NOVA Knowledge Concert & Culture Day',
+        'DESCRIPTION:Talent development, upskilling showcase, and team culture celebration.',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'UID:nova-2026-1015@nova',
+        'DTSTART;VALUE=DATE:20261015',
+        'DTEND;VALUE=DATE:20261016',
+        'SUMMARY:NOVA Global Volunteer Day & Diwali Community Drive',
+        'DESCRIPTION:ESG Better Life for ALL community outreach and festive partner rewards.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'NOVA-2026-Corporate-Calendar.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      Gritzo.toast('Calendar downloaded');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Language | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap { padding: 6px 16px; }
+    .lang-row {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #8e8b8a;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .lang-row:last-child { border-bottom: none; }
+    .lang-check { color: var(--primary); font-size: 18px; display: none; }
+    .lang-row.active .lang-check { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/mine"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Language</span>
+    </div>
+    <div class="wrap">
+      <div class="lang-row active" onclick="pickLang(this, 'English')"><span>English</span><i class="fa-solid fa-check lang-check"></i></div>
+      <div class="lang-row" onclick="pickLang(this, 'हिन्दी')"><span>हिन्दी</span><i class="fa-solid fa-check lang-check"></i></div>
+      <div class="lang-row" onclick="pickLang(this, 'தமிழ்')"><span>தமிழ்</span><i class="fa-solid fa-check lang-check"></i></div>
+      <div class="lang-row" onclick="pickLang(this, 'বাংলা')"><span>বাংলা</span><i class="fa-solid fa-check lang-check"></i></div>
+      <div class="lang-row" onclick="pickLang(this, 'తెలుగు')"><span>తెలుగు</span><i class="fa-solid fa-check lang-check"></i></div>
+    </div>
+  </div>
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    function pickLang(el, name) {
+      document.querySelectorAll('.lang-row').forEach((r) => r.classList.remove('active'));
+      el.classList.add('active');
+      Gritzo.toast('Language: ' + name);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NOVA Foundation | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 12px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gauge-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px 16px 16px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .gauge-wrap {
+      position: relative;
+      width: 230px;
+      height: 126px;
+      margin: 0 auto 6px;
+    }
+    .gauge-svg { width: 100%; height: 100%; display: block; }
+    .gauge-center {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      text-align: center;
+    }
+    .gc-lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .gc-val { font-size: 22px; font-weight: 700; color: var(--ink); }
+
+    .rate-row {
+      margin: 6px 0 14px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .rate-row strong { font-size: 22px; font-weight: 700; margin-right: 4px; }
+
+    .avail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: left;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .ag-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .ag-val { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-out {
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(196, 2, 51, 0.48);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-in {
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .income-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .inc-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .inc-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+    .inc-val { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+    .op-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .op-empty {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 16px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .op-empty img { width: 110px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/mine"><i class="iconfont icon-xiangyou1" style="display:inline-block;transform:rotate(180deg);font-size:18px;"></i></a>
+      <span>NOVA Foundation</span>
+      <button type="button" class="right-action" onclick="Gritzo.toast('Foundation balance earns daily return rate')" style="background:none;border:none;">
+        <i class="fa-regular fa-circle-question"></i>
+      </button>
+    </div>
+
+    <div class="wrap">
+      <div class="gauge-card">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 220 120">
+            <path d="M 20 108 A 90 90 0 0 1 200 108" fill="none" stroke="#e4decd" stroke-width="16" stroke-linecap="butt" />
+          </svg>
+          <div class="gauge-center">
+            <div class="gc-lbl">Total balance</div>
+            <div class="gc-val">₹0.00</div>
+          </div>
+        </div>
+
+        <div class="rate-row">
+          <strong id="foundRate">0.01%</strong><span>Return rate</span>
+        </div>
+
+        <div class="avail-grid">
+          <div>
+            <div class="ag-lbl">Available amount</div>
+            <div class="ag-val" id="availAmt">₹0.00</div>
+          </div>
+          <div>
+            <div class="ag-lbl">Max transfer amount</div>
+            <div class="ag-val">₹10000000.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-out" onclick="Gritzo.toast('No foundation balance to transfer out')">Transfer out</button>
+        <button type="button" class="btn-in" onclick="Gritzo.toast('Foundation transfers are currently closed')">Transfer in</button>
+      </div>
+
+      <div class="income-row">
+        <div class="inc-card">
+          <div class="inc-lbl">Yesterday Income</div>
+          <div class="inc-val">₹0.00</div>
+        </div>
+        <div class="inc-card">
+          <div class="inc-lbl">Accumulated Income</div>
+          <div class="inc-val">₹0.00</div>
+        </div>
+      </div>
+
+      <div class="op-title">Operation records</div>
+      <div class="op-empty">
+        <img src="/assets/ref/icons/img_data.png" alt="Empty" />
+        <div>Data is empty</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    function applyAvail(res) {
+      if (res && res.user) {
+        document.getElementById('availAmt').textContent = Gritzo.formatINR(res.user.balance);
+      }
+      if (res && res.settings && res.settings.foundation_rate) {
+        document.getElementById('foundRate').textContent = res.settings.foundation_rate;
+      }
+    }
+    if (window.__USER_ME__) {
+      applyAvail(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((r) => { if (r.ok) applyAvail(r); });
+    }
+  </script>
+</body>
+</html>

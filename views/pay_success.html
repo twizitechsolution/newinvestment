@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Payment Successful | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .app-shell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .success-card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--card-shadow-lg);
+    }
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(41, 184, 101, 0.16);
+      color: var(--success-dark);
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .check-circle.pending { background: rgba(255, 165, 0, 0.17); color: var(--warning); }
+    .check-circle.failed { background: rgba(196, 2, 51, 0.14); color: var(--primary); }
+    .success-card h1 { font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .success-card p { font-size: 13px; color: var(--muted-dark); line-height: 1.55; margin-bottom: 18px; }
+    .redir-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-color);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="success-card">
+      <div class="check-circle" id="statusCircle"><i class="fa-solid fa-check" id="statusIcon"></i></div>
+      <h1 id="statusTitle">Payment Successful!</h1>
+      <p id="statusDesc">Your recharge payment has been verified and credited to your Recharge Wallet.</p>
+      <div class="redir-pill">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Redirecting to Transaction History in <span id="sec">2</span>s...</span>
+      </div>
+      <a href="/app/profit?tab=recharge" target="_top" class="lg-btn-primary">View Transaction History</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const st = String((window.__PAY_STATUS__ && window.__PAY_STATUS__.status) || 'approved').toLowerCase();
+      const circle = document.getElementById('statusCircle');
+      const icon = document.getElementById('statusIcon');
+      const title = document.getElementById('statusTitle');
+      const desc = document.getElementById('statusDesc');
+      if (st === 'pending') {
+        document.title = 'Payment Verification Pending | NOVA';
+        circle.classList.add('pending');
+        icon.className = 'fa-regular fa-clock';
+        title.textContent = 'Verification Pending';
+        desc.textContent = 'We have not received bank confirmation yet. Your wallet will credit automatically once verified; wrong or fake UTRs will automatically fail.';
+      } else if (st === 'failed' || st === 'rejected' || st === 'cancelled') {
+        document.title = 'Payment Failed | NOVA';
+        circle.classList.add('failed');
+        icon.className = 'fa-solid fa-xmark';
+        title.textContent = 'Payment Failed';
+        desc.textContent = 'Payment could not be verified or was cancelled. Please try again with a valid UPI payment.';
+      }
+    })();
+    const inIframe = (() => {
+      try { return window.top && window.top !== window.self; } catch (_e) { return true; }
+    })();
+    const targetUrl = '/app/profit?tab=recharge';
+    let left = 2;
+    const t = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(t);
+        if (inIframe) {
+          try {
+            window.top.location.replace(window.location.origin + targetUrl);
+            return;
+          } catch (_e) {
+            const pill = document.querySelector('.redir-pill');
+            if (pill) pill.innerHTML = '<i class="fa-solid fa-hand-pointer"></i><span>Tap below to open Transaction History</span>';
+            return;
+          }
+        }
+        window.location.replace(targetUrl);
+      } else {
+        document.getElementById('sec').textContent = left;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

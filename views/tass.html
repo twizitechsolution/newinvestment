@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Work | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .task-section {
+      background: linear-gradient(180deg, #ffffff, #fff7f8);
+      border: 1px solid rgba(196, 2, 51, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .task-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .task-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .task-desc { font-size: 13px; color: var(--ink); line-height: 1.45; }
+    .task-status {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+    .task-status.locked { background: #ede8dc; color: var(--muted-dark); cursor: default; }
+    .task-status.claimable { background: var(--primary); color: #fff; }
+    .task-status.claimed { background: rgba(41, 184, 101, 0.16); color: var(--success-dark); cursor: default; }
+    .prog-track { width: 100%; height: 8px; border-radius: 99px; background: #efeae0; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.35s ease; }
+
+    .work-swiper {
+      width: 100%;
+      height: 185px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    .work-swiper .swiper, .work-swiper .swiper-slide { width: 100%; height: 100%; }
+    .work-swiper img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .total-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stock-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: 0 9px 19px rgba(196, 2, 51, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sc-head { display: flex; align-items: center; gap: 10px; }
+    .sc-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sc-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #faf7f0;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .sg-lbl { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .sg-val { font-size: 13px; font-weight: 700; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="wrap">
+      <div class="lg-segmented">
+        <button type="button" class="seg-tab active" id="tabDay" onclick="setPeriod('day')">Day</button>
+        <button type="button" class="seg-tab" id="tabWeek" onclick="setPeriod('week')">Week</button>
+        <button type="button" class="seg-tab" id="tabMonth" onclick="setPeriod('month')">Month</button>
+      </div>
+
+      <div class="task-section" id="taskList"></div>
+
+      <div class="work-swiper">
+        <div class="swiper myWorkSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="/assets/ref/banners/nova-slide1.jpg" alt="NOVA Smart Home" /></div>
+            <div class="swiper-slide"><img src="/assets/ref/banners/nova-slide2.jpg" alt="NOVA Celebration" /></div>
+            <div class="swiper-slide"><img src="/assets/ref/banners/nova-promo1.jpg" alt="NOVA Living" /></div>
+            <div class="swiper-slide"><img src="/assets/ref/banners/nova-promo2.jpg" alt="NOVA Team" /></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <div class="total-card">
+        <span style="font-size:14px;font-weight:700;color:var(--ink);">Total Earnings</span>
+        <strong style="font-size:18px;font-weight:800;color:var(--primary);" id="totalWorkEarn">₹0.00</strong>
+      </div>
+
+      <div class="stock-card">
+        <div class="sc-head">
+          <div class="sc-badge">N</div>
+          <div>
+            <div style="font-size:15.5px;font-weight:800;color:var(--ink);">NOVA Market</div>
+            <div style="font-size:11.5px;color:var(--muted);">LPL &middot; 2026-12-11</div>
+          </div>
+        </div>
+        <div class="sc-grid-3">
+          <div><div class="sg-lbl">Price</div><div class="sg-val" id="mkPrice">2.57 USD</div></div>
+          <div><div class="sg-lbl">Chg</div><div class="sg-val" id="mkChg" style="color:var(--success);">+0.02 USD</div></div>
+          <div><div class="sg-lbl">Chg%</div><div class="sg-val" id="mkChgPct" style="color:var(--success);">+0.78%</div></div>
+        </div>
+        <div class="sc-grid-3">
+          <div><div class="sg-lbl">Market Cap</div><div class="sg-val" id="mkCap">2,570,000,000 USD</div></div>
+          <div><div class="sg-lbl">Holdings</div><div class="sg-val">0 Shares</div></div>
+          <div><div class="sg-lbl">Gift</div><div class="sg-val">0 Shares</div></div>
+        </div>
+        <a href="/app/withdrawal" class="lg-btn-primary" style="height:45px;border-radius:12px;">Withdraw</a>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('tass');
+    new Swiper('.myWorkSwiper', {
+      loop: true,
+      autoplay: { delay: 3200, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+    });
+
+    let missionData = null;
+    let period = 'day';
+
+    function setPeriod(p) {
+      period = p;
+      document.getElementById('tabDay').classList.toggle('active', p === 'day');
+      document.getElementById('tabWeek').classList.toggle('active', p === 'week');
+      document.getElementById('tabMonth').classList.toggle('active', p === 'month');
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const box = document.getElementById('taskList');
+      const task = missionData && missionData.periods ? missionData.periods[period] : null;
+      if (!task) {
+        box.innerHTML = '<div class="empty-state"><img src="/assets/ref/icons/no-data.png" alt="No data" style="width:110px;margin-bottom:8px;" /><div>Data is empty</div></div>';
+        return;
+      }
+      const count = Math.min(Number(task.count || 0), Number(task.target || 1));
+      const pct = task.target > 0 ? Math.min(100, Math.round((count / task.target) * 100)) : 0;
+      const lbl = task.status === 'claimed' ? 'Complete' : task.status === 'claimable' ? 'Complete' : 'Incomplete';
+      box.innerHTML = `
+        <div class="task-item">
+          <div class="task-top">
+            <div class="task-desc">The team invites ${task.target} valid member(s) and receives a reward of ₹${Number(task.reward || 0).toLocaleString('en-IN')}. (${count}/${task.target})</div>
+            <button type="button" class="task-status ${task.status}" ${task.status === 'claimable' ? `onclick="claimPeriodTask('${task.period}')"` : 'disabled'}>${lbl}</button>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    }
+
+    async function loadMissions() {
+      const res = await Gritzo.api('/api/missions');
+      if (res.ok) {
+        missionData = res;
+        renderTasks();
+      }
+    }
+
+    async function claimPeriodTask(p) {
+      Gritzo.showLoader();
+      const res = await Gritzo.api('/api/missions/claim', {
+        method: 'POST',
+        body: JSON.stringify({ period: p }),
+      });
+      Gritzo.hideLoader();
+      Gritzo.toast(res.message || res.error, 2200);
+      if (res.ok) loadMissions();
+    }
+
+    if (window.__USER_ME__ && window.__USER_ME__.settings) {
+      const s = window.__USER_ME__.settings;
+      if (s.market_price) document.getElementById('mkPrice').textContent = s.market_price;
+      if (s.market_chg) document.getElementById('mkChg').textContent = s.market_chg;
+      if (s.market_chg_pct) document.getElementById('mkChgPct').textContent = s.market_chg_pct;
+      if (s.market_cap) document.getElementById('mkCap').textContent = s.market_cap;
+      window.__USER_ME__ = null;
+    }
+
+    if (window.__PAGE_DATA__) {
+      missionData = window.__PAGE_DATA__;
+      window.__PAGE_DATA__ = null;
+      renderTasks();
+    } else {
+      loadMissions();
+    }
+  </script>
+</body>
+</html>

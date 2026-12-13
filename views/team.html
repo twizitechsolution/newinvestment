@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Team | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .team-wrap {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: radial-gradient(85% 45% at 50% 0, rgba(202, 50, 39, 0.1) 0, rgba(228, 222, 205, 0) 70%);
+    }
+    .overview-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 12px;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+    }
+    .ov-lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .ov-val { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .ov-val.dark { color: var(--ink); }
+
+    .invite-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .inv-qr {
+      width: 71px;
+      height: 71px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      background: #fff;
+      border: 1px solid rgba(36, 31, 12, 0.08);
+    }
+    .inv-qr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .inv-qr-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+    .inv-meta { flex: 1; min-width: 0; }
+    .inv-uid { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .inv-uid strong { color: var(--ink); }
+    .inv-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+      line-height: 1.35;
+    }
+    .inv-copy-btn {
+      width: 37px;
+      height: 37px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .metrics-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .metric-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .metric-grid {
+      background: rgba(228, 222, 205, 0.3);
+      border-radius: 10px;
+      padding: 12px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+    }
+    .mg-lbl { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .mg-val { font-size: 14px; font-weight: 600; color: var(--primary); }
+
+    .rules-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .rules-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 12px 0 6px;
+    }
+    .rules-p {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted-dark);
+      margin-bottom: 6px;
+    }
+
+    .member-list {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .member-row:last-child { border-bottom: none; }
+    .lvl-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-color-grey);
+      color: var(--primary);
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="team-wrap">
+      <div class="overview-card">
+        <div>
+          <div class="ov-lbl">Total Team Earnings</div>
+          <div class="ov-val dark" id="commVal">₹0.00</div>
+        </div>
+        <div>
+          <div class="ov-lbl">Today Profit</div>
+          <div class="ov-val" id="todayProfitVal">0</div>
+        </div>
+        <div>
+          <div class="ov-lbl">Today Invites</div>
+          <div class="ov-val" id="todayInvitesVal">0</div>
+        </div>
+      </div>
+
+      <div class="invite-card">
+        <div class="inv-qr">
+          <img id="teamQrImg" src="" alt="QR" />
+          <div class="inv-qr-badge">N</div>
+        </div>
+        <div class="inv-meta">
+          <div class="inv-uid">UID: <strong id="teamUid">---</strong></div>
+          <div class="inv-link" id="teamInvLink">Loading...</div>
+        </div>
+        <button type="button" class="inv-copy-btn" onclick="copyInviteLink()" title="Copy link">
+          <i class="iconfont icon-fuzhi"></i>
+        </button>
+      </div>
+
+      <div class="metrics-card">
+        <div>
+          <div class="metric-title">Team Members</div>
+          <div class="metric-grid">
+            <div><div class="mg-lbl">Total</div><div class="mg-val" id="mTotal">0</div></div>
+            <div><div class="mg-lbl">L1</div><div class="mg-val" id="mL1">0</div></div>
+            <div><div class="mg-lbl">L2</div><div class="mg-val" id="mL2">0</div></div>
+            <div><div class="mg-lbl">L3</div><div class="mg-val" id="mL3">0</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="metric-title">Team Recharge</div>
+          <div class="metric-grid">
+            <div><div class="mg-lbl">Total</div><div class="mg-val" id="rTotal">0</div></div>
+            <div><div class="mg-lbl">L1</div><div class="mg-val" id="rL1">0</div></div>
+            <div><div class="mg-lbl">L2</div><div class="mg-val" id="rL2">0</div></div>
+            <div><div class="mg-lbl">L3</div><div class="mg-val" id="rL3">0</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="metric-title">Effective Team Members</div>
+          <div class="metric-grid">
+            <div><div class="mg-lbl">Total</div><div class="mg-val" id="eTotal">0</div></div>
+            <div><div class="mg-lbl">L1</div><div class="mg-val" id="eL1">0</div></div>
+            <div><div class="mg-lbl">L2</div><div class="mg-val" id="eL2">0</div></div>
+            <div><div class="mg-lbl">L3</div><div class="mg-val" id="eL3">0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="membersContainer"></div>
+
+      <div class="rules-card">
+        <div class="metric-title" style="margin-bottom:4px;">Commission Rules</div>
+        <div class="rules-sub">Team Income Rules</div>
+        <p class="rules-p">L1 Members: Users who register and purchase any products via your exclusive invitation link are valid Level 1 members. You earn 50% team income from their product purchases.</p>
+        <p class="rules-p">L2 Members: Users invited, registered and purchasing any products by your L1 members are valid Level 2 members. You earn 3% team income from their product purchases.</p>
+        <p class="rules-p">L3 Members: Users invited, registered and purchasing any products by your L2 members are valid Level 3 members. You earn 2% team income from their product purchases.</p>
+
+        <div class="rules-sub">Income Rates</div>
+        <p class="rules-p">Level 1 Members: 50%<br />Level 2 Members: 3%<br />Level 3 Members: 2%</p>
+
+        <div class="rules-sub">Team subsidy collection</div>
+        <p class="rules-p">You may apply for team subsidy to the Management Department once your team meets the population requirement:</p>
+        <p class="rules-p">
+          V1: Team size reaches 30 members &rarr; Team subsidy of ₹3000<br />
+          V2: Team size reaches 100 members &rarr; Team subsidy of ₹10000<br />
+          V3: Team size reaches 500 members &rarr; Team subsidy of ₹50000<br />
+          V4: Team size reaches 1000 members &rarr; Team subsidy of ₹100000
+        </p>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('team');
+    let teamRefUrl = '';
+
+    function copyInviteLink() {
+      if (!teamRefUrl) return;
+      navigator.clipboard?.writeText(teamRefUrl).then(() => Gritzo.toast('Copied!')).catch(() => Gritzo.toast(teamRefUrl));
+    }
+
+    function applyUserInvite(me) {
+      if (!me || !me.user) return;
+      const code = me.user.referral_code;
+      teamRefUrl = `${window.location.origin}/h5/pages/reset/register?id=${code}`;
+      document.getElementById('teamUid').textContent = me.user.id;
+      document.getElementById('teamInvLink').textContent = teamRefUrl;
+      document.getElementById('teamQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(teamRefUrl)}`;
+    }
+
+    function applyTeamData(res) {
+      if (!res) return;
+      document.getElementById('commVal').textContent = Gritzo.formatINR(res.commission);
+
+      const members = res.members || [];
+      const l1 = members.filter((m) => Number(m.level) === 1);
+      const l2 = members.filter((m) => Number(m.level) === 2);
+      const l3 = members.filter((m) => Number(m.level) === 3);
+
+      document.getElementById('mTotal').textContent = members.length;
+      document.getElementById('mL1').textContent = l1.length;
+      document.getElementById('mL2').textContent = l2.length;
+      document.getElementById('mL3').textContent = l3.length;
+
+      const sumR = (arr) => Math.round(arr.reduce((s, x) => s + Number(x.total_recharge || 0), 0));
+      document.getElementById('rTotal').textContent = sumR(members);
+      document.getElementById('rL1').textContent = sumR(l1);
+      document.getElementById('rL2').textContent = sumR(l2);
+      document.getElementById('rL3').textContent = sumR(l3);
+
+      const eff = (arr) => arr.filter((x) => Number(x.total_recharge || 0) > 0).length;
+      document.getElementById('eTotal').textContent = eff(members);
+      document.getElementById('eL1').textContent = eff(l1);
+      document.getElementById('eL2').textContent = eff(l2);
+      document.getElementById('eL3').textContent = eff(l3);
+
+      const c = document.getElementById('membersContainer');
+      if (members.length) {
+        c.innerHTML = `<div class="member-list">${members
+          .map(
+            (m) => `
+          <div class="member-row">
+            <div>
+              <div style="font-weight:700;font-size:13.5px;color:var(--ink);">${m.masked_phone} <span class="lvl-badge">L${m.level}</span></div>
+              <div style="font-size:11.5px;color:var(--muted);">${m.name} &bull; ${m.vip_level}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700;color:var(--primary);font-size:13.5px;">${Gritzo.formatINR(m.total_recharge)}</div>
+              <div style="font-size:11px;color:var(--muted);">Recharge</div>
+            </div>
+          </div>`
+          )
+          .join('')}</div>`;
+      }
+    }
+
+    if (window.__USER_ME__) {
+      applyUserInvite(window.__USER_ME__);
+    } else {
+      Gritzo.api('/api/me').then((r) => { if (r.ok) applyUserInvite(r); });
+    }
+
+    if (window.__PAGE_DATA__) {
+      applyTeamData(window.__PAGE_DATA__);
+      window.__PAGE_DATA__ = null;
+    } else {
+      Gritzo.api('/api/team').then((res) => { if (res.ok) applyTeamData(res); });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Assets | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .asset-hero {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ah-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ah-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ah-lbl { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .ah-bal { font-size: 22px; font-weight: 600; color: var(--ink); margin: 2px 0; }
+    .ah-meta { font-size: 12px; font-weight: 500; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .uid-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-dark);
+      background: #f4f0e6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .mine-qr {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+      border: 1px solid rgba(36, 31, 12, 0.08);
+      display: block;
+    }
+    .mine-qr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mine-qr-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+
+    .quick-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .q4-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .q4-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    .q4-item span { font-size: 12px; font-weight: 600; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-head a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted-dark);
+      text-decoration: none;
+    }
+
+    .stat-card-row {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .scr-lbl { font-size: 12px; color: var(--muted-dark); font-weight: 400; margin-bottom: 3px; }
+    .scr-val { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+
+    .menu-section {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 4px 14px;
+      box-shadow: var(--card-shadow-lg);
+    }
+    .menu-row {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .m-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-color-grey);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .logout-btn {
+      width: 100%;
+      height: 40px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(196, 2, 51, 0.25);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: var(--card-shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="wrap">
+      <div class="asset-hero">
+        <div class="ah-left">
+          <div class="ah-avatar">N</div>
+          <div>
+            <div class="ah-lbl">Available Balance</div>
+            <div class="ah-bal" id="balVal">₹0.00</div>
+            <div class="ah-meta">
+              <span id="userPhoneText">---</span>
+              <i class="fa-regular fa-copy" style="color:var(--primary);cursor:pointer;font-size:12px;" onclick="copyVal('userPhoneText')"></i>
+            </div>
+            <div class="uid-pill" onclick="copyVal('userIdText')" style="cursor:pointer;">
+              <span id="userIdText">UID #---</span> <i class="fa-regular fa-copy" style="color:var(--primary);margin-left:4px;"></i>
+            </div>
+          </div>
+        </div>
+        <a class="mine-qr" href="/app/team" title="My Team">
+          <img id="mineQrImg" src="" alt="QR" />
+          <div class="mine-qr-badge">N</div>
+        </a>
+      </div>
+
+      <div class="quick-4">
+        <a class="q4-item" href="/app/recharge">
+          <div class="q4-circle"><i class="iconfont icon-chongzhi" style="font-size:21px;"></i></div>
+          <span>Deposit</span>
+        </a>
+        <a class="q4-item" href="/app/withdrawal">
+          <div class="q4-circle"><i class="iconfont icon-tixian" style="font-size:21px;"></i></div>
+          <span>Withdraw</span>
+        </a>
+        <a class="q4-item" href="/app/profit">
+          <div class="q4-circle"><i class="iconfont icon-zhangdanjilu" style="font-size:21px;"></i></div>
+          <span>Bills</span>
+        </a>
+        <a class="q4-item" href="/app/foundation">
+          <div class="q4-circle"><i class="iconfont icon-wodezichan" style="font-size:21px;"></i></div>
+          <span>NOVA Foundation</span>
+        </a>
+      </div>
+
+      <a class="lg-btn-primary" id="novaVerifyBtn" href="/app/real-name" style="border-radius:22px;height:41px;">
+        <i class="iconfont icon-xiazai"></i> NOVA-verify
+      </a>
+
+      <div class="section-head">
+        <span>User Center</span>
+        <a href="/app/user-details">Details <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></a>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="stat-card-row" href="/app/product-profit">
+          <div>
+            <div class="scr-lbl">Product Profit</div>
+            <div class="scr-val" id="prodProfitVal">₹0.00</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+        <a class="stat-card-row" href="/app/team">
+          <div>
+            <div class="scr-lbl">Team Profit</div>
+            <div class="scr-val" id="teamProfitVal">₹0.00</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+        <a class="stat-card-row" href="/app/foundation">
+          <div>
+            <div class="scr-lbl">NOVA Foundation</div>
+            <div class="scr-val">₹0.00</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+        <a class="stat-card-row" href="/app/subsidies">
+          <div>
+            <div class="scr-lbl">My Salary</div>
+            <div class="scr-val">₹0.00</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+        <a class="stat-card-row" href="/app/profit">
+          <div>
+            <div class="scr-lbl">Total Income</div>
+            <div class="scr-val" id="rechargeVal">₹0.00</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+        </a>
+      </div>
+
+      <div class="menu-section">
+        <a class="menu-row" href="/app/subsidies">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-butie"></i></div>
+            <span>My Subsidies</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/real-name">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-shimingrenzheng"></i></div>
+            <span>Real-name authentication</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/change-password">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-rencaikujihuo"></i></div>
+            <span>Change your login password</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/withdraw-password">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-xiugaijiaoyimima"></i></div>
+            <span>Add a new withdrawal password</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/add">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-xiugaidizhi"></i></div>
+            <span>Bank Card List</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/notifications">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-notification"></i></div>
+            <span>Notification</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/language">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-yuyan"></i></div>
+            <span>Language</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="javascript:void(0)" onclick="Gritzo.openSupportSheet()">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-kehufuwukefu"></i></div>
+            <span>Customer Service</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+        <a class="menu-row" href="/app/about">
+          <div class="menu-left">
+            <div class="m-ico"><i class="iconfont icon-guanyuwomen"></i></div>
+            <span>About Us</span>
+          </div>
+          <i class="iconfont icon-xiangyou1" style="color:var(--muted);font-size:12px;"></i>
+        </a>
+      </div>
+
+      <a class="logout-btn" href="/app/logout">Log out</a>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('mine');
+
+    function copyVal(id) {
+      const txt = document.getElementById(id)?.textContent || '';
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => Gritzo.toast('Copied: ' + txt)).catch(() => Gritzo.toast(txt));
+    }
+
+    function applyMineData(res) {
+      if (!res || !res.user) return;
+      const u = res.user;
+      document.getElementById('userIdText').textContent = `UID #${u.id}`;
+      document.getElementById('userPhoneText').textContent = u.masked_phone;
+      document.getElementById('balVal').textContent = Gritzo.formatINR(u.balance);
+      const refUrl = `${window.location.origin}/h5/pages/reset/register?id=${u.referral_code}`;
+      const qrEl = document.getElementById('mineQrImg');
+      if (qrEl) qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(refUrl)}`;
+      const rechEl = document.getElementById('rechargeVal');
+      if (rechEl) rechEl.textContent = Gritzo.formatINR(u.total_recharge);
+      if (res.settings && res.settings.app_download_url) {
+        const vb = document.getElementById('novaVerifyBtn');
+        if (vb) { vb.href = res.settings.app_download_url; vb.target = '_blank'; }
+      }
+    }
+
+    if (window.__USER_ME__) {
+      applyMineData(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((res) => { if (res.ok) applyMineData(res); });
+    }
+  </script>
+</body>
+</html>

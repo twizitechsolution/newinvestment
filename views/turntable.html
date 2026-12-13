@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lucky Turntable | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    body {
+      background: url('/assets/ref/turntable/turntable-bg.png') top center / cover no-repeat, linear-gradient(180deg, #fff3e0, #fbe9c5);
+    }
+    .app-shell {
+      background: url('/assets/ref/turntable/turntable-bg.png') top center / cover no-repeat, linear-gradient(180deg, #fff3e0, #fbe9c5);
+      padding-bottom: 32px;
+    }
+    .tt-header {
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tt-back {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .tt-title { font-size: 18px; font-weight: 800; color: #9a2b13; }
+    .tt-wrap {
+      padding: 6px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .draw-pill {
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      color: var(--ink);
+      padding: 5px 18px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .wheel-outer-border {
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: #2f1a10;
+      border: 8px solid #f4c668;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-light {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fffbeb;
+      box-shadow: 0 0 6px #fde047;
+    }
+    .wheel-light.gold { background: #facc15; }
+    .wheel-rotator {
+      width: 266px;
+      height: 266px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background: conic-gradient(
+        rgb(254, 236, 181) 0deg 40deg,
+        rgb(255, 250, 228) 40deg 80deg,
+        rgb(253, 198, 137) 80deg 120deg,
+        rgb(254, 236, 181) 120deg 160deg,
+        rgb(255, 250, 228) 160deg 200deg,
+        rgb(253, 198, 137) 200deg 240deg,
+        rgb(254, 236, 181) 240deg 280deg,
+        rgb(255, 250, 228) 280deg 320deg,
+        rgb(253, 198, 137) 320deg 360deg
+      );
+      transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.14, 0.98);
+    }
+    .wheel-slice {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 68px;
+      height: 133px;
+      margin-left: -34px;
+      transform-origin: 34px 133px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+      gap: 4px;
+    }
+    .wheel-slice span {
+      font-size: 9px;
+      font-weight: 700;
+      color: #7c2d12;
+      text-align: center;
+      line-height: 1.1;
+      max-width: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wheel-slice img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .center-structure {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pointer-arrow {
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 18px solid #e82928;
+      margin-bottom: -5px;
+    }
+    .start-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid #ffe7a8;
+      background: linear-gradient(180deg, #ff5e4d, #e82928);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(232, 41, 40, 0.45);
+      line-height: 1.2;
+    }
+
+    .history-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #9a2b13;
+    }
+    .history-header img { height: 14px; }
+    .prize-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+      font-size: 12.5px;
+    }
+    .prize-row:last-child { border-bottom: none; }
+    .pr-left { display: flex; align-items: center; gap: 10px; }
+    .pr-left img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="tt-header">
+      <a class="tt-back" href="/app/home"><i class="iconfont icon-xiangyou1" style="display:inline-block;transform:rotate(180deg);font-size:16px;"></i></a>
+      <span class="tt-title">Lucky Turntable</span>
+      <a href="/app/turntable/record" title="Records">
+        <img src="/assets/ref/icons/ic_record.png" alt="Records" style="width:24px;height:24px;" />
+      </a>
+    </div>
+
+    <div class="tt-wrap">
+      <div class="draw-pill">Draw Times <span style="color:var(--primary);margin-left:4px;">0</span></div>
+
+      <div class="wheel-outer-border" id="wheelBorder">
+        <div class="wheel-rotator" id="wheelRotator"></div>
+        <div class="center-structure">
+          <div class="pointer-arrow"></div>
+          <button type="button" class="start-btn" onclick="spinWheel()">Start<br />Draw</button>
+        </div>
+      </div>
+
+      <div class="history-card">
+        <div class="history-header">
+          <img src="/assets/ref/turntable/Rectangle.png" alt="" />
+          <span>Prize List</span>
+          <img src="/assets/ref/turntable/Frame10.png" alt="" />
+        </div>
+        <div id="prizeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    const PRIZES = [
+      { name: 'iPhone Duo 256GB', price: '₹299900.00', img: '/assets/ref/turntable/a1.jpg' },
+      { name: 'iPhone 18 Pro Max', price: '₹179900.00', img: '/assets/ref/turntable/a2.jpg' },
+      { name: 'iPhone 18 Pro', price: '₹164900.00', img: '/assets/ref/turntable/a3.jpg' },
+      { name: '574L Refrigerator', price: '₹101471.00', img: '/assets/ref/turntable/a4.jpg' },
+      { name: 'OLED AI 65" TV', price: '₹99990.00', img: '/assets/ref/turntable/a5.jpg' },
+      { name: '360° Air Purifier', price: '₹92990.00', img: '/assets/ref/turntable/a6.jpg' },
+      { name: 'Dishwasher', price: '₹66707.00', img: '/assets/ref/turntable/a7.jpg' },
+      { name: 'Water Purifier', price: '₹24119.00', img: '/assets/ref/turntable/a8.jpg' },
+      { name: 'Lucky Envelope', price: 'Up to ₹8888', img: '/assets/ref/turntable/a9.jpg' },
+    ];
+
+    const border = document.getElementById('wheelBorder');
+    for (let i = 0; i < 16; i++) {
+      const angle = (i * 22.5 * Math.PI) / 180;
+      const dot = document.createElement('div');
+      dot.className = 'wheel-light' + (i % 2 === 0 ? ' gold' : '');
+      const r = 143;
+      dot.style.left = `${147 + r * Math.cos(angle) - 4}px`;
+      dot.style.top = `${147 + r * Math.sin(angle) - 4}px`;
+      border.appendChild(dot);
+    }
+
+    const rot = document.getElementById('wheelRotator');
+    rot.innerHTML = PRIZES.map((p, i) => `
+      <div class="wheel-slice" style="transform: rotate(${20 + i * 40}deg);">
+        <span>${p.name}</span>
+        <img src="${p.img}" alt="" />
+      </div>
+    `).join('');
+
+    document.getElementById('prizeList').innerHTML = PRIZES.map((p) => `
+      <div class="prize-row">
+        <div class="pr-left">
+          <img src="${p.img}" alt="" />
+          <strong style="color:var(--ink);">${p.name}</strong>
+        </div>
+        <span style="color:var(--primary);font-weight:700;">${p.price}</span>
+      </div>
+    `).join('');
+
+    let spinning = false;
+    function spinWheel() {
+      if (spinning) return;
+      Gritzo.toast('No draw chances available');
+    }
+  </script>
+</body>
+</html>

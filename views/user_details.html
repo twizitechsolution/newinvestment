@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>User Center Details | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .app-shell { background: linear-gradient(180deg, #efe6d1, #fdfcf9); }
+    .wrap { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .field-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fc-lbl { font-size: 13px; color: var(--muted-dark); font-weight: 600; }
+    .fc-val { font-size: 14.5px; color: var(--ink); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-header">
+      <a class="back-btn" href="/app/mine"><i class="fa-solid fa-chevron-left"></i></a>
+      <span>Details</span>
+    </div>
+    <div class="wrap">
+      <div class="field-card"><span class="fc-lbl">UID</span><span class="fc-val" id="dUid">---</span></div>
+      <div class="field-card"><span class="fc-lbl">Phone</span><span class="fc-val" id="dPhone">---</span></div>
+      <div class="field-card"><span class="fc-lbl">VIP Level</span><span class="fc-val" id="dVip" style="color:var(--primary);">VIP0</span></div>
+      <div class="field-card"><span class="fc-lbl">Available Balance</span><span class="fc-val" id="dBal">₹0.00</span></div>
+      <div class="field-card"><span class="fc-lbl">Total Recharge</span><span class="fc-val" id="dRech">₹0.00</span></div>
+      <div class="field-card"><span class="fc-lbl">Total Withdraw</span><span class="fc-val" id="dWd">₹0.00</span></div>
+    </div>
+  </div>
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    function applyDetails(res) {
+      if (!res || !res.user) return;
+      const u = res.user;
+      document.getElementById('dUid').textContent = u.id;
+      document.getElementById('dPhone').textContent = u.masked_phone;
+      document.getElementById('dVip').textContent = u.vip_level;
+      document.getElementById('dBal').textContent = Gritzo.formatINR(u.balance);
+      document.getElementById('dRech').textContent = Gritzo.formatINR(u.total_recharge);
+      document.getElementById('dWd').textContent = Gritzo.formatINR(u.total_withdraw);
+    }
+    if (window.__USER_ME__) {
+      applyDetails(window.__USER_ME__);
+      window.__USER_ME__ = null;
+    } else {
+      Gritzo.api('/api/me').then((r) => { if (r.ok) applyDetails(r); });
+    }
+  </script>
+</body>
+</html>

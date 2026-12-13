@@ -1,0 +1,9 @@
+node_modules/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+database/*.sqlite*
+*.sqlite*
+.env
+*.log
+plix-template.zip

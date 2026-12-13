@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Products | NOVA</title>
+  <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/common.css" />
+  <style>
+    .wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .summary-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: radial-gradient(90% 110% at 10% 0, rgba(202, 50, 39, 0.14) 0, rgba(255, 255, 255, 0) 55%),
+                  linear-gradient(135deg, rgba(255, 255, 255, 0.88), #ffffff);
+      box-shadow: var(--card-shadow);
+    }
+    .sc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .sc-uid { font-size: 12.5px; font-weight: 700; color: var(--muted-dark); margin-bottom: 6px; }
+    .sc-lbl { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .sc-amt { font-size: 24px; font-weight: 800; color: var(--ink); }
+    .sc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .sc-brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sc-brand-txt { font-size: 14px; font-weight: 800; color: #5b5856; }
+    .sc-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(36, 31, 12, 0.07);
+    }
+    .sc-sub-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+    .sc-sub-val { font-size: 15px; font-weight: 800; color: var(--ink); }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .pc-main { display: flex; gap: 12px; align-items: center; }
+    .pc-thumb {
+      width: 110px;
+      height: 110px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.16);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .pc-info { flex: 1; min-width: 0; }
+    .pc-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .pc-title { font-size: 15.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pc-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .pc-row span { color: var(--muted-dark); font-size: 11px; }
+    .pc-row strong { color: var(--ink); font-weight: 700; }
+    .pc-prog-wrap { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(36, 31, 12, 0.06); }
+    .pc-prog-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
+    .pc-prog-track { width: 100%; height: 9px; border-radius: 99px; background: #efeae0; overflow: hidden; }
+    .pc-prog-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+
+    .plan-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .plan-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.06);
+    }
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .status-pill.active { background: rgba(41, 184, 101, 0.16); color: var(--success-dark); }
+    .status-pill.completed { background: rgba(142, 139, 138, 0.18); color: var(--muted-dark); }
+    .plan-item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; color: var(--muted-dark); margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="wrap">
+      <div class="summary-card">
+        <div class="sc-top">
+          <div>
+            <div class="sc-uid">UID <span id="uidText">---</span></div>
+            <div class="sc-lbl">Current Total Investment</div>
+            <div class="sc-amt" id="investedAmt">₹0.00</div>
+          </div>
+          <div class="sc-brand">
+            <span class="sc-brand-dot">N</span>
+            <span class="sc-brand-txt">NOVA</span>
+          </div>
+        </div>
+        <div class="sc-bottom">
+          <div>
+            <div class="sc-sub-lbl">Cumulative Earnings</div>
+            <div class="sc-sub-val" id="cumEarnings">₹0.00</div>
+          </div>
+          <div>
+            <div class="sc-sub-lbl">Today Profit</div>
+            <div class="sc-sub-val" id="dailyInc">₹0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg-segmented">
+        <button type="button" class="seg-tab active" id="tabCommodity" onclick="switchTab('commodity')">Commodity</button>
+        <button type="button" class="seg-tab" id="tabEquipment" onclick="switchTab('equipment')">Equipment Quantity</button>
+      </div>
+
+      <div id="listContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav"></div>
+  </div>
+
+  <div id="gToast"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    Gritzo.renderBottomNav('purchase');
+    let currentTab = 'commodity';
+    let allCatalog = [];
+    let ownedPlans = [];
+
+    function switchTab(t) {
+      currentTab = t;
+      document.getElementById('tabCommodity').classList.toggle('active', t === 'commodity');
+      document.getElementById('tabEquipment').classList.toggle('active', t === 'equipment');
+      renderList();
+    }
+
+    function renderList() {
+      const box = document.getElementById('listContainer');
+      if (currentTab === 'commodity') {
+        if (!allCatalog.length) {
+          box.innerHTML = '<div class="lg-card empty-state"><img src="/assets/ref/icons/no-data.png" alt="No data" style="width:120px;" /><div>No products available.</div></div>';
+          return;
+        }
+        box.innerHTML = allCatalog
+          .map((p, idx) => {
+            const isHot = p.badge === 'Recommended' || p.badge === 'VIP' || /recommended/i.test(p.title);
+            const pct = Math.min(96, 78 + ((p.id * 7 + idx * 5) % 18));
+            const thumb = p.image_url || '/img/nova-p1.jpg';
+            return `
+          <div class="product-card" onclick="location.href='/app/product-detail?id=${p.id}'">
+            ${isHot ? '<img src="/assets/ref/icons/hot1.png" alt="HOT" style="position:absolute;top:0;left:0;width:62px;height:62px;z-index:3;pointer-events:none;" />' : ''}
+            <div class="pc-main">
+              <img class="pc-thumb" src="${thumb}" alt="${p.title}" />
+              <div class="pc-info">
+                <div class="pc-title-row">
+                  <div class="pc-title">${p.title}</div>
+                  <i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:13px;"></i>
+                </div>
+                <div class="pc-row"><span>Purchase Price:</span><strong style="color:var(--primary);">${Gritzo.formatINR(p.price)}</strong></div>
+                <div class="pc-row"><span>Daily Income:</span><strong>${Gritzo.formatINR(p.daily_income)}</strong></div>
+                <div class="pc-row"><span>Working Time:</span><strong>${p.cycle_days} DAYS</strong></div>
+                <div class="pc-row"><span>Total Income:</span><strong>${Gritzo.formatINR(p.total_income)}</strong></div>
+              </div>
+            </div>
+            <div class="pc-prog-wrap">
+              <div class="pc-prog-head">
+                <span style="color:var(--muted-dark);">Sales Progress</span>
+                <strong style="color:var(--primary);">${pct}.88%</strong>
+              </div>
+              <div class="pc-prog-track"><div class="pc-prog-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>`;
+          })
+          .join('');
+      } else {
+        if (!ownedPlans.length) {
+          box.innerHTML = '<div class="lg-card empty-state"><img src="/assets/ref/icons/no-data.png" alt="No data" style="width:120px;margin-bottom:8px;" /><div>No equipment owned yet.</div></div>';
+          return;
+        }
+        box.innerHTML = ownedPlans
+          .map((p) => {
+            const pct = p.cycle_days > 0 ? Math.min(100, Math.round((p.days_credited / p.cycle_days) * 100)) : 0;
+            return `
+          <div class="plan-item">
+            <div class="plan-item-head">
+              <span style="font-size:15px;font-weight:700;">${p.plan_title}</span>
+              <span class="status-pill ${p.status}">${p.status.toUpperCase()}</span>
+            </div>
+            <div class="plan-item-grid">
+              <div>Invested: <strong>${Gritzo.formatINR(p.amount)}</strong></div>
+              <div>Daily: <strong style="color:var(--success-dark);">${Gritzo.formatINR(p.daily_income)}</strong></div>
+              <div>Progress: <strong>${p.days_credited}/${p.cycle_days} days</strong></div>
+              <div>Earned: <strong style="color:var(--primary);">${Gritzo.formatINR(p.total_earned)}</strong></div>
+            </div>
+            <div class="pc-prog-track"><div class="pc-prog-fill" style="width:${pct}%"></div></div>
+          </div>`;
+          })
+          .join('');
+      }
+    }
+
+    if (window.__USER_ME__ && window.__USER_ME__.user) {
+      document.getElementById('uidText').textContent = window.__USER_ME__.user.id;
+    } else {
+      Gritzo.api('/api/me').then((r) => { if (r.ok && r.user) document.getElementById('uidText').textContent = r.user.id; });
+    }
+
+    if (window.__PAGE_DATA__ && window.__PAGE_DATA__.stats) {
+      const pd = window.__PAGE_DATA__;
+      window.__PAGE_DATA__ = null;
+      ownedPlans = pd.plans || [];
+      document.getElementById('investedAmt').textContent = Gritzo.formatINR(pd.stats.invested);
+      document.getElementById('dailyInc').textContent = Gritzo.formatINR(pd.stats.daily_income);
+      const earnedSum = ownedPlans.reduce((s, p) => s + Number(p.total_earned || 0), 0);
+      document.getElementById('cumEarnings').textContent = Gritzo.formatINR(earnedSum);
+    } else {
+      Gritzo.api('/api/purchase').then((res) => {
+        if (res.ok && res.stats) {
+          ownedPlans = res.plans || [];
+          document.getElementById('investedAmt').textContent = Gritzo.formatINR(res.stats.invested);
+          document.getElementById('dailyInc').textContent = Gritzo.formatINR(res.stats.daily_income);
+          const earnedSum = ownedPlans.reduce((s, p) => s + Number(p.total_earned || 0), 0);
+          document.getElementById('cumEarnings').textContent = Gritzo.formatINR(earnedSum);
+          if (currentTab === 'equipment') renderList();
+        }
+      });
+    }
+
+    Gritzo.api('/api/plans').then((res) => {
+      if (res.ok) {
+        allCatalog = res.plans || [];
+        if (currentTab === 'commodity') renderList();
+      }
+    });
+  </script>
+</body>
+</html>
