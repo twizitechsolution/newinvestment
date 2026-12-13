@@ -9,40 +9,59 @@
   <link rel="stylesheet" href="/assets/css/common.css" />
   <style>
     .wrap {
-      padding: 12px 16px 32px;
+      padding: 12px 16px 96px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .wd-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: #ffffff;
       border-radius: 12px;
-      padding: 14px;
-      box-shadow: var(--card-shadow);
+      padding: 15px;
+      border: 1px solid hsla(0, 0%, 100%, 0.102);
     }
-    .bank-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .bank-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
     .bank-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       text-decoration: none;
-      color: var(--ink);
-      font-size: 13.5px;
-      padding: 4px 0;
+      color: #737373;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 2px 0;
     }
-    .wd-lbl { font-size: 12.5px; color: var(--muted-dark); font-weight: 600; margin-bottom: 4px; }
-    .wd-bal { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+    .wd-lbl {
+      font-size: 12px;
+      color: #737373;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .wd-bal {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
     .wd-input-box {
       height: 44px;
-      background: var(--bg-color3);
-      border-radius: 10px;
-      padding: 0 12px;
+      background: #e4decd;
+      border: 1px solid rgba(202, 50, 39, 0.16);
+      border-radius: 9px;
+      padding: 0 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
     .wd-input-box input {
       border: none;
@@ -58,24 +77,72 @@
       border: none;
       color: var(--primary);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
     .comm-line {
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--success-dark);
       margin: -6px 0 10px;
       display: none;
     }
+    .fee-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #737373;
+      margin: -4px 0 11px;
+    }
+    .rules-card {
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 12px 13px;
+      border: 1px solid hsla(0, 0%, 100%, 0.102);
+      margin-top: 2px;
+    }
+    .rules-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
     .rules-list {
       padding-left: 0;
       list-style: none;
-      font-size: 12.5px;
-      line-height: 1.7;
-      color: var(--muted-dark);
+      font-size: 12px;
+      line-height: 1.65;
+      color: #929292;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
+    .wd-submit-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      width: calc(100% - 32px);
+      max-width: 398px;
+      z-index: 20;
+    }
+    .wd-submit-btn {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.251);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .wd-submit-btn.is-dim { opacity: 0.55; }
+    .float-support-btn { bottom: 76px !important; }
     .vip-modal-bg {
       position: fixed;
       inset: 0;
@@ -128,7 +195,7 @@
             <button type="button" class="all-btn" onclick="fillAll()">All</button>
           </div>
 
-          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-dark);margin-bottom:10px;">
+          <div class="fee-meta">
             <span id="feeLabel">Service Fee (10%): <strong id="feeVal">₹0.00</strong></span>
             <span>Net: <strong id="netVal" style="color:var(--success-dark);">₹0.00</strong></span>
           </div>
@@ -139,8 +206,8 @@
           </div>
         </div>
 
-        <div class="wd-card">
-          <div style="font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">Withdrawal Rules</div>
+        <div class="rules-card">
+          <div class="rules-title">Withdrawal Rules</div>
           <ul class="rules-list">
             <li id="guideHours">1. Withdrawal Hours: Daily from 07:00 AM to 06:00 PM.</li>
             <li id="guideFee">2. Personal income tax / processing charge: 10% on each withdrawal.</li>
@@ -149,7 +216,9 @@
           </ul>
         </div>
 
-        <button type="submit" class="lg-btn-primary" id="withdrawBtn" style="height:46px;border-radius:12px;">Withdraw</button>
+        <div class="wd-submit-bar">
+          <button type="submit" class="wd-submit-btn is-dim" id="withdrawBtn">Withdraw</button>
+        </div>
       </form>
     </div>
   </div>
@@ -189,6 +258,7 @@
       const net = Math.max(0, val - fee);
       document.getElementById('feeVal').textContent = Gritzo.formatINR(fee);
       document.getElementById('netVal').textContent = Gritzo.formatINR(net);
+      document.getElementById('withdrawBtn').classList.toggle('is-dim', val <= 0);
     });
 
     function applyMeData(res) {
