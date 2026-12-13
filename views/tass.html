@@ -66,8 +66,11 @@
       padding: 16px 14px;
       box-shadow: var(--card-shadow);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
     }
     .stock-card {
       background: #ffffff;
@@ -83,13 +86,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
     .sc-grid-3 {
       display: grid;
@@ -100,8 +98,8 @@
       padding: 10px 8px;
       text-align: center;
     }
-    .sg-lbl { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .sg-val { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .sg-lbl { font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 400; }
+    .sg-val { font-size: 13px; font-weight: 500; color: #33302a; }
   </style>
 </head>
 <body>
@@ -128,16 +126,16 @@
       </div>
 
       <div class="total-card">
-        <span style="font-size:14px;font-weight:700;color:var(--ink);">Total Earnings</span>
-        <strong style="font-size:18px;font-weight:800;color:var(--primary);" id="totalWorkEarn">₹0.00</strong>
+        <span style="font-size:14px;font-weight:500;color:#4a453b;">Total Earnings</span>
+        <strong style="font-size:20px;font-weight:500;color:#241f0c;" id="totalWorkEarn">₹0.00</strong>
       </div>
 
       <div class="stock-card">
         <div class="sc-head">
-          <div class="sc-badge">N</div>
+          <div class="sc-badge"><img src="/assets/img/logo_a.svg" alt="NOVA" style="width:100%;height:100%;display:block;" /></div>
           <div>
-            <div style="font-size:15.5px;font-weight:800;color:var(--ink);">NOVA Market</div>
-            <div style="font-size:11.5px;color:var(--muted);">LPL &middot; 2026-12-11</div>
+            <div style="font-size:15px;font-weight:500;color:#241f0c;">NOVA Market</div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:400;">LPL &middot; 2026-12-11</div>
           </div>
         </div>
         <div class="sc-grid-3">
@@ -150,7 +148,7 @@
           <div><div class="sg-lbl">Holdings</div><div class="sg-val">0 Shares</div></div>
           <div><div class="sg-lbl">Gift</div><div class="sg-val">0 Shares</div></div>
         </div>
-        <a href="/app/withdrawal" class="lg-btn-primary" style="height:45px;border-radius:12px;">Withdraw</a>
+        <button type="button" class="lg-btn-primary" style="height:45px;border-radius:12px;" onclick="Gritzo.toast('Please wait for the year-end dividend of the NOVA Group', 2500)">Withdraw</button>
       </div>
     </div>
 
