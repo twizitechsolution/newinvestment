@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bills &amp; Records | NOVA</title>
+  <title>Records | NOVA</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -14,56 +14,85 @@
       flex-direction: column;
       gap: 12px;
     }
-    .filter-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 10px 14px;
-      border: 1px solid hsla(0, 0%, 100%, 0.102);
+
+    /* Custom Styled Dropdown Filter (Records page only) */
+    .rec-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .filter-lbl {
-      font-size: 13px;
+    .rec-count-label {
+      font-size: 12.5px;
       font-weight: 500;
       color: #737373;
+    }
+    .custom-dd {
+      position: relative;
+      display: inline-block;
+    }
+    .dd-trigger {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 99px;
+      background: #ffffff;
+      border: 1px solid rgba(36, 31, 12, 0.1);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(36, 31, 12, 0.05);
+      transition: border-color 0.15s ease;
+    }
+    .dd-trigger i.dd-ico { color: var(--primary); font-size: 11.5px; }
+    .dd-trigger i.dd-chev { color: #8e8b8a; font-size: 10.5px; transition: transform 0.2s ease; }
+    .custom-dd.open .dd-trigger { border-color: var(--primary); }
+    .custom-dd.open .dd-chev { transform: rotate(180deg); }
+
+    .dd-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 196px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 6px;
+      border: 1px solid rgba(36, 31, 12, 0.08);
+      box-shadow: 0 10px 26px rgba(36, 31, 12, 0.14);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .custom-dd.open .dd-menu { display: flex; }
+    .dd-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: left;
       display: flex;
       align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .filter-lbl i { color: var(--primary); font-size: 13px; }
-    .filter-select-wrap {
-      position: relative;
-      flex: 1;
-      max-width: 210px;
-    }
-    .filter-select {
-      width: 100%;
-      height: 38px;
-      appearance: none;
-      -webkit-appearance: none;
-      background: #e4decd;
-      border: 1px solid rgba(202, 50, 39, 0.16);
-      border-radius: 9px;
-      padding: 0 32px 0 12px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      outline: none;
+      justify-content: space-between;
       cursor: pointer;
     }
-    .filter-chevron {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 11px;
-      color: #737373;
-      pointer-events: none;
+    .dd-opt:hover { background: #f7f4ec; }
+    .dd-opt.active {
+      background: rgba(196, 2, 51, 0.08);
+      color: var(--primary);
+      font-weight: 500;
     }
+    .dd-opt .dd-check { font-size: 11px; color: var(--primary); display: none; }
+    .dd-opt.active .dd-check { display: inline-block; }
 
+    /* Record Cards */
     #recordsList {
       display: flex;
       flex-direction: column;
@@ -73,39 +102,67 @@
       background: #ffffff;
       border-radius: 12px;
       padding: 14px;
-      border: 1px solid rgba(36, 31, 12, 0.05);
+      border: 1px solid rgba(36, 31, 12, 0.06);
+      box-shadow: 0 2px 8px rgba(36, 31, 12, 0.04);
     }
     .rec-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
     }
     .rec-left {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 11px;
       min-width: 0;
+      flex: 1;
     }
     .rec-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
       flex-shrink: 0;
     }
     .ri-credit { background: rgba(38, 183, 101, 0.12); color: var(--success-dark); }
     .ri-debit, .ri-wd { background: rgba(196, 2, 51, 0.1); color: var(--primary); }
-    .rec-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
-    .rec-title { font-size: 14px; font-weight: 500; color: var(--ink); }
-    .rec-desc { font-size: 12px; color: #737373; line-height: 1.4; }
-    .rec-date { font-size: 11px; color: #929292; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+    .ri-muted { background: #f3efe4; color: #737373; }
+    .rec-info { min-width: 0; }
+    .rec-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .rec-sub {
+      font-size: 12px;
+      color: #737373;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rec-date {
+      font-size: 11px;
+      color: #929292;
+      margin-top: 3px;
+    }
+    .rec-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
     .rec-amt { font-size: 15px; font-weight: 500; white-space: nowrap; }
     .rec-amt.credit { color: var(--success-dark); }
     .rec-amt.debit { color: var(--primary); }
+    .rec-amt.muted { color: #8e8b8a; }
 
     .status-badge {
       font-size: 10.5px;
@@ -116,50 +173,60 @@
       align-items: center;
       gap: 4px;
     }
-    .st-approved { background: rgba(38, 183, 101, 0.14); color: var(--success-dark); }
-    .st-pending { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+    .st-approved { background: rgba(38, 183, 101, 0.13); color: var(--success-dark); }
+    .st-pending { background: rgba(245, 158, 11, 0.15); color: #b45309; }
     .st-rejected { background: rgba(196, 2, 51, 0.1); color: var(--primary); }
 
     .rec-details {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(36, 31, 12, 0.06);
+      margin-top: 11px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       font-size: 11.5px;
-      background: #faf8f2;
-      border-radius: 8px;
-      padding: 9px 10px;
+      background: #f9f7f1;
+      border: 1px solid rgba(36, 31, 12, 0.05);
+      border-radius: 9px;
+      padding: 9px 11px;
     }
     .rd-item span { display: block; color: #929292; font-size: 10.5px; margin-bottom: 2px; }
     .rd-item strong { color: var(--ink); font-weight: 500; }
     .rd-item strong.green { color: var(--success-dark); }
     .rd-item strong.red { color: var(--primary); }
-    .rec-meta-line { grid-column: 1 / -1; color: #737373; font-size: 11px; padding-top: 2px; }
+    .rec-meta-line {
+      grid-column: 1 / -1;
+      color: #737373;
+      font-size: 11px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(36, 31, 12, 0.08);
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <div class="top-header">
       <a class="back-btn" href="javascript:void(0)" onclick="if(history.length>1){history.back();}else{Gritzo.navigate('/app/mine');}"><i class="fa-solid fa-chevron-left"></i></a>
-      <span id="pageHeaderTitle">Bills &amp; Records</span>
+      <span id="pageHeaderTitle">Records</span>
     </div>
 
     <div class="wrap">
-      <div class="filter-card" id="filterCard">
-        <div class="filter-lbl"><i class="fa-solid fa-filter"></i> Filter Type</div>
-        <div class="filter-select-wrap">
-          <select id="recordFilter" class="filter-select" onchange="onFilterChange(this.value)">
-            <option value="all">All Records</option>
-            <option value="recharge">Deposit / Recharge</option>
-            <option value="withdraw">Withdrawal</option>
-            <option value="checkin">Daily Check-In</option>
-            <option value="daily_income">Daily Plan Income</option>
-            <option value="commission">Team Commission</option>
-            <option value="plan_buy">Plan Purchase</option>
-          </select>
-          <i class="fa-solid fa-chevron-down filter-chevron"></i>
+      <!-- Shown only on general Records view (/app/profit), hidden on Deposit History & Withdrawal History -->
+      <div class="rec-toolbar" id="recToolbar">
+        <span class="rec-count-label" id="recCountLabel">All Transactions</span>
+        <div class="custom-dd" id="filterDropdown">
+          <button type="button" class="dd-trigger" id="ddTriggerBtn" onclick="toggleFilterMenu(event)">
+            <i class="fa-solid fa-sliders dd-ico"></i>
+            <span id="ddSelectedText">All Records</span>
+            <i class="fa-solid fa-chevron-down dd-chev"></i>
+          </button>
+          <div class="dd-menu" id="ddMenu">
+            <button type="button" class="dd-opt active" data-val="all" onclick="selectFilter('all', 'All Records')"><span>All Records</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="recharge" onclick="selectFilter('recharge', 'Deposit / Recharge')"><span>Deposit / Recharge</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="withdraw" onclick="selectFilter('withdraw', 'Withdrawal')"><span>Withdrawal</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="checkin" onclick="selectFilter('checkin', 'Daily Check-In')"><span>Daily Check-In</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="daily_income" onclick="selectFilter('daily_income', 'Daily Plan Income')"><span>Daily Plan Income</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="commission" onclick="selectFilter('commission', 'Team Commission')"><span>Team Commission</span><i class="fa-solid fa-check dd-check"></i></button>
+            <button type="button" class="dd-opt" data-val="plan_buy" onclick="selectFilter('plan_buy', 'Plan Purchase')"><span>Plan Purchase</span><i class="fa-solid fa-check dd-check"></i></button>
+          </div>
         </div>
       </div>
 
@@ -174,8 +241,30 @@
   <script>
     Gritzo.renderBottomNav('mine');
     const urlTab = new URLSearchParams(window.location.search).get('tab') || 'all';
+    const isDedicatedHistory = urlTab === 'recharge' || urlTab === 'withdraw';
     const validTabs = ['all', 'recharge', 'withdraw', 'checkin', 'daily_income', 'commission', 'plan_buy'];
     let currentFilter = validTabs.includes(urlTab) ? urlTab : 'all';
+
+    if (isDedicatedHistory) {
+      document.getElementById('recToolbar').style.display = 'none';
+    }
+
+    function toggleFilterMenu(e) {
+      e.stopPropagation();
+      document.getElementById('filterDropdown').classList.toggle('open');
+    }
+    document.addEventListener('click', () => {
+      document.getElementById('filterDropdown')?.classList.remove('open');
+    });
+
+    function selectFilter(val, label) {
+      document.getElementById('filterDropdown').classList.remove('open');
+      document.getElementById('ddSelectedText').textContent = label;
+      document.querySelectorAll('.dd-opt').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+      loadFiltered(val);
+    }
 
     function formatDateIST(sqlStr) {
       if (!sqlStr) return '';
@@ -194,22 +283,18 @@
 
     function statusBadgeHtml(status) {
       const s = String(status || 'approved').toLowerCase();
-      if (s === 'pending') {
-        return `<span class="status-badge st-pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
-      }
-      if (s === 'failed') {
-        return `<span class="status-badge st-rejected"><i class="fa-solid fa-circle-xmark"></i> Failed</span>`;
-      }
-      if (s === 'rejected' || s === 'cancelled') {
-        return `<span class="status-badge st-rejected"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
-      }
-      return `<span class="status-badge st-approved"><i class="fa-solid fa-circle-check"></i> Success</span>`;
+      if (s === 'pending') return `<span class="status-badge st-pending">Pending</span>`;
+      if (s === 'failed') return `<span class="status-badge st-rejected">Failed</span>`;
+      if (s === 'rejected' || s === 'cancelled') return `<span class="status-badge st-rejected">Rejected</span>`;
+      return `<span class="status-badge st-approved">Success</span>`;
     }
 
     function getTypeMeta(r) {
       const t = r.type;
-      if (t === 'withdraw') return { title: 'Bank Withdrawal', icon: 'fa-solid fa-arrow-up-right-from-square', cls: 'ri-wd' };
-      if (t === 'recharge') return { title: 'Wallet Recharge', icon: 'fa-solid fa-wallet', cls: 'ri-credit' };
+      const st = String(r.status || 'approved').toLowerCase();
+      const failedOrRej = st === 'rejected' || st === 'failed' || st === 'cancelled';
+      if (t === 'withdraw') return { title: 'Bank Withdrawal', icon: 'fa-solid fa-arrow-up-right-from-square', cls: failedOrRej ? 'ri-muted' : 'ri-wd' };
+      if (t === 'recharge') return { title: 'Wallet Recharge', icon: 'fa-solid fa-wallet', cls: failedOrRej ? 'ri-muted' : 'ri-credit' };
       if (t === 'daily_income') return { title: 'Daily Plan Income', icon: 'fa-solid fa-chart-line', cls: 'ri-credit' };
       if (t === 'plan_buy') return { title: 'Plan Investment', icon: 'fa-solid fa-bag-shopping', cls: 'ri-debit' };
       if (t === 'commission') return { title: 'Referral Commission', icon: 'fa-solid fa-users', cls: 'ri-credit' };
@@ -227,6 +312,11 @@
 
     function renderRecords(filter, records) {
       const c = document.getElementById('recordsList');
+      const countEl = document.getElementById('recCountLabel');
+      if (countEl) {
+        countEl.textContent = `${records ? records.length : 0} Record${records && records.length === 1 ? '' : 's'}`;
+      }
+
       if (!records || records.length === 0) {
         const msg =
           filter === 'recharge'
@@ -241,6 +331,9 @@
       c.innerHTML = records
         .map((r) => {
           const meta = getTypeMeta(r);
+          const st = String(r.status || 'approved').toLowerCase();
+          const isUnsuccessful = st === 'rejected' || st === 'failed' || st === 'cancelled';
+          const amtClass = isUnsuccessful ? 'muted' : r.direction;
           const cleanDesc = String(r.description || '').replace(/GRITZO/gi, 'NOVA').replace(/PAY_A/gi, 'NOVA Pay');
           let detailsHtml = '';
 
@@ -255,14 +348,13 @@
                 <div class="rd-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
                 <div class="rd-item"><span>Net Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
                 ${maskedAcct ? `<div class="rec-meta-line">Bank: ${r.realname || ''} (${maskedAcct}${r.ifsc ? ' • ' + r.ifsc : ''})</div>` : ''}
-                ${r.admin_note ? `<div class="rec-meta-line">Note: ${r.admin_note}</div>` : ''}
+                ${r.admin_note ? `<div class="rec-meta-line">Remark: ${r.admin_note}</div>` : ''}
               </div>`;
           } else if (r.type === 'recharge' && r.gateway) {
             detailsHtml = `
               <div class="rec-details" style="grid-template-columns:1fr 1fr;">
                 <div class="rd-item"><span>Channel</span><strong>${formatGatewayName(r.gateway)}</strong></div>
-                <div class="rd-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Not submitted'}</strong></div>
-                ${r.admin_note ? `<div class="rec-meta-line">Note: ${r.admin_note}</div>` : ''}
+                <div class="rd-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Pending'}</strong></div>
               </div>`;
           }
 
@@ -271,19 +363,17 @@
               <div class="rec-top">
                 <div class="rec-left">
                   <div class="rec-icon ${meta.cls}"><i class="${meta.icon}"></i></div>
-                  <div>
-                    <div class="rec-title-row">
-                      <span class="rec-title">${meta.title}</span>
-                      ${statusBadgeHtml(r.status)}
-                    </div>
-                    <div class="rec-desc">${cleanDesc}</div>
-                    <div class="rec-date"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
+                  <div class="rec-info">
+                    <div class="rec-title">${meta.title}</div>
+                    <div class="rec-sub">${cleanDesc}</div>
+                    <div class="rec-date">${formatDateIST(r.created_at)}</div>
                   </div>
                 </div>
                 <div class="rec-right">
-                  <div class="rec-amt ${r.direction}">
+                  <div class="rec-amt ${amtClass}">
                     ${r.direction === 'credit' ? '+' : '-'}${Gritzo.formatINR(r.amount)}
                   </div>
+                  ${statusBadgeHtml(r.status)}
                 </div>
               </div>
               ${detailsHtml}
@@ -294,22 +384,20 @@
 
     function updatePageTitle(filter) {
       const hdr = document.getElementById('pageHeaderTitle');
-      if (filter === 'recharge') {
+      if (isDedicatedHistory && filter === 'recharge') {
         document.title = 'Deposit History | NOVA';
         if (hdr) hdr.textContent = 'Deposit History';
-      } else if (filter === 'withdraw') {
+      } else if (isDedicatedHistory && filter === 'withdraw') {
         document.title = 'Withdrawal History | NOVA';
         if (hdr) hdr.textContent = 'Withdrawal History';
       } else {
-        document.title = 'Bills & Records | NOVA';
-        if (hdr) hdr.textContent = 'Bills & Records';
+        document.title = 'Records | NOVA';
+        if (hdr) hdr.textContent = 'Records';
       }
     }
 
     async function loadFiltered(filter) {
       currentFilter = filter;
-      const sel = document.getElementById('recordFilter');
-      if (sel) sel.value = filter;
       updatePageTitle(filter);
 
       const apiTab = filter === 'recharge' || filter === 'withdraw' ? filter : 'all';
@@ -335,10 +423,6 @@
           if (currentFilter === 'recharge') loadFiltered('recharge');
         }, 3000);
       }
-    }
-
-    function onFilterChange(val) {
-      loadFiltered(val);
     }
 
     loadFiltered(currentFilter);
