@@ -9,11 +9,61 @@
   <link rel="stylesheet" href="/assets/css/common.css" />
   <style>
     .wrap {
-      padding: 12px 16px;
+      padding: 12px 16px 28px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+    .filter-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      border: 1px solid hsla(0, 0%, 100%, 0.102);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-lbl {
+      font-size: 13px;
+      font-weight: 500;
+      color: #737373;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .filter-lbl i { color: var(--primary); font-size: 13px; }
+    .filter-select-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 210px;
+    }
+    .filter-select {
+      width: 100%;
+      height: 38px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #e4decd;
+      border: 1px solid rgba(202, 50, 39, 0.16);
+      border-radius: 9px;
+      padding: 0 32px 0 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+    .filter-chevron {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: #737373;
+      pointer-events: none;
+    }
+
     #recordsList {
       display: flex;
       flex-direction: column;
@@ -23,7 +73,7 @@
       background: #ffffff;
       border-radius: 12px;
       padding: 14px;
-      box-shadow: 0 5px 12px rgba(31, 64, 94, 0.1);
+      border: 1px solid rgba(36, 31, 12, 0.05);
     }
     .rec-top {
       display: flex;
@@ -34,12 +84,12 @@
     .rec-left {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
     .rec-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -47,57 +97,70 @@
       font-size: 15px;
       flex-shrink: 0;
     }
-    .ri-credit { background: rgba(38, 183, 101, 0.16); color: var(--success-dark); }
-    .ri-debit, .ri-wd { background: rgba(196, 2, 51, 0.12); color: var(--primary); }
-    .rec-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .rec-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-    .rec-desc { font-size: 12px; color: var(--muted-dark); line-height: 1.4; }
-    .rec-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .rec-amt { font-size: 15px; font-weight: 800; white-space: nowrap; }
+    .ri-credit { background: rgba(38, 183, 101, 0.12); color: var(--success-dark); }
+    .ri-debit, .ri-wd { background: rgba(196, 2, 51, 0.1); color: var(--primary); }
+    .rec-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
+    .rec-title { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .rec-desc { font-size: 12px; color: #737373; line-height: 1.4; }
+    .rec-date { font-size: 11px; color: #929292; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+    .rec-amt { font-size: 15px; font-weight: 500; white-space: nowrap; }
     .rec-amt.credit { color: var(--success-dark); }
     .rec-amt.debit { color: var(--primary); }
 
     .status-badge {
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 500;
       padding: 2px 8px;
       border-radius: 99px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .st-approved { background: rgba(38, 183, 101, 0.16); color: var(--success-dark); }
-    .st-pending { background: rgba(255, 165, 0, 0.18); color: var(--warning); }
-    .st-rejected { background: rgba(196, 2, 51, 0.14); color: var(--primary); }
+    .st-approved { background: rgba(38, 183, 101, 0.14); color: var(--success-dark); }
+    .st-pending { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+    .st-rejected { background: rgba(196, 2, 51, 0.1); color: var(--primary); }
 
     .rec-details {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed rgba(36, 31, 12, 0.1);
+      border-top: 1px solid rgba(36, 31, 12, 0.06);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       font-size: 11.5px;
+      background: #faf8f2;
+      border-radius: 8px;
+      padding: 9px 10px;
     }
-    .rd-item span { display: block; color: var(--muted); font-size: 10.5px; }
-    .rd-item strong { color: var(--ink); font-weight: 700; }
+    .rd-item span { display: block; color: #929292; font-size: 10.5px; margin-bottom: 2px; }
+    .rd-item strong { color: var(--ink); font-weight: 500; }
     .rd-item strong.green { color: var(--success-dark); }
     .rd-item strong.red { color: var(--primary); }
-    .rec-meta-line { grid-column: 1 / -1; color: var(--muted-dark); font-size: 11px; }
+    .rec-meta-line { grid-column: 1 / -1; color: #737373; font-size: 11px; padding-top: 2px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <div class="top-header">
-      <a class="back-btn" href="/app/mine"><i class="fa-solid fa-chevron-left"></i></a>
-      <span>Bills &amp; Records</span>
+      <a class="back-btn" href="javascript:void(0)" onclick="if(history.length>1){history.back();}else{Gritzo.navigate('/app/mine');}"><i class="fa-solid fa-chevron-left"></i></a>
+      <span id="pageHeaderTitle">Bills &amp; Records</span>
     </div>
 
     <div class="wrap">
-      <div class="lg-segmented">
-        <button type="button" class="seg-tab active" data-tab="all" onclick="switchTab('all')">All</button>
-        <button type="button" class="seg-tab" data-tab="recharge" onclick="switchTab('recharge')">Recharge</button>
-        <button type="button" class="seg-tab" data-tab="withdraw" onclick="switchTab('withdraw')">Withdraw</button>
+      <div class="filter-card" id="filterCard">
+        <div class="filter-lbl"><i class="fa-solid fa-filter"></i> Filter Type</div>
+        <div class="filter-select-wrap">
+          <select id="recordFilter" class="filter-select" onchange="onFilterChange(this.value)">
+            <option value="all">All Records</option>
+            <option value="recharge">Deposit / Recharge</option>
+            <option value="withdraw">Withdrawal</option>
+            <option value="checkin">Daily Check-In</option>
+            <option value="daily_income">Daily Plan Income</option>
+            <option value="commission">Team Commission</option>
+            <option value="plan_buy">Plan Purchase</option>
+          </select>
+          <i class="fa-solid fa-chevron-down filter-chevron"></i>
+        </div>
       </div>
 
       <div id="recordsList"></div>
@@ -111,6 +174,8 @@
   <script>
     Gritzo.renderBottomNav('mine');
     const urlTab = new URLSearchParams(window.location.search).get('tab') || 'all';
+    const validTabs = ['all', 'recharge', 'withdraw', 'checkin', 'daily_income', 'commission', 'plan_buy'];
+    let currentFilter = validTabs.includes(urlTab) ? urlTab : 'all';
 
     function formatDateIST(sqlStr) {
       if (!sqlStr) return '';
@@ -149,43 +214,55 @@
       if (t === 'plan_buy') return { title: 'Plan Investment', icon: 'fa-solid fa-bag-shopping', cls: 'ri-debit' };
       if (t === 'commission') return { title: 'Referral Commission', icon: 'fa-solid fa-users', cls: 'ri-credit' };
       if (t === 'checkin') return { title: 'Daily Check-In Bonus', icon: 'fa-solid fa-gift', cls: 'ri-credit' };
-      if (t === 'mission') return { title: 'Team Mission Reward', icon: 'fa-solid fa-trophy', cls: 'ri-credit' };
+      if (t === 'mission') return { title: 'Team Work Reward', icon: 'fa-solid fa-trophy', cls: 'ri-credit' };
       return { title: 'Account Adjustment', icon: 'fa-solid fa-sliders', cls: r.direction === 'credit' ? 'ri-credit' : 'ri-debit' };
     }
 
-    function renderRecords(tab, records) {
+    function formatGatewayName(gw) {
+      const g = String(gw || '').toLowerCase();
+      if (g === 'pay_a') return 'NOVA Pay';
+      if (g === 'pay_b') return 'Express Pay';
+      return String(gw || 'UPI').toUpperCase();
+    }
+
+    function renderRecords(filter, records) {
       const c = document.getElementById('recordsList');
       if (!records || records.length === 0) {
         const msg =
-          tab === 'recharge'
-            ? 'No recharge records found'
-            : tab === 'withdraw'
+          filter === 'recharge'
+            ? 'No deposit records found'
+            : filter === 'withdraw'
             ? 'No withdrawal records found'
-            : 'No income records found';
-        c.innerHTML = `<div class="lg-card empty-state"><i class="fa-solid fa-receipt"></i><div>${msg}</div></div>`;
+            : 'No records found';
+        c.innerHTML = `<div class="rec-card empty-state"><img src="/assets/ref/icons/no-data.png" alt="No data" style="width:105px;margin-bottom:8px;" /><div>${msg}</div></div>`;
         return;
       }
 
       c.innerHTML = records
         .map((r) => {
           const meta = getTypeMeta(r);
+          const cleanDesc = String(r.description || '').replace(/GRITZO/gi, 'NOVA').replace(/PAY_A/gi, 'NOVA Pay');
           let detailsHtml = '';
 
           if (r.type === 'withdraw' && r.net_amount !== undefined) {
             const feeVal = Number(r.fee || 0);
             const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
+            const acct = r.bank_account ? String(r.bank_account) : '';
+            const maskedAcct = acct.length > 4 ? '****' + acct.slice(-4) : acct;
             detailsHtml = `
               <div class="rec-details">
                 <div class="rd-item"><span>Requested</span><strong>${Gritzo.formatINR(r.amount)}</strong></div>
                 <div class="rd-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
-                <div class="rd-item"><span>Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
+                <div class="rd-item"><span>Net Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
+                ${maskedAcct ? `<div class="rec-meta-line">Bank: ${r.realname || ''} (${maskedAcct}${r.ifsc ? ' • ' + r.ifsc : ''})</div>` : ''}
+                ${r.admin_note ? `<div class="rec-meta-line">Note: ${r.admin_note}</div>` : ''}
               </div>`;
           } else if (r.type === 'recharge' && r.gateway) {
             detailsHtml = `
               <div class="rec-details" style="grid-template-columns:1fr 1fr;">
-                <div class="rd-item"><span>Gateway</span><strong>${r.gateway.toUpperCase()}</strong></div>
+                <div class="rd-item"><span>Channel</span><strong>${formatGatewayName(r.gateway)}</strong></div>
                 <div class="rd-item"><span>UTR / Ref</span><strong>${r.utr_ref || 'Not submitted'}</strong></div>
-                ${r.admin_note ? `<div class="rec-meta-line"><span>Note: ${r.admin_note}</span></div>` : ''}
+                ${r.admin_note ? `<div class="rec-meta-line">Note: ${r.admin_note}</div>` : ''}
               </div>`;
           }
 
@@ -199,7 +276,7 @@
                       <span class="rec-title">${meta.title}</span>
                       ${statusBadgeHtml(r.status)}
                     </div>
-                    <div class="rec-desc">${r.description}</div>
+                    <div class="rec-desc">${cleanDesc}</div>
                     <div class="rec-date"><i class="fa-regular fa-clock"></i> ${formatDateIST(r.created_at)}</div>
                   </div>
                 </div>
@@ -215,40 +292,56 @@
         .join('');
     }
 
-    async function switchTab(tab) {
-      document.querySelectorAll('.seg-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'recharge') document.title = 'Recharge Records | NOVA';
-      else if (tab === 'withdraw') document.title = 'Withdrawal Records | NOVA';
-      else document.title = 'All Income Records | NOVA';
+    function updatePageTitle(filter) {
+      const hdr = document.getElementById('pageHeaderTitle');
+      if (filter === 'recharge') {
+        document.title = 'Deposit History | NOVA';
+        if (hdr) hdr.textContent = 'Deposit History';
+      } else if (filter === 'withdraw') {
+        document.title = 'Withdrawal History | NOVA';
+        if (hdr) hdr.textContent = 'Withdrawal History';
+      } else {
+        document.title = 'Bills & Records | NOVA';
+        if (hdr) hdr.textContent = 'Bills & Records';
+      }
+    }
 
-      if (window.__PAGE_DATA__ && window.__PAGE_DATA__.tab === tab) {
-        const pd = window.__PAGE_DATA__;
+    async function loadFiltered(filter) {
+      currentFilter = filter;
+      const sel = document.getElementById('recordFilter');
+      if (sel) sel.value = filter;
+      updatePageTitle(filter);
+
+      const apiTab = filter === 'recharge' || filter === 'withdraw' ? filter : 'all';
+      let recs = [];
+
+      if (window.__PAGE_DATA__ && window.__PAGE_DATA__.tab === apiTab) {
+        recs = window.__PAGE_DATA__.records || [];
         window.__PAGE_DATA__ = null;
-        renderRecords(tab, pd.records);
-        if (tab === 'recharge' && (pd.records || []).some((r) => r.status === 'pending')) {
-          clearTimeout(window._rechPollTimer);
-          window._rechPollTimer = setTimeout(() => {
-            const active = document.querySelector('.seg-tab.active')?.dataset.tab;
-            if (active === 'recharge') switchTab('recharge');
-          }, 3000);
-        }
-        return;
+      } else {
+        const res = await Gritzo.api('/api/profit?tab=' + encodeURIComponent(apiTab));
+        recs = res.ok ? res.records : [];
       }
 
-      const res = await Gritzo.api('/api/profit?tab=' + encodeURIComponent(tab));
-      const recs = res.ok ? res.records : [];
-      renderRecords(tab, recs);
+      if (apiTab === 'all' && filter !== 'all') {
+        recs = recs.filter((r) => r.type === filter);
+      }
 
-      if (tab === 'recharge' && recs.some((r) => r.status === 'pending')) {
+      renderRecords(filter, recs);
+
+      if (filter === 'recharge' && recs.some((r) => r.status === 'pending')) {
         clearTimeout(window._rechPollTimer);
         window._rechPollTimer = setTimeout(() => {
-          const active = document.querySelector('.seg-tab.active')?.dataset.tab;
-          if (active === 'recharge') switchTab('recharge');
+          if (currentFilter === 'recharge') loadFiltered('recharge');
         }, 3000);
       }
     }
 
-    switchTab(['all', 'recharge', 'withdraw'].includes(urlTab) ? urlTab : 'all');
+    function onFilterChange(val) {
+      loadFiltered(val);
+    }
+
+    loadFiltered(currentFilter);
   </script>
 </body>
 </html>

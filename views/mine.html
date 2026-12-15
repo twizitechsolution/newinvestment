@@ -93,6 +93,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 6px;
       text-decoration: none;
       color: var(--ink);
@@ -109,7 +110,7 @@
       font-size: 18px;
       color: var(--primary);
     }
-    .q4-item span { font-size: 12px; font-weight: 600; }
+    .q4-item span { font-size: 11.5px; font-weight: 500; line-height: 1.25; }
 
     .section-head {
       display: flex;
@@ -258,10 +259,10 @@
           </div>
           <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
         </a>
-        <a class="stat-card-row" href="/app/foundation">
+        <a class="stat-card-row" href="/app/recharge">
           <div>
-            <div class="scr-lbl">NOVA Foundation</div>
-            <div class="scr-val">₹0.00</div>
+            <div class="scr-lbl">Recharge Wallet</div>
+            <div class="scr-val" id="rechargeWalletVal">₹0.00</div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
         </a>
@@ -366,8 +367,10 @@
       const refUrl = `${window.location.origin}/h5/pages/reset/register?id=${u.referral_code}`;
       const qrEl = document.getElementById('mineQrImg');
       if (qrEl) qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(refUrl)}`;
+      const rechWalletEl = document.getElementById('rechargeWalletVal');
+      if (rechWalletEl) rechWalletEl.textContent = Gritzo.formatINR(u.total_recharge);
       const rechEl = document.getElementById('rechargeVal');
-      if (rechEl) rechEl.textContent = Gritzo.formatINR(u.total_recharge);
+      if (rechEl) rechEl.textContent = Gritzo.formatINR(u.balance);
       if (res.settings && res.settings.app_download_url) {
         const vb = document.getElementById('novaVerifyBtn');
         if (vb) { vb.href = res.settings.app_download_url; vb.target = '_blank'; }
