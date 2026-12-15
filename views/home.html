@@ -288,6 +288,26 @@
       border-radius: 99px;
       background: var(--primary);
     }
+    .pc-buy-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 36px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #c40233 0%, #a5022b 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(196, 2, 51, 0.22);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .pc-buy-btn:active { transform: scale(0.985); opacity: 0.92; }
 
     /* Rolling Earnings Board */
     .rolling-board {
@@ -809,6 +829,7 @@
             </div>
             <div class="pc-prog-track"><div class="pc-prog-fill" style="width:${pct}%"></div></div>
           </div>
+          <button type="button" class="pc-buy-btn" onclick="event.stopPropagation(); Gritzo.navigate('/app/product-detail?id=${p.id}')">Buy Now <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></button>
         </div>`;
         })
         .join('');
