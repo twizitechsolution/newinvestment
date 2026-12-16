@@ -226,7 +226,7 @@
 
     function applyBal(me) {
       if (me && me.user) {
-        document.getElementById('depBalVal').textContent = Gritzo.formatINR(me.user.balance);
+        document.getElementById('depBalVal').textContent = Gritzo.formatINR(me.user.total_recharge);
       }
     }
     if (window.__USER_ME__) {
