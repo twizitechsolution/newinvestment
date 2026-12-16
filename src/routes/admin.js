@@ -496,7 +496,7 @@ router.post('/deposits/:id/approve', requireAdminApi, async (req, res) => {
   try {
     await db.transaction(async (tx) => {
       const upd = await tx.run(
-        "UPDATE deposits SET status = 'approved', admin_note = 'Approved by admin', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+        "UPDATE deposits SET status = 'approved', admin_note = 'Approved by admin' WHERE id = ? AND status = 'pending'",
         [dep.id]
       );
       if (upd.changes !== 1) throw new Error('ALREADY_PROCESSED');
@@ -539,7 +539,7 @@ router.post('/deposits/:id/reject', requireAdminApi, async (req, res) => {
   }
 
   const upd = await db.run(
-    "UPDATE deposits SET status = 'rejected', admin_note = 'Rejected by admin', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+    "UPDATE deposits SET status = 'rejected', admin_note = 'Rejected by admin' WHERE id = ? AND status = 'pending'",
     [dep.id]
   );
   if (upd.changes !== 1) {
