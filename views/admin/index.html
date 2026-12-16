@@ -389,7 +389,7 @@
       <div class="panel">
         <table>
           <thead>
-            <tr><th>ID</th><th>User</th><th>Amount</th><th>Gateway</th><th>Gateway Ref / Order No</th><th>Status</th><th>Date</th><th>Note</th></tr>
+            <tr><th>ID</th><th>User</th><th>Amount</th><th>Gateway</th><th>Gateway Ref / Order No</th><th>Status</th><th>Date</th><th>Action / Note</th></tr>
           </thead>
           <tbody id="depositsTbody"></tbody>
         </table>
@@ -1541,12 +1541,24 @@
           <td>${esc(d.utr_ref || d.gateway_order_no || '-')}<br><small style="color:#64748b;">${esc(d.mch_order_no || '')}</small></td>
           <td><span class="badge badge-${d.status}">${d.status}</span></td>
           <td><small>${esc(fmtDate12(d.created_at))}</small></td>
-          <td><small style="color:#64748b;">${esc(d.admin_note || (d.status === 'pending' ? 'Awaiting gateway callback' : '-'))}</small></td>
+          <td>
+            ${
+              d.status === 'pending'
+                ? `<button class="btn btn-success btn-sm" onclick="actDeposit(${d.id},'approve')">Approve</button>
+                   <button class="btn btn-danger btn-sm" onclick="actDeposit(${d.id},'reject')">Reject</button>`
+                : `<small style="color:#64748b;">${esc(d.admin_note || '-')}</small>`
+            }
+          </td>
         </tr>`
             )
             .join('')
         : '<tr><td colspan="8" style="text-align:center;color:#64748b;">No deposits found.</td></tr>';
       renderPager('depositsPager', res.page, res.total_pages, res.total, 'loadDeposits');
+    }
+    async function actDeposit(id, action) {
+      const res = await api(`/api/nova-manage-area/deposits/${id}/${action}`, { method: 'POST' });
+      toast(res.message || res.error);
+      loadDeposits();
     }
 
     let withdrawalsPage = 1;

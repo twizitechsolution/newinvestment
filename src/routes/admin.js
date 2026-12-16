@@ -10,6 +10,8 @@ const {
   creditDueDailyIncome,
   getISTDateStr,
   reassignUserWithCommissions,
+  distributeCommissions,
+  applyAutoReassignmentBeforeCommission,
 } = require('../services/finance');
 
 const router = express.Router();
@@ -481,18 +483,69 @@ router.get('/deposits', requireAdminApi, async (req, res) => {
   res.json({ ok: true, deposits: rows, page, limit, total, total_pages });
 });
 
-router.post('/deposits/:id/approve', requireAdminApi, (_req, res) => {
-  res.status(403).json({
-    ok: false,
-    error: 'Manual deposit approval is disabled. Deposits are verified automatically by the payment gateway.',
-  });
+router.post('/deposits/:id/approve', requireAdminApi, async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const dep = await db.get('SELECT * FROM deposits WHERE id = ?', [id]);
+  if (!dep) {
+    return res.status(404).json({ ok: false, error: 'Deposit not found.' });
+  }
+  if (dep.status !== 'pending') {
+    return res.status(400).json({ ok: false, error: 'Deposit is already processed.' });
+  }
+
+  try {
+    await db.transaction(async (tx) => {
+      const upd = await tx.run(
+        "UPDATE deposits SET status = 'approved', admin_note = 'Approved by admin', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+        [dep.id]
+      );
+      if (upd.changes !== 1) throw new Error('ALREADY_PROCESSED');
+
+      await tx.run('UPDATE users SET total_recharge = total_recharge + ? WHERE id = ?', [dep.amount, dep.user_id]);
+      await recordTransaction(
+        dep.user_id,
+        'recharge',
+        'recharge',
+        dep.amount,
+        'credit',
+        `Recharge Approved by Admin (#${dep.id})`,
+        tx
+      );
+
+      const depositor = await tx.get('SELECT name, phone FROM users WHERE id = ?', [dep.user_id]);
+      const masked = depositor ? String(depositor.phone || '').replace(/^(\d{3})\d+(\d{4})$/, '$1***$2') : '';
+      const who = depositor ? `${depositor.name} (${masked})` : `User #${dep.user_id}`;
+      await applyAutoReassignmentBeforeCommission(tx, dep);
+      await distributeCommissions(dep.user_id, dep.amount, `Deposit ₹${dep.amount} by ${who}`, tx);
+    });
+  } catch (err) {
+    if (err.message === 'ALREADY_PROCESSED') {
+      return res.status(400).json({ ok: false, error: 'Deposit is already processed.' });
+    }
+    return res.status(500).json({ ok: false, error: 'Failed to approve deposit.' });
+  }
+
+  res.json({ ok: true, message: 'Deposit approved and recharge wallet credited!' });
 });
 
-router.post('/deposits/:id/reject', requireAdminApi, (_req, res) => {
-  res.status(403).json({
-    ok: false,
-    error: 'Manual deposit rejection is disabled. Deposits are verified automatically by the payment gateway.',
-  });
+router.post('/deposits/:id/reject', requireAdminApi, async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const dep = await db.get('SELECT * FROM deposits WHERE id = ?', [id]);
+  if (!dep) {
+    return res.status(404).json({ ok: false, error: 'Deposit not found.' });
+  }
+  if (dep.status !== 'pending') {
+    return res.status(400).json({ ok: false, error: 'Deposit is already processed.' });
+  }
+
+  const upd = await db.run(
+    "UPDATE deposits SET status = 'rejected', admin_note = 'Rejected by admin', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+    [dep.id]
+  );
+  if (upd.changes !== 1) {
+    return res.status(400).json({ ok: false, error: 'Deposit is already processed.' });
+  }
+  res.json({ ok: true, message: 'Deposit rejected.' });
 });
 
 // Withdrawals (20 per page + search/filter)
