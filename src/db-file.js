@@ -240,6 +240,7 @@ CREATE TABLE IF NOT EXISTS transactions (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   source_user_id INTEGER NULL,
   type TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'all',
   direction TEXT NOT NULL,
   amount REAL NOT NULL,
   description TEXT NOT NULL DEFAULT '',
@@ -414,6 +415,11 @@ let initialized = false;
 async function initDb() {
   if (initialized) return;
   sqlite.exec(SQLITE_SCHEMA);
+  try {
+    sqlite.exec("ALTER TABLE transactions ADD COLUMN category TEXT NOT NULL DEFAULT 'all'");
+  } catch {
+    // Column already exists
+  }
   await seedData();
   initialized = true;
 }
