@@ -252,8 +252,9 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: rgba(196, 2, 51, 0.09);
-      color: var(--primary);
+      background: #f3efe4;
+      border: 1px solid rgba(36, 31, 12, 0.08);
+      color: #5b5856;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -441,14 +442,12 @@
           if (r.type === 'withdraw' && r.net_amount !== undefined) {
             const feeVal = Number(r.fee || 0);
             const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
-            const acct = r.bank_account ? String(r.bank_account) : '';
-            const maskedAcct = acct.length > 4 ? '****' + acct.slice(-4) : acct;
             const wdStateCls = st === 'approved' ? 'wd-approved' : st === 'pending' ? 'wd-pending' : 'wd-rejected';
             return `
               <div class="wd-card ${wdStateCls}">
                 <div class="wd-head">
                   <div class="wd-id-row">
-                    <span class="wd-id-pill">#WD-${r.id}</span>
+                    <i class="fa-regular fa-clock" style="font-size:11px;color:#929292;"></i>
                     <span>${formatDateIST(r.created_at)}</span>
                   </div>
                   ${statusBadgeHtml(r.status)}
@@ -458,7 +457,7 @@
                     <div class="wd-bank-ico"><i class="fa-solid fa-building-columns"></i></div>
                     <div>
                       <div class="wd-net-amt">${Gritzo.formatINR(r.net_amount)}</div>
-                      <div class="wd-to-sub">To: ${r.realname || 'Bank Account'}${maskedAcct ? ' · ' + maskedAcct : ''}</div>
+                      <div class="wd-to-sub">To: ${r.realname || 'Bank Account'}</div>
                     </div>
                   </div>
                   <span class="wd-mode-tag">IMPS / NEFT</span>
@@ -471,10 +470,6 @@
                   <div class="wd-kv-row">
                     <span>Processing Fee (${feePct}%)</span>
                     <strong class="red">-${Gritzo.formatINR(feeVal)}</strong>
-                  </div>
-                  <div class="wd-kv-row">
-                    <span>Bank / IFSC</span>
-                    <strong>${maskedAcct || '-'}${r.ifsc ? ' · ' + r.ifsc : ''}</strong>
                   </div>
                   ${r.admin_note ? `<div class="wd-kv-row"><span>Remark</span><strong>${r.admin_note}</strong></div>` : ''}
                 </div>
