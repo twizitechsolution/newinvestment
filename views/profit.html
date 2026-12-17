@@ -199,6 +199,107 @@
       padding-top: 5px;
       border-top: 1px dashed rgba(36, 31, 12, 0.08);
     }
+
+    /* Executive Withdrawal Payout Receipt Card */
+    .wd-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      border: 1px solid rgba(36, 31, 12, 0.06);
+      box-shadow: 0 3px 10px rgba(36, 31, 12, 0.045);
+      border-left: 3.5px solid var(--primary);
+    }
+    .wd-card.wd-approved { border-left-color: var(--success-dark); }
+    .wd-card.wd-pending { border-left-color: #d97706; }
+    .wd-card.wd-rejected { border-left-color: var(--primary); }
+    .wd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(36, 31, 12, 0.09);
+      margin-bottom: 11px;
+    }
+    .wd-id-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #737373;
+    }
+    .wd-id-pill {
+      background: #f4efe2;
+      color: var(--ink);
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+    .wd-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .wd-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wd-bank-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(196, 2, 51, 0.09);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .wd-net-amt {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .wd-to-sub {
+      font-size: 11.5px;
+      color: #737373;
+      margin-top: 2px;
+    }
+    .wd-mode-tag {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #737373;
+      background: #f7f4ec;
+      border: 1px solid rgba(36, 31, 12, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .wd-kv-box {
+      background: #faf8f2;
+      border: 1px solid rgba(36, 31, 12, 0.05);
+      border-radius: 10px;
+      padding: 2px 11px;
+    }
+    .wd-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(36, 31, 12, 0.05);
+    }
+    .wd-kv-row:last-child { border-bottom: none; }
+    .wd-kv-row span { color: #8e8b8a; }
+    .wd-kv-row strong { color: var(--ink); font-weight: 500; }
+    .wd-kv-row strong.red { color: var(--primary); }
+    .wd-kv-row strong.green { color: var(--success-dark); }
   </style>
 </head>
 <body>
@@ -342,13 +443,41 @@
             const feePct = r.amount > 0 ? Math.round((feeVal / r.amount) * 100) : 0;
             const acct = r.bank_account ? String(r.bank_account) : '';
             const maskedAcct = acct.length > 4 ? '****' + acct.slice(-4) : acct;
-            detailsHtml = `
-              <div class="rec-details">
-                <div class="rd-item"><span>Requested</span><strong>${Gritzo.formatINR(r.amount)}</strong></div>
-                <div class="rd-item"><span>Fee (${feePct}%)</span><strong class="red">-${Gritzo.formatINR(feeVal)}</strong></div>
-                <div class="rd-item"><span>Net Credited</span><strong class="green">${Gritzo.formatINR(r.net_amount)}</strong></div>
-                ${maskedAcct ? `<div class="rec-meta-line">Bank: ${r.realname || ''} (${maskedAcct}${r.ifsc ? ' • ' + r.ifsc : ''})</div>` : ''}
-                ${r.admin_note ? `<div class="rec-meta-line">Remark: ${r.admin_note}</div>` : ''}
+            const wdStateCls = st === 'approved' ? 'wd-approved' : st === 'pending' ? 'wd-pending' : 'wd-rejected';
+            return `
+              <div class="wd-card ${wdStateCls}">
+                <div class="wd-head">
+                  <div class="wd-id-row">
+                    <span class="wd-id-pill">#WD-${r.id}</span>
+                    <span>${formatDateIST(r.created_at)}</span>
+                  </div>
+                  ${statusBadgeHtml(r.status)}
+                </div>
+                <div class="wd-hero">
+                  <div class="wd-hero-left">
+                    <div class="wd-bank-ico"><i class="fa-solid fa-building-columns"></i></div>
+                    <div>
+                      <div class="wd-net-amt">${Gritzo.formatINR(r.net_amount)}</div>
+                      <div class="wd-to-sub">To: ${r.realname || 'Bank Account'}${maskedAcct ? ' · ' + maskedAcct : ''}</div>
+                    </div>
+                  </div>
+                  <span class="wd-mode-tag">IMPS / NEFT</span>
+                </div>
+                <div class="wd-kv-box">
+                  <div class="wd-kv-row">
+                    <span>Requested Amount</span>
+                    <strong>${Gritzo.formatINR(r.amount)}</strong>
+                  </div>
+                  <div class="wd-kv-row">
+                    <span>Processing Fee (${feePct}%)</span>
+                    <strong class="red">-${Gritzo.formatINR(feeVal)}</strong>
+                  </div>
+                  <div class="wd-kv-row">
+                    <span>Bank / IFSC</span>
+                    <strong>${maskedAcct || '-'}${r.ifsc ? ' · ' + r.ifsc : ''}</strong>
+                  </div>
+                  ${r.admin_note ? `<div class="wd-kv-row"><span>Remark</span><strong>${r.admin_note}</strong></div>` : ''}
+                </div>
               </div>`;
           } else if (r.type === 'recharge' && r.gateway) {
             detailsHtml = `
