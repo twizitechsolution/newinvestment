@@ -26,7 +26,7 @@
       gap: 8px;
     }
     .ov-lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .ov-val { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .ov-val { font-size: 16px; font-weight: 500; color: var(--primary); }
     .ov-val.dark { color: var(--ink); }
 
     .invite-card {
@@ -60,7 +60,7 @@
       background: var(--primary);
       color: #fff;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -71,7 +71,7 @@
     .inv-uid strong { color: var(--ink); }
     .inv-link {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink);
       word-break: break-all;
       line-height: 1.35;
@@ -102,7 +102,7 @@
     }
     .metric-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink);
       margin-bottom: 8px;
     }
@@ -114,7 +114,7 @@
       grid-template-columns: repeat(4, 1fr);
       text-align: center;
     }
-    .mg-lbl { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+    .mg-lbl { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 5px; }
     .mg-val { font-size: 14px; font-weight: 600; color: var(--primary); }
 
     .rules-card {
@@ -125,7 +125,7 @@
     }
     .rules-sub {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink);
       margin: 12px 0 6px;
     }
@@ -152,7 +152,7 @@
     .member-row:last-child { border-bottom: none; }
     .lvl-badge {
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 500;
       padding: 2px 7px;
       border-radius: 99px;
       background: var(--bg-color-grey);
@@ -302,11 +302,11 @@
             (m) => `
           <div class="member-row">
             <div>
-              <div style="font-weight:700;font-size:13.5px;color:var(--ink);">${m.masked_phone} <span class="lvl-badge">L${m.level}</span></div>
+              <div style="font-weight: 500;font-size:13.5px;color:var(--ink);">${m.masked_phone} <span class="lvl-badge">L${m.level}</span></div>
               <div style="font-size:11.5px;color:var(--muted);">${m.name} &bull; ${m.vip_level}</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-weight:700;color:var(--primary);font-size:13.5px;">${Gritzo.formatINR(m.total_recharge)}</div>
+              <div style="font-weight: 500;color:var(--primary);font-size:13.5px;">${Gritzo.formatINR(m.total_recharge)}</div>
               <div style="font-size:11px;color:var(--muted);">Recharge</div>
             </div>
           </div>`
