@@ -338,7 +338,7 @@
       const idx = plans.findIndex((p) => p.id === planId);
       currentPlan = idx >= 0 ? plans[idx] : plans[0];
       if (!currentPlan) return;
-      const thumb = currentPlan.image_url || '/img/godrej-p.jpg';
+      const thumb = currentPlan.image_url || '/img/godrej-p1.jpg';
       const pct = Math.min(96, 78 + ((currentPlan.id * 7) % 19));
       const ratio = currentPlan.price > 0 ? ((currentPlan.daily_income / currentPlan.price) * 100).toFixed(2) : '0.00';
 

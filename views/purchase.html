@@ -201,7 +201,7 @@
           .map((p, idx) => {
             const isHot = p.badge === 'Recommended' || p.badge === 'VIP' || /recommended/i.test(p.title);
             const pct = Math.min(96, 78 + ((p.id * 7 + idx * 5) % 18));
-            const thumb = p.image_url || '/img/godrej-p.jpg';
+            const thumb = p.image_url || '/img/godrej-p1.jpg';
             return `
           <div class="product-card" onclick="location.href='/app/product-detail?id=${p.id}'">
             ${isHot ? '<img src="/assets/ref/icons/hot1.png" alt="HOT" style="position:absolute;top:0;left:0;width:62px;height:62px;z-index:3;pointer-events:none;" />' : ''}
