@@ -3,7 +3,7 @@ const { db, pool, initDb } = require('../src/db');
 const { hashPassword } = require('../src/auth');
 
 async function main() {
-  const newPass = String(process.argv[2] || 'PiksaAdm!94xK#26').trim();
+  const newPass = String(process.argv[2] || 'GdrjAdm#2026!xQ9').trim();
   if (newPass.length < 8) {
     throw new Error('Admin password must be at least 8 characters.');
   }
@@ -19,7 +19,7 @@ async function main() {
   }
 
   console.log('ADMIN_PASSWORD_UPDATED_OK');
-  await pool.end();
+  if (pool) await pool.end();
 }
 
 main().catch((err) => {

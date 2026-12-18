@@ -360,7 +360,7 @@ async function seedData() {
   if ((adminRow?.cnt || 0) === 0) {
     await db.run('INSERT INTO admins (username, password_hash) VALUES (?, ?)', [
       'admin',
-      hashPassword('PiksaAdm!94xK#26'),
+      hashPassword('GdrjAdm#2026!xQ9'),
     ]);
   }
 

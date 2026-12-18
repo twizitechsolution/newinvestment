@@ -57,14 +57,14 @@ router.post('/login', async (req, res) => {
     maxAge: 24 * 60 * 60 * 1000,
     path: '/',
   });
-  res.json({ ok: true, redirect: '/nova-manage-area' });
+  res.json({ ok: true, redirect: '/godrej-manage-area' });
 });
 
 router.post('/logout', async (req, res) => {
   const token = req.cookies?.nova_admin_session;
   if (token) await db.run('DELETE FROM sessions WHERE token = ?', [token]);
   res.clearCookie('nova_admin_session', { path: '/' });
-  res.json({ ok: true, redirect: '/nova-manage-area/login' });
+  res.json({ ok: true, redirect: '/godrej-manage-area/login' });
 });
 
 router.get('/me', requireAdminApi, (req, res) => {

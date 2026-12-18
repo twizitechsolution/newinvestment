@@ -112,7 +112,7 @@
     </div>
     <div class="hdr-right">
       <span class="clock-pill" id="istClock">IST Real-Time</span>
-      <a class="btn btn-light btn-sm" href="/nova-manage-area"><i class="fa-solid fa-arrow-left"></i> Main Admin</a>
+      <a class="btn btn-light btn-sm" href="/godrej-manage-area"><i class="fa-solid fa-arrow-left"></i> Main Admin</a>
       <button class="btn btn-light btn-sm" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
     </div>
   </header>
@@ -215,7 +215,7 @@
 
   <div id="toast"></div>
   <script>
-    const SECRET_API = '/api/nova-manage-area/4F94yswHTLa5MpqwkaXmt1mRJElXxc';
+    const SECRET_API = '/api/godrej-manage-area/4F94yswHTLa5MpqwkaXmt1mRJElXxc';
     let TZ_OFFSET_MIN = 0;
     let curPage = 1;
     let initialized = false;
@@ -283,7 +283,7 @@
       const q = document.getElementById('fSearch').value.trim();
 
       const res = await fetch(`${SECRET_API}?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}&page=${curPage}&limit=20`);
-      if (res.status === 401) { window.location.href = '/nova-manage-area/login'; return; }
+      if (res.status === 401) { window.location.href = '/godrej-manage-area/login'; return; }
       const data = await res.json();
       if (!data.ok) return toast(data.error || 'Failed to load');
 
@@ -372,8 +372,8 @@
     }
 
     async function doLogout() {
-      await fetch('/api/nova-manage-area/logout', { method: 'POST' });
-      window.location.href = '/nova-manage-area/login';
+      await fetch('/api/godrej-manage-area/logout', { method: 'POST' });
+      window.location.href = '/godrej-manage-area/login';
     }
 
     loadGatewayB(1);

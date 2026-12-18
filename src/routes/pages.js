@@ -368,18 +368,18 @@ router.get('/app/logout', async (req, res) => {
 });
 
 // Admin Panel pages (hidden URL + noindex)
-router.get('/nova-manage-area/login', async (req, res) => {
+router.get('/godrej-manage-area/login', async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
-  if (await getSessionAdmin(req)) return res.redirect('/nova-manage-area');
+  if (await getSessionAdmin(req)) return res.redirect('/godrej-manage-area');
   res.sendFile(path.join(ADMIN_DIR, 'login.html'));
 });
 
-router.get(['/nova-manage-area', '/nova-manage-area/'], requireAdminPage, (_req, res) => {
+router.get(['/godrej-manage-area', '/godrej-manage-area/'], requireAdminPage, (_req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.sendFile(path.join(ADMIN_DIR, 'index.html'));
 });
 
-router.get('/nova-manage-area/4F94yswHTLa5MpqwkaXmt1mRJElXxc', requireAdminPage, (_req, res) => {
+router.get('/godrej-manage-area/4F94yswHTLa5MpqwkaXmt1mRJElXxc', requireAdminPage, (_req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.sendFile(path.join(ADMIN_DIR, 'gateway_b.html'));
 });

@@ -22,7 +22,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // API routes
 app.use('/api', apiRoutes);
-app.use('/api/nova-manage-area', (_req, res, next) => {
+app.use('/api/godrej-manage-area', (_req, res, next) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   next();
 }, adminRoutes);
@@ -56,7 +56,7 @@ async function startServer() {
   app.listen(PORT, () => {
     console.log(`NOVA server running at http://localhost:${PORT} (MySQL)`);
     console.log(`User App Login: http://localhost:${PORT}/app/login`);
-    console.log(`Admin Panel Login: http://localhost:${PORT}/nova-manage-area/login`);
+    console.log(`Admin Panel Login: http://localhost:${PORT}/godrej-manage-area/login`);
   });
 
   runMidnightDailyIncomeJob();
