@@ -47,7 +47,7 @@
       padding: 8px 14px;
       border-radius: 99px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       margin-bottom: 18px;
     }
   </style>
@@ -76,8 +76,24 @@
         document.title = 'Payment Verification Pending | Godrej';
         circle.classList.add('pending');
         icon.className = 'fa-regular fa-clock';
-        title.textContent = 'Verification Pending';
-        desc.textContent = 'We have not received bank confirmation yet. Your wallet will credit automatically once verified; wrong or fake UTRs will automatically fail.';
+        title.textContent = 'Verifying Payment...';
+        desc.textContent = 'Checking payment status with the gateway. Your wallet will be credited immediately once confirmed.';
+        const ord = window.__PAY_STATUS__ && window.__PAY_STATUS__.mch_order_no;
+        if (ord) {
+          setTimeout(() => {
+            fetch('/api/pay/verify-order?order=' + encodeURIComponent(ord), { credentials: 'same-origin' })
+              .then((r) => r.json())
+              .then((d) => {
+                if (d && d.status === 'approved') {
+                  circle.classList.remove('pending');
+                  icon.className = 'fa-solid fa-check';
+                  title.textContent = 'Payment Successful!';
+                  desc.textContent = 'Your recharge payment has been verified and credited to your Recharge Wallet.';
+                }
+              })
+              .catch(() => {});
+          }, 1200);
+        }
       } else if (st === 'failed' || st === 'rejected' || st === 'cancelled') {
         document.title = 'Payment Failed | Godrej';
         circle.classList.add('failed');

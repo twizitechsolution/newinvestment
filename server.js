@@ -62,7 +62,7 @@ async function startServer() {
   runMidnightDailyIncomeJob();
   reconcilePendingDeposits().catch(() => {});
   setInterval(runMidnightDailyIncomeJob, 60 * 1000);
-  setInterval(() => reconcilePendingDeposits().catch(() => {}), 2 * 60 * 1000);
+  setInterval(() => reconcilePendingDeposits().catch(() => {}), 60 * 1000);
 }
 
 startServer().catch((err) => {

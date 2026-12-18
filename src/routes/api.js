@@ -14,6 +14,7 @@ const {
   getTeamData,
   getTodayDateStr,
   getMissionStatus,
+  reconcileRecentWatchPayDeposits,
   getUserMergedRechargeRecords,
 } = require('../services/finance');
 const { createPayinOrder, verifySign } = require('../services/watchpay');
@@ -171,7 +172,8 @@ router.post('/auth/logout', async (req, res) => {
 
 // Current User Profile & Settings
 router.get('/me', requireUserApi, async (req, res) => {
-  const u = req.user;
+  await reconcileRecentWatchPayDeposits(req.user.id).catch(() => {});
+  const u = (await db.get('SELECT * FROM users WHERE id = ?', [req.user.id])) || req.user;
   const bank = await db.get('SELECT realname, bank_account, ifsc, updated_at FROM bank_accounts WHERE user_id = ?', [
     u.id,
   ]);
@@ -1039,6 +1041,9 @@ router.get('/purchase', requireUserApi, async (req, res) => {
 // Account Records (/app/profit)
 router.get('/profit', requireUserApi, async (req, res) => {
   const tab = String(req.query.tab || 'all').toLowerCase();
+  if (tab === 'recharge' || tab === 'all') {
+    await reconcileRecentWatchPayDeposits(req.user.id).catch(() => {});
+  }
   let rows;
   if (tab === 'recharge') {
     rows = await getUserMergedRechargeRecords(req.user.id);
@@ -1069,6 +1074,18 @@ router.get('/profit', requireUserApi, async (req, res) => {
     ).map((t) => ({ ...t, status: 'approved' }));
   }
   res.json({ ok: true, tab, records: rows });
+});
+
+router.get('/pay/verify-order', requireUserApi, async (req, res) => {
+  const mchOrderNo = String(req.query.order || '').trim();
+  await reconcileRecentWatchPayDeposits(req.user.id).catch(() => {});
+  let dep = mchOrderNo
+    ? await db.get('SELECT status, amount FROM deposits WHERE mch_order_no = ? AND user_id = ?', [mchOrderNo, req.user.id])
+    : null;
+  if (!dep && mchOrderNo) {
+    dep = await db.get('SELECT status, amount FROM gateway_b_orders WHERE mch_order_no = ? AND user_id = ?', [mchOrderNo, req.user.id]);
+  }
+  res.json({ ok: true, status: dep ? dep.status : 'pending' });
 });
 
 module.exports = router;

@@ -12,6 +12,8 @@ const {
   reassignUserWithCommissions,
   distributeCommissions,
   applyAutoReassignmentBeforeCommission,
+  reconcilePendingDeposits,
+  reconcileRecentWatchPayDeposits,
 } = require('../services/finance');
 
 const router = express.Router();
@@ -445,6 +447,8 @@ router.delete('/plans/:id', requireAdminApi, async (req, res) => {
 
 // Deposits (20 per page + search/filter; background job handles >1h pending expiry)
 router.get('/deposits', requireAdminApi, async (req, res) => {
+  await reconcileRecentWatchPayDeposits().catch(() => {});
+  await reconcilePendingDeposits().catch(() => {});
   const status = String(req.query.status || 'all');
   const q = String(req.query.q || '').trim();
   const limit = Math.min(100, Math.max(1, parseInt(req.query.limit || '20', 10) || 20));

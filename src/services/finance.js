@@ -394,6 +394,113 @@ async function reconcilePendingDeposits() {
   }
 }
 
+async function reconcileRecentWatchPayDeposits(userId = null) {
+  const userFilter = userId ? 'AND user_id = ?' : '';
+  const params = userId ? [userId] : [];
+  const recentA = await db.all(
+    `SELECT * FROM deposits
+     WHERE status = 'pending' AND gateway = 'watchpay' AND mch_order_no IS NOT NULL
+       AND created_at > DATE_SUB(NOW(), INTERVAL 60 MINUTE) ${userFilter}
+     ORDER BY id DESC LIMIT 20`,
+    params
+  );
+
+  let approved = 0;
+  if (recentA.length > 0) {
+    const results = await Promise.all(
+      recentA.map(async (dep) => ({
+        dep,
+        paidInfo: await queryPayinOrder(dep.mch_order_no).catch(() => ({ paid: false })),
+      }))
+    );
+    for (const { dep, paidInfo } of results) {
+      if (!paidInfo.paid) continue;
+      const creditAmt = paidInfo.amount > 0 ? paidInfo.amount : dep.amount;
+      try {
+        await db.transaction(async (tx) => {
+          const upd = await tx.run(
+            "UPDATE deposits SET status = 'approved', utr_ref = ?, gateway_order_no = ?, admin_note = 'Auto-approved via WatchPay', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+            [paidInfo.orderNo || dep.utr_ref, paidInfo.orderNo || dep.gateway_order_no, dep.id]
+          );
+          if (upd.changes !== 1) return;
+          await tx.run('UPDATE users SET total_recharge = total_recharge + ? WHERE id = ?', [creditAmt, dep.user_id]);
+          await recordTransaction(
+            dep.user_id,
+            'recharge',
+            'recharge',
+            creditAmt,
+            'credit',
+            `WatchPay Recharge Approved (#${dep.id})`,
+            tx
+          );
+          const u = await tx.get('SELECT name, phone FROM users WHERE id = ?', [dep.user_id]);
+          const who = u ? `${u.name} (${u.phone})` : `User #${dep.user_id}`;
+          await applyAutoReassignmentBeforeCommission(tx, dep);
+          await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
+          await incrementGatewayApprovedCount(tx, false);
+          approved += 1;
+        });
+      } catch {
+        // Ignore transient lock
+      }
+    }
+  }
+
+  const gw2 = await getGatewayBConfig();
+  const gw2Cfg = gw2.base_url && gw2.mch_id && gw2.payin_key
+    ? { baseUrl: gw2.base_url, mchId: gw2.mch_id, payinKey: gw2.payin_key, payType: gw2.pay_type || '101' }
+    : null;
+  if (gw2Cfg) {
+    const recentB = await db.all(
+      `SELECT * FROM gateway_b_orders
+       WHERE status = 'pending' AND mch_order_no IS NOT NULL
+         AND created_at > DATE_SUB(NOW(), INTERVAL 60 MINUTE) ${userFilter}
+       ORDER BY id DESC LIMIT 20`,
+      params
+    );
+    if (recentB.length > 0) {
+      const resultsB = await Promise.all(
+        recentB.map(async (dep) => ({
+          dep,
+          paidInfo: await queryPayinOrder(dep.mch_order_no, gw2Cfg).catch(() => ({ paid: false })),
+        }))
+      );
+      for (const { dep, paidInfo } of resultsB) {
+        if (!paidInfo.paid) continue;
+        const creditAmt = paidInfo.amount > 0 ? paidInfo.amount : dep.amount;
+        try {
+          await db.transaction(async (tx) => {
+            const upd = await tx.run(
+              "UPDATE gateway_b_orders SET status = 'approved', utr_ref = ?, gateway_order_no = ?, admin_note = 'Auto-approved via Gateway B', processed_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'",
+              [paidInfo.orderNo || dep.utr_ref, paidInfo.orderNo || dep.gateway_order_no, dep.id]
+            );
+            if (upd.changes !== 1) return;
+            await tx.run(
+              'UPDATE users SET total_recharge = total_recharge + ?, gateway_b_recharge_balance = gateway_b_recharge_balance + ? WHERE id = ?',
+              [creditAmt, creditAmt, dep.user_id]
+            );
+            await recordTransaction(
+              dep.user_id,
+              'recharge',
+              'recharge',
+              creditAmt,
+              'credit',
+              `WatchPay Recharge Approved (#${dep.id})`,
+              tx
+            );
+            await incrementGatewayApprovedCount(tx, true);
+            await applyGatewayBTransferOnApproval(tx, dep);
+            approved += 1;
+          });
+        } catch {
+          // Ignore transient lock
+        }
+      }
+    }
+  }
+  return { approved };
+}
+
 async function getUserMergedRechargeRecords(userId) {
   const rowsA = await db.all(
     'SELECT id, amount, gateway, utr_ref, status, admin_note, created_at FROM deposits WHERE user_id = ? ORDER BY id DESC',
@@ -636,5 +743,6 @@ module.exports = {
   getTodayDateStr,
   getMissionStatus,
   reconcilePendingDeposits,
+  reconcileRecentWatchPayDeposits,
   getUserMergedRechargeRecords,
 };
