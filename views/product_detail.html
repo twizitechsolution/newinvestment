@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Product Details | NOVA</title>
+  <title>Product Details | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -181,7 +181,7 @@
       height: 100px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid rgba(196, 2, 51, 0.2);
+      border: 1px solid rgba(200, 0, 94, 0.2);
       flex-shrink: 0;
     }
     .bs-close {
@@ -217,7 +217,7 @@
       height: 28px;
       border-radius: 4px;
       border: none;
-      background: #e4decd;
+      background: #f3ecf0;
       color: var(--ink);
       font-size: 15px;
       font-weight: 600;
@@ -338,7 +338,7 @@
       const idx = plans.findIndex((p) => p.id === planId);
       currentPlan = idx >= 0 ? plans[idx] : plans[0];
       if (!currentPlan) return;
-      const thumb = currentPlan.image_url || '/img/nova-p1.jpg';
+      const thumb = currentPlan.image_url || '/img/godrej-p.jpg';
       const pct = Math.min(96, 78 + ((currentPlan.id * 7) % 19));
       const ratio = currentPlan.price > 0 ? ((currentPlan.daily_income / currentPlan.price) * 100).toFixed(2) : '0.00';
 

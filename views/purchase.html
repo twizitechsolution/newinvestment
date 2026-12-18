@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Products | NOVA</title>
+  <title>Products | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -17,7 +17,7 @@
     .summary-card {
       padding: 16px 14px;
       border-radius: 12px;
-      background: radial-gradient(90% 110% at 10% 0, rgba(202, 50, 39, 0.14) 0, rgba(255, 255, 255, 0) 55%),
+      background: radial-gradient(90% 110% at 10% 0, rgba(200, 0, 94, 0.14) 0, rgba(255, 255, 255, 0) 55%),
                   linear-gradient(135deg, rgba(255, 255, 255, 0.88), #ffffff);
       box-shadow: var(--card-shadow);
     }
@@ -97,7 +97,7 @@
       height: 36px;
       border: none;
       border-radius: 9px;
-      background: linear-gradient(135deg, #c40233 0%, #a5022b 100%);
+      background: linear-gradient(135deg, #c8005e 0%, #9e004a 100%);
       color: #ffffff;
       font-size: 13px;
       font-weight: 500;
@@ -107,7 +107,7 @@
       justify-content: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(196, 2, 51, 0.22);
+      box-shadow: 0 3px 8px rgba(200, 0, 94, 0.22);
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .pc-buy-btn:active { transform: scale(0.985); opacity: 0.92; }
@@ -149,8 +149,7 @@
             <div class="sc-amt" id="investedAmt">₹0.00</div>
           </div>
           <div class="sc-brand">
-            <span class="sc-brand-dot">N</span>
-            <span class="sc-brand-txt">NOVA</span>
+            <img src="/assets/img/godrej-logo.png" alt="Godrej" style="height:22px;width:auto;display:block;object-fit:contain;" />
           </div>
         </div>
         <div class="sc-bottom">
@@ -202,7 +201,7 @@
           .map((p, idx) => {
             const isHot = p.badge === 'Recommended' || p.badge === 'VIP' || /recommended/i.test(p.title);
             const pct = Math.min(96, 78 + ((p.id * 7 + idx * 5) % 18));
-            const thumb = p.image_url || '/img/nova-p1.jpg';
+            const thumb = p.image_url || '/img/godrej-p.jpg';
             return `
           <div class="product-card" onclick="location.href='/app/product-detail?id=${p.id}'">
             ${isHot ? '<img src="/assets/ref/icons/hot1.png" alt="HOT" style="position:absolute;top:0;left:0;width:62px;height:62px;z-index:3;pointer-events:none;" />' : ''}

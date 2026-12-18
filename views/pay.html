@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Complete Payment | NOVA</title>
+  <title>Complete Payment | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -47,7 +47,7 @@
       height: 210px;
       margin: 8px auto 12px;
       border-radius: 12px;
-      border: 1.5px solid rgba(196, 2, 51, 0.2);
+      border: 1.5px solid rgba(200, 0, 94, 0.2);
       padding: 8px;
       background: #fff;
     }
@@ -214,7 +214,7 @@
       document.getElementById('upiIdVal').textContent = res.upi_id;
       document.getElementById('remarkVal').textContent = 'GRZ' + res.order.id;
 
-      upiQuery = `pa=${encodeURIComponent(res.upi_id)}&pn=${encodeURIComponent(res.upi_name || 'NOVA Pay')}&am=${res.order.amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('GRZ' + res.order.id)}`;
+      upiQuery = `pa=${encodeURIComponent(res.upi_id)}&pn=${encodeURIComponent(res.upi_name || 'Godrej Pay')}&am=${res.order.amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('GRZ' + res.order.id)}`;
 
       document.getElementById('btnPhonePe').href = 'phonepe://pay?' + upiQuery;
       document.getElementById('btnGPay').href = 'tez://upi/pay?' + upiQuery;

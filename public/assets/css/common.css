@@ -1,26 +1,26 @@
 @import url('/assets/ref/font/iconfont.css');
 
 :root {
-  --bg-color: #e4decd;
+  --bg-color: #f3ecf0;
   --bg-color2: #ffffff;
-  --bg-color3: #d1c7b3;
-  --bg-color4: rgba(202, 50, 39, 0.1);
-  --bg-color-grey: rgba(202, 50, 39, 0.2);
-  --primary: #c40233;
-  --primary-dark: #9a0228;
-  --primary-light: #ef6b4d;
-  --accent: #c40233;
+  --bg-color3: #e6dce1;
+  --bg-color4: rgba(200, 0, 94, 0.08);
+  --bg-color-grey: rgba(200, 0, 94, 0.16);
+  --primary: #c8005e;
+  --primary-dark: #9e004a;
+  --primary-light: #e63c8b;
+  --accent: #c8005e;
   --success: #29b865;
   --success-dark: #1c9957;
   --danger: #e53935;
   --warning: #9f6a00;
-  --bg-page: #e4decd;
-  --ink: #241f0c;
-  --muted: #8e8b8a;
-  --muted-dark: #737373;
-  --border: rgba(36, 31, 12, 0.08);
-  --card-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
-  --card-shadow-lg: 0 5px 14px rgba(0, 0, 0, 0.08);
+  --bg-page: #f3ecf0;
+  --ink: #24171d;
+  --muted: #8e8589;
+  --muted-dark: #6f666a;
+  --border: rgba(36, 23, 29, 0.08);
+  --card-shadow: 0 5px 12px rgba(36, 23, 29, 0.05);
+  --card-shadow-lg: 0 5px 14px rgba(36, 23, 29, 0.08);
 }
 
 * {
@@ -171,7 +171,7 @@ input, button, select, textarea {
   align-items: center;
   justify-content: center;
   font-size: 21px;
-  box-shadow: 0 4px 14px rgba(202, 50, 39, 0.45);
+  box-shadow: 0 4px 14px rgba(200, 0, 94, 0.45);
   z-index: 98;
   cursor: pointer;
   text-decoration: none;
@@ -184,7 +184,7 @@ input, button, select, textarea {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid rgba(196, 2, 51, 0.35);
+  border: 2px solid rgba(200, 0, 94, 0.35);
   animation: novaPulse 2.2s infinite ease-out;
   pointer-events: none;
 }
@@ -261,7 +261,7 @@ input, button, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 10px rgba(196, 2, 51, 0.25);
+  box-shadow: 0 4px 10px rgba(200, 0, 94, 0.25);
   transition: opacity 0.15s ease, transform 0.12s ease;
   text-decoration: none;
 }

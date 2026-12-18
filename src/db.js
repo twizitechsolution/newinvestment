@@ -189,7 +189,7 @@ async function seedData() {
     telegram_channel: 'https://t.me/+PFpsBOui5eg2ZTQ0',
     telegram_support: 'https://t.me/gritzo000_milk',
     upi_id: '9234502187@mbkns',
-    upi_name: 'NOVA Pay',
+    upi_name: 'Godrej Pay',
     upi_qr_image: '',
     watchpay_enabled: '1',
     watchpay_base_url: 'https://interface.sskking.com',
@@ -203,7 +203,7 @@ async function seedData() {
     upline_bonus_cap_enabled: '0',
     upline_bonus_cap_amount: '2000',
     announcement_text:
-      '🙏 WELCOME TO NOVA 🙏 NOVA is offering All Plan Daily Income Daily Withdraw. Become a return partner by investing in NOVA today and secure your future. Thank you for joining us.',
+      '🙏 WELCOME TO Godrej 🙏 Godrej is offering All Plan Daily Income Daily Withdraw. Become a return partner by investing in Godrej today and secure your future. Thank you for joining us.',
   };
 
   for (const [k, v] of Object.entries(defaultSettings)) {
@@ -223,22 +223,22 @@ async function seedData() {
     await db.run(
       `INSERT INTO users (id, name, phone, password_hash, plain_password, referral_code, vip_level, balance, total_recharge, total_withdraw)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [1060, 'NOVA Member', '7013893166', hashPassword('123456'), '123456', 'LEYTUP', 'VIP0', 0, 0, 0]
+      [1060, 'Godrej Member', '7013893166', hashPassword('123456'), '123456', 'LEYTUP', 'VIP0', 0, 0, 0]
     );
   }
 
   const planRow = await db.get('SELECT COUNT(*) AS cnt FROM plans');
   if ((planRow?.cnt || 0) === 0) {
     const plans = [
-      { id: 42, title: 'Special Plan ( Recommended)', price: 800, daily_income: 5600, cycle_days: 5, total_income: 28000, is_vip: 'no', image_url: '/img/nova-p1.jpg', badge: 'Recommended', sort_order: 1 },
-      { id: 32, title: 'Daily Income Daily Withdrawal', price: 295, daily_income: 277, cycle_days: 55, total_income: 15235, is_vip: 'no', image_url: '/img/nova-p2.jpg', badge: '', sort_order: 2 },
-      { id: 33, title: 'Daily Income Daily Withdrawal', price: 580, daily_income: 1420, cycle_days: 30, total_income: 42600, is_vip: 'no', image_url: '/img/nova-p4.jpg', badge: '', sort_order: 3 },
-      { id: 34, title: 'Daily Income Daily Withdrawal', price: 1100, daily_income: 3000, cycle_days: 30, total_income: 90000, is_vip: 'no', image_url: '/img/nova-p5.jpg', badge: '', sort_order: 4 },
-      { id: 35, title: 'Daily Income Daily Withdrawal', price: 3000, daily_income: 18000, cycle_days: 15, total_income: 270000, is_vip: 'no', image_url: '/img/nova-p6.jpg', badge: '', sort_order: 5 },
-      { id: 36, title: 'Daily Income Daily Withdrawal', price: 4700, daily_income: 23740, cycle_days: 15, total_income: 356100, is_vip: 'no', image_url: '/img/nova-p7.jpg', badge: '', sort_order: 6 },
-      { id: 38, title: 'VIP PLAN A', price: 600, daily_income: 2200, cycle_days: 4, total_income: 8800, is_vip: 'yes', image_url: '/img/nova-p3.jpg', badge: 'VIP', sort_order: 1 },
-      { id: 39, title: 'VIP PLAN B', price: 1400, daily_income: 7500, cycle_days: 2, total_income: 15000, is_vip: 'yes', image_url: '/img/nova-p8.jpg', badge: 'VIP', sort_order: 2 },
-      { id: 40, title: 'VIP PLAN C', price: 1800, daily_income: 19999, cycle_days: 1, total_income: 20000, is_vip: 'yes', image_url: '/img/nova-p9.jpg', badge: 'VIP', sort_order: 3 },
+      { id: 42, title: 'Godrej Smart Home Bundle (Recommended)', price: 800, daily_income: 5600, cycle_days: 5, total_income: 28000, is_vip: 'no', image_url: '/img/godrej-p1.jpg', badge: 'Recommended', sort_order: 1 },
+      { id: 32, title: 'Godrej Eon Double Door Refrigerator', price: 295, daily_income: 277, cycle_days: 55, total_income: 15235, is_vip: 'no', image_url: '/img/godrej-p3.jpg', badge: '', sort_order: 2 },
+      { id: 33, title: 'Godrej 5-in-1 Inverter Split AC', price: 580, daily_income: 1420, cycle_days: 30, total_income: 42600, is_vip: 'no', image_url: '/img/godrej-p4.jpg', badge: '', sort_order: 3 },
+      { id: 34, title: 'Godrej Eon AI Front-Load Washer', price: 1100, daily_income: 3000, cycle_days: 30, total_income: 90000, is_vip: 'no', image_url: '/img/godrej-p5.jpg', badge: '', sort_order: 4 },
+      { id: 35, title: 'Godrej Advantis Smart Door Lock', price: 3000, daily_income: 18000, cycle_days: 15, total_income: 270000, is_vip: 'no', image_url: '/img/godrej-p6.jpg', badge: '', sort_order: 5 },
+      { id: 36, title: 'Godrej Qube Smart Mini Cooler', price: 4700, daily_income: 23740, cycle_days: 15, total_income: 356100, is_vip: 'no', image_url: '/img/godrej-p7.jpg', badge: '', sort_order: 6 },
+      { id: 38, title: 'Godrej VIP Smart OLED Suite', price: 600, daily_income: 2200, cycle_days: 4, total_income: 8800, is_vip: 'yes', image_url: '/img/godrej-p8.jpg', badge: 'VIP', sort_order: 1 },
+      { id: 39, title: 'Godrej VIP Goldilocks Smart Safe', price: 1400, daily_income: 7500, cycle_days: 2, total_income: 15000, is_vip: 'yes', image_url: '/img/godrej-p9.jpg', badge: 'VIP', sort_order: 2 },
+      { id: 40, title: 'Godrej VIP Executive Gift Edition', price: 1800, daily_income: 19999, cycle_days: 1, total_income: 20000, is_vip: 'yes', image_url: '/img/godrej-p2.jpg', badge: 'VIP', sort_order: 3 },
     ];
 
     for (const p of plans) {

@@ -1,4 +1,4 @@
--- NOVA MySQL Schema (InnoDB, utf8mb4)
+-- Godrej MySQL Schema (InnoDB, utf8mb4)
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,

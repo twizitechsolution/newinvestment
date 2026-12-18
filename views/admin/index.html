@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Admin Panel | NOVA</title>
+  <title>Admin Panel | Godrej</title>
   <link rel="icon" href="/assets/img/logo_a.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root { --primary: #c40233; --primary-light: #c40233; --bg: #e4decd; --ink: #241f0c; }
+    :root { --primary: #c8005e; --primary-light: #c8005e; --bg: #f3ecf0; --ink: #241f0c; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--ink); display: flex; min-height: 100vh; }
 
@@ -32,7 +32,7 @@
       transition: all 0.15s ease;
     }
     .sb-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-    .sb-item.active { background: #c40233; color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(196, 2, 51, 0.35); }
+    .sb-item.active { background: #c8005e; color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(200, 0, 94, 0.35); }
     .sb-foot { padding: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .logout-btn {
       width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
@@ -115,7 +115,7 @@
       border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 7px 12px; border-radius: 8px;
       font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
-    .ud-tab.active { background: #c40233; color: #fff; border-color: #c40233; }
+    .ud-tab.active { background: #c8005e; color: #fff; border-color: #c8005e; }
     .ud-pane { display: none; }
     .ud-pane.active { display: block; }
     .ud-team-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -124,7 +124,7 @@
       border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 6px 11px; border-radius: 999px;
       font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .ud-level-pill.active { background: #c40233; color: #fff; border-color: #c40233; }
+    .ud-level-pill.active { background: #c8005e; color: #fff; border-color: #c8005e; }
     .badge-l1 { background: #dbeafe; color: #1e40af; }
     .badge-l2 { background: #ede9fe; color: #5b21b6; }
     .badge-l3 { background: #fef3c7; color: #92400e; }
@@ -144,7 +144,7 @@
     }
     .rep-kpi-card {
       background: #fff; border: 1px solid rgba(36, 31, 12, 0.06); border-radius: 12px; padding: 16px 18px;
-      border-top: 4px solid #c40233; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.04);
+      border-top: 4px solid #c8005e; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.04);
     }
     .rep-kpi-card.green { border-top-color: #16a34a; }
     .rep-kpi-card.red { border-top-color: #dc2626; }
@@ -199,7 +199,7 @@
       display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #0f172a;
     }
     .set-card-ico {
-      width: 34px; height: 34px; border-radius: 9px; background: rgba(202, 50, 39, 0.14); color: #c40233;
+      width: 34px; height: 34px; border-radius: 9px; background: rgba(200, 0, 94, 0.14); color: #c8005e;
       display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
     }
     .set-card-sub { font-size: 12px; color: #64748b; }
@@ -261,8 +261,8 @@
   <aside class="sidebar">
     <div class="sb-brand" style="justify-content:space-between;">
       <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/assets/img/logo_a.svg" alt="NOVA" />
-        <span>NOVA Admin</span>
+        <img src="/assets/img/godrej-logo.png" alt="Godrej" style="width:auto;height:24px;background:#fff;padding:3px 8px;border-radius:6px;object-fit:contain;" />
+        <span>Admin</span>
       </div>
       <button onclick="adminLogout()" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;">Logout</button>
     </div>
@@ -296,13 +296,13 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:18px;">
         <div class="panel" style="margin-bottom:0;">
           <div class="panel-head" style="margin-bottom:12px;">
-            <strong style="font-size:15px;"><i class="fa-solid fa-chart-column" style="color:#c40233;margin-right:6px;"></i> Cashflow Overview (₹)</strong>
+            <strong style="font-size:15px;"><i class="fa-solid fa-chart-column" style="color:#c8005e;margin-right:6px;"></i> Cashflow Overview (₹)</strong>
           </div>
           <div style="height:240px;position:relative;"><canvas id="cashflowChart"></canvas></div>
         </div>
         <div class="panel" style="margin-bottom:0;">
           <div class="panel-head" style="margin-bottom:12px;">
-            <strong style="font-size:15px;"><i class="fa-solid fa-chart-pie" style="color:#c40233;margin-right:6px;"></i> Capital Allocation (₹)</strong>
+            <strong style="font-size:15px;"><i class="fa-solid fa-chart-pie" style="color:#c8005e;margin-right:6px;"></i> Capital Allocation (₹)</strong>
           </div>
           <div style="height:240px;position:relative;"><canvas id="capitalChart"></canvas></div>
         </div>
@@ -318,7 +318,7 @@
         </div>
         <div class="panel" style="margin-bottom:0;">
           <div class="panel-head" style="margin-bottom:10px;">
-            <strong style="font-size:15px;"><i class="fa-solid fa-money-bill-transfer" style="color:#c40233;margin-right:6px;"></i> Recent Withdrawals</strong>
+            <strong style="font-size:15px;"><i class="fa-solid fa-money-bill-transfer" style="color:#c8005e;margin-right:6px;"></i> Recent Withdrawals</strong>
             <button class="btn btn-outline btn-sm" onclick="document.querySelectorAll('.sb-item')[4].click()">View All</button>
           </div>
           <div id="recentWithdrawalsFeed" style="font-size:13px;color:#64748b;">Loading...</div>
@@ -669,7 +669,7 @@
             <div class="fg"><label>WatchPay Pay Type (101=Paytm, 102=UPI)</label><input type="text" name="watchpay_pay_type" placeholder="101" /></div>
             <div class="fg"><label>Site Base URL (Optional Override)</label><input type="text" name="site_base_url" placeholder="https://yourdomain.com" /></div>
             <div class="fg"><label>UPI ID (for Manual Recharge)</label><input type="text" name="upi_id" placeholder="e.g. 9234502187@mbkns" /></div>
-            <div class="fg"><label>UPI Payee Name</label><input type="text" name="upi_name" placeholder="NOVA Pay" /></div>
+            <div class="fg"><label>UPI Payee Name</label><input type="text" name="upi_name" placeholder="Godrej Pay" /></div>
           </div>
         </div>
 
@@ -704,15 +704,15 @@
               <span class="set-card-ico" style="background:#F3E8FF;color:#7E22CE;"><i class="fa-solid fa-mobile-screen"></i></span>
               <span>User App Content &amp; Market Settings</span>
             </div>
-            <span class="set-card-sub">Manage NOVA Market, Foundation rate, App Verify URL &amp; About Us</span>
+            <span class="set-card-sub">Manage Godrej Market, Foundation rate, App Verify URL &amp; About Us</span>
           </div>
           <div class="set-grid">
             <div class="fg"><label>App Download / Verify URL</label><input type="text" name="app_download_url" placeholder="https://..." /></div>
             <div class="fg"><label>Foundation Return Rate</label><input type="text" name="foundation_rate" placeholder="0.01%" /></div>
-            <div class="fg"><label>NOVA Market Price</label><input type="text" name="market_price" placeholder="2.57 USD" /></div>
-            <div class="fg"><label>NOVA Market Change</label><input type="text" name="market_chg" placeholder="+0.02 USD" /></div>
-            <div class="fg"><label>NOVA Market Change %</label><input type="text" name="market_chg_pct" placeholder="+0.78%" /></div>
-            <div class="fg"><label>NOVA Market Cap</label><input type="text" name="market_cap" placeholder="2,570,000,000 USD" /></div>
+            <div class="fg"><label>Godrej Market Price</label><input type="text" name="market_price" placeholder="2.57 USD" /></div>
+            <div class="fg"><label>Godrej Market Change</label><input type="text" name="market_chg" placeholder="+0.02 USD" /></div>
+            <div class="fg"><label>Godrej Market Change %</label><input type="text" name="market_chg_pct" placeholder="+0.78%" /></div>
+            <div class="fg"><label>Godrej Market Cap</label><input type="text" name="market_cap" placeholder="2,570,000,000 USD" /></div>
             <div class="fg" style="grid-column:1/-1;"><label>Company Profile (About Us) Description</label><textarea name="about_description" rows="2" placeholder="Optional custom company overview text..."></textarea></div>
           </div>
         </div>
@@ -929,7 +929,7 @@
         <div class="kpi-card"><div class="kpi-lbl">Total User Balances</div><div class="kpi-val">${inr(s.total_balance)}</div><div class="kpi-sub">Platform wallet liability</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Approved Deposits</div><div class="kpi-val" style="color:#16a34a;">${inr(s.approved_deposits_amount)}</div><div class="kpi-sub">${s.approved_deposits_count} orders (${s.pending_deposits_count} pending)</div></div>
         <div class="kpi-card"><div class="kpi-lbl">Approved Withdrawals</div><div class="kpi-val" style="color:#dc2626;">${inr(s.approved_withdrawals_amount)}</div><div class="kpi-sub">${s.approved_withdrawals_count} payouts (${s.pending_withdrawals_count} pending)</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Active Investments</div><div class="kpi-val" style="color:#c40233;">${inr(s.active_investments_amount)}</div><div class="kpi-sub">${s.active_investments_count} active plans</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">Active Investments</div><div class="kpi-val" style="color:#c8005e;">${inr(s.active_investments_amount)}</div><div class="kpi-sub">${s.active_investments_count} active plans</div></div>
       `;
 
       if (typeof Chart !== 'undefined') {
@@ -950,7 +950,7 @@
                   Number(s.approved_withdrawals_amount || 0),
                   Number(s.pending_withdrawals_amount || 0),
                 ],
-                backgroundColor: ['#29b865', '#f59e0b', '#c40233', '#fb7185'],
+                backgroundColor: ['#29b865', '#f59e0b', '#c8005e', '#fb7185'],
                 borderRadius: 8,
               }],
             },
@@ -975,7 +975,7 @@
               labels: ['Active Investments', 'Wallet Balances', 'Approved Withdrawals'],
               datasets: [{
                 data: hasData ? [vInv, vBal, vWd] : [1, 1, 1],
-                backgroundColor: hasData ? ['#c40233', '#241f0c', '#29b865'] : ['#e4decd', '#d1c7b3', '#efeae0'],
+                backgroundColor: hasData ? ['#c8005e', '#241f0c', '#29b865'] : ['#f3ecf0', '#d1c7b3', '#efeae0'],
                 borderWidth: 0,
               }],
             },

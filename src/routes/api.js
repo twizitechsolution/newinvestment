@@ -434,7 +434,7 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         amount,
         notifyUrl,
         pageUrl,
-        goodsName: 'NOVA Wallet Recharge',
+        goodsName: 'Godrej Wallet Recharge',
         gatewayConfig: {
           baseUrl: gw2.base_url,
           mchId: gw2.mch_id,
@@ -466,7 +466,7 @@ router.post('/recharge', requireUserApi, async (req, res) => {
   );
   const depositId = Number(info.lastInsertRowid);
   const randHex = crypto.randomBytes(4).toString('hex').toUpperCase();
-  const mchOrderNo = `NOVA${depositId}_${randHex}`;
+  const mchOrderNo = `Godrej${depositId}_${randHex}`;
   await db.run('UPDATE deposits SET mch_order_no = ? WHERE id = ?', [mchOrderNo, depositId]);
 
   if (watchpayEnabled) {
@@ -484,7 +484,7 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         amount,
         notifyUrl,
         pageUrl,
-        goodsName: 'NOVA Wallet Recharge',
+        goodsName: 'Godrej Wallet Recharge',
       });
 
       await db.run("UPDATE deposits SET gateway = 'watchpay', gateway_order_no = ? WHERE id = ?", [
@@ -627,7 +627,7 @@ router.get('/pay/:orderId', requireUserApi, async (req, res) => {
   if (!dep) return res.status(404).json({ ok: false, error: 'Deposit order not found.' });
 
   const upiId = await getSetting('upi_id', '9234502187@mbkns');
-  const upiName = await getSetting('upi_name', 'NOVA Pay');
+  const upiName = await getSetting('upi_name', 'Godrej Pay');
   const customQr = await getSetting('upi_qr_image', '');
   const createdMs = new Date(dep.created_at.replace(' ', 'T') + 'Z').getTime();
   const expiresAtMs = createdMs + 10 * 60 * 1000;
@@ -650,7 +650,7 @@ router.get('/pay/qr/:orderId', requireUserApi, async (req, res) => {
   if (!dep) return res.status(404).send('Not found');
 
   const upiId = await getSetting('upi_id', '9234502187@mbkns');
-  const upiName = await getSetting('upi_name', 'NOVA Pay');
+  const upiName = await getSetting('upi_name', 'Godrej Pay');
   const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(upiName)}&am=${dep.amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('GRZ' + dep.id)}`;
 
   try {

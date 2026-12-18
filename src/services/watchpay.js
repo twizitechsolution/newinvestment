@@ -26,7 +26,7 @@ function formatOrderDateIST(date = new Date()) {
   return ist.toISOString().slice(0, 19).replace('T', ' ');
 }
 
-async function createPayinOrder({ mchOrderNo, amount, notifyUrl, pageUrl, goodsName = 'NOVA Wallet Recharge', gatewayConfig = null }) {
+async function createPayinOrder({ mchOrderNo, amount, notifyUrl, pageUrl, goodsName = 'Godrej Wallet Recharge', gatewayConfig = null }) {
   const baseUrl = String(
     gatewayConfig?.baseUrl || (await getSetting('watchpay_base_url', 'https://interface.sskking.com'))
   ).replace(/\/+$/, '');

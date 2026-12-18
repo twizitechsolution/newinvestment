@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Records | NOVA</title>
+  <title>Records | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -99,7 +99,7 @@
     }
     .dd-opt:hover { background: #f7f4ec; }
     .dd-opt.active {
-      background: rgba(196, 2, 51, 0.08);
+      background: rgba(200, 0, 94, 0.08);
       color: var(--primary);
       font-weight: 500;
     }
@@ -197,7 +197,7 @@
     }
     .st-approved { background: rgba(38, 183, 101, 0.13); color: var(--success-dark); }
     .st-pending { background: rgba(245, 158, 11, 0.15); color: #b45309; }
-    .st-rejected { background: rgba(196, 2, 51, 0.1); color: var(--primary); }
+    .st-rejected { background: rgba(200, 0, 94, 0.1); color: var(--primary); }
 
     .rec-details {
       margin-top: 11px;
@@ -429,7 +429,7 @@
 
     function formatGatewayName(gw) {
       const g = String(gw || '').toLowerCase();
-      if (g === 'pay_a') return 'NOVA Pay';
+      if (g === 'pay_a') return 'Godrej Pay';
       if (g === 'pay_b') return 'Express Pay';
       return String(gw || 'UPI').toUpperCase();
     }
@@ -458,7 +458,7 @@
           const st = String(r.status || 'approved').toLowerCase();
           const isUnsuccessful = st === 'rejected' || st === 'failed' || st === 'cancelled';
           const amtClass = isUnsuccessful ? 'muted' : r.direction;
-          const cleanDesc = String(r.description || '').replace(/GRITZO/gi, 'NOVA').replace(/PAY_A/gi, 'NOVA Pay');
+          const cleanDesc = String(r.description || '').replace(/GRITZO/gi, 'Godrej').replace(/PAY_A/gi, 'Godrej Pay');
           let detailsHtml = '';
 
           if (r.type === 'withdraw' && r.net_amount !== undefined) {
@@ -532,13 +532,13 @@
     function updatePageTitle(filter) {
       const hdr = document.getElementById('pageHeaderTitle');
       if (isDedicatedHistory && filter === 'recharge') {
-        document.title = 'Deposit History | NOVA';
+        document.title = 'Deposit History | Godrej';
         if (hdr) hdr.textContent = 'Deposit History';
       } else if (isDedicatedHistory && filter === 'withdraw') {
-        document.title = 'Withdrawal History | NOVA';
+        document.title = 'Withdrawal History | Godrej';
         if (hdr) hdr.textContent = 'Withdrawal History';
       } else {
-        document.title = 'Records | NOVA';
+        document.title = 'Records | Godrej';
         if (hdr) hdr.textContent = 'Records';
       }
     }

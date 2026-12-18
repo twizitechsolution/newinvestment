@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Invite Friends | NOVA</title>
+  <title>Invite Friends | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -15,7 +15,7 @@
       gap: 12px;
     }
     .hero-card {
-      background: radial-gradient(90% 110% at 10% 0, rgba(202, 50, 39, 0.14) 0, rgba(255, 255, 255, 0) 60%), #ffffff;
+      background: radial-gradient(90% 110% at 10% 0, rgba(200, 0, 94, 0.14) 0, rgba(255, 255, 255, 0) 60%), #ffffff;
       border-radius: 12px;
       padding: 20px 16px;
       box-shadow: var(--card-shadow);
@@ -183,14 +183,14 @@
       navigator.clipboard?.writeText(txt).then(() => Gritzo.toast('Copied!')).catch(() => Gritzo.toast('Copied: ' + txt));
     }
     function shareWhatsApp() {
-      window.open(`https://wa.me/?text=${encodeURIComponent('Join NOVA and earn daily income: ' + refUrl)}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent('Join Godrej and earn daily income: ' + refUrl)}`, '_blank');
     }
     function shareTelegram() {
-      window.open(`https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${encodeURIComponent('Join NOVA!')}`, '_blank');
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${encodeURIComponent('Join Godrej!')}`, '_blank');
     }
     function shareMore() {
       if (navigator.share) {
-        navigator.share({ title: 'Join NOVA', url: refUrl }).catch(() => {});
+        navigator.share({ title: 'Join Godrej', url: refUrl }).catch(() => {});
       } else {
         copyText(refUrl);
       }

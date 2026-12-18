@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Payment Successful | NOVA</title>
+  <title>Payment Successful | Godrej</title>
   <link rel="icon" type="image/png" href="/assets/images/logoIcon/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="/assets/css/common.css" />
@@ -35,7 +35,7 @@
       margin: 0 auto 16px;
     }
     .check-circle.pending { background: rgba(255, 165, 0, 0.17); color: var(--warning); }
-    .check-circle.failed { background: rgba(196, 2, 51, 0.14); color: var(--primary); }
+    .check-circle.failed { background: rgba(200, 0, 94, 0.14); color: var(--primary); }
     .success-card h1 { font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
     .success-card p { font-size: 13px; color: var(--muted-dark); line-height: 1.55; margin-bottom: 18px; }
     .redir-pill {
@@ -73,13 +73,13 @@
       const title = document.getElementById('statusTitle');
       const desc = document.getElementById('statusDesc');
       if (st === 'pending') {
-        document.title = 'Payment Verification Pending | NOVA';
+        document.title = 'Payment Verification Pending | Godrej';
         circle.classList.add('pending');
         icon.className = 'fa-regular fa-clock';
         title.textContent = 'Verification Pending';
         desc.textContent = 'We have not received bank confirmation yet. Your wallet will credit automatically once verified; wrong or fake UTRs will automatically fail.';
       } else if (st === 'failed' || st === 'rejected' || st === 'cancelled') {
-        document.title = 'Payment Failed | NOVA';
+        document.title = 'Payment Failed | Godrej';
         circle.classList.add('failed');
         icon.className = 'fa-solid fa-xmark';
         title.textContent = 'Payment Failed';
