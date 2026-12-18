@@ -1,0 +1,17 @@
+{
+  "name": "Godrej",
+  "short_name": "Godrej",
+  "description": "Godrej — Simple Life, Brighter Living",
+  "start_url": "/app/home",
+  "display": "standalone",
+  "background_color": "#f3ecf0",
+  "theme_color": "#c8005e",
+  "icons": [
+    {
+      "src": "/assets/img/godrej-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
