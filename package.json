@@ -1,7 +1,7 @@
 {
-  "name": "nova",
+  "name": "godrej",
   "version": "1.0.0",
-  "description": "",
+  "description": "Godrej Smart Living & Investment Platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
