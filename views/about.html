@@ -23,15 +23,15 @@
     }
     .hero-img {
       width: 100%;
-      height: 190px;
+      height: 195px;
       object-fit: cover;
       display: block;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.72) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.75) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -46,7 +46,7 @@
       font-weight: 500;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.88);
+      color: rgba(255,255,255,0.9);
       margin-bottom: 4px;
     }
     .hero-title {
@@ -57,7 +57,7 @@
     }
     .hero-sub {
       font-size: 12.5px;
-      color: rgba(255,255,255,0.88);
+      color: rgba(255,255,255,0.9);
       margin-top: 4px;
       line-height: 1.45;
     }
@@ -78,7 +78,7 @@
     .card h3 {
       font-size: 16px;
       font-weight: 600;
-      color: #2b2723;
+      color: var(--ink);
       margin: 0 0 8px;
     }
     .card p, .card li {
@@ -91,13 +91,6 @@
     .card p + p {
       margin-top: 8px;
     }
-    .card ul {
-      padding-left: 18px;
-      margin: 6px 0 0;
-    }
-    .card li + li {
-      margin-top: 5px;
-    }
     .promise-banner {
       background: linear-gradient(135deg, #c8005e 0%, #9e004a 100%);
       color: #fff;
@@ -108,12 +101,12 @@
     .promise-banner .kicker {
       font-size: 11px;
       font-weight: 500;
-      opacity: 0.85;
+      opacity: 0.88;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .promise-banner .headline {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 600;
       margin: 4px 0 6px;
       letter-spacing: -0.2px;
@@ -121,7 +114,7 @@
     .promise-banner p {
       font-size: 12.8px;
       line-height: 1.55;
-      color: rgba(255,255,255,0.92);
+      color: rgba(255,255,255,0.93);
       margin: 0;
     }
     .pillar-list {
@@ -134,7 +127,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: #f7f5ef;
+      background: #faf5f8;
       border-radius: 10px;
       padding: 10px 12px;
       border-left: 3px solid var(--primary);
@@ -153,8 +146,8 @@
     }
     .pillar-title {
       font-size: 13.5px;
-      font-weight: 600;
-      color: #2b2723;
+      font-weight: 500;
+      color: var(--ink);
       margin-bottom: 2px;
     }
     .pillar-desc {
@@ -166,23 +159,15 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: #f7f5ef;
+      background: #faf5f8;
       border-radius: 10px;
       padding: 12px;
       margin: 10px 0;
     }
     .brand-id-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      overflow: hidden;
+      height: 34px;
+      width: auto;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(200, 0, 94, 0.22);
-    }
-    .brand-id-logo img {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
     .culture-grid {
       display: grid;
@@ -191,7 +176,7 @@
       margin-top: 10px;
     }
     .culture-box {
-      background: #f7f5ef;
+      background: #faf5f8;
       border-radius: 10px;
       padding: 10px;
     }
@@ -204,8 +189,8 @@
     }
     .culture-box .val {
       font-size: 12.5px;
-      font-weight: 600;
-      color: #2b2723;
+      font-weight: 500;
+      color: var(--ink);
       line-height: 1.4;
     }
     .sub-photo {
@@ -223,18 +208,18 @@
       margin-top: 8px;
     }
     .hr-card {
-      border: 1px solid #ece7db;
+      border: 1px solid #efe5ea;
       border-radius: 10px;
       padding: 10px 12px;
-      background: #fcfbf8;
+      background: #fdfbfc;
     }
     .hr-card-head {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 13.5px;
-      font-weight: 600;
-      color: #2b2723;
+      font-weight: 500;
+      color: var(--ink);
       margin-bottom: 4px;
     }
     .hr-card-head i {
@@ -250,8 +235,8 @@
     .esg-badge {
       font-size: 11.5px;
       font-weight: 500;
-      color: #2b2723;
-      background: #f2efe6;
+      color: var(--ink);
+      background: #f4ecf0;
       padding: 5px 10px;
       border-radius: 999px;
     }
@@ -273,20 +258,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #f7f5ef;
+      background: #faf5f8;
       border-radius: 9px;
       padding: 9px 11px;
     }
     .cal-date {
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--primary);
       white-space: nowrap;
     }
     .cal-name {
       font-size: 12.5px;
       font-weight: 500;
-      color: #2b2723;
+      color: var(--ink);
       flex: 1;
     }
     .cal-actions {
@@ -311,10 +296,10 @@
     .btn-cal-secondary {
       height: 42px;
       padding: 0 14px;
-      border: 1px solid #d7d1c3;
+      border: 1px solid #dfd3d9;
       border-radius: 21px;
       background: #fff;
-      color: #2b2723;
+      color: var(--ink);
       font-size: 13px;
       font-weight: 500;
       display: inline-flex;
@@ -340,58 +325,59 @@
     <div class="wrap">
       <!-- Hero Banner -->
       <div class="hero-card">
-        <img class="hero-img" src="/assets/ref/banners/godrej-slide3.jpg" alt="Godrej Company Profile" />
+        <img class="hero-img" src="/assets/ref/banners/godrej-slide1.jpg" alt="Godrej Headquarters Mumbai" />
         <div class="hero-overlay">
-          <div class="hero-tag"><i class="fa-solid fa-building"></i> Brand Mission &amp; Talent Development</div>
-          <h1 class="hero-title">Innovation for a Better Life</h1>
-          <div class="hero-sub">Smart wealth &amp; lifestyle solutions built on human-centered innovation and transparent growth.</div>
+          <div class="hero-tag"><i class="fa-solid fa-building"></i> Established 1897 &middot; Mumbai, India</div>
+          <h1 class="hero-title">Godrej Group &mdash; Brighter Living</h1>
+          <div class="hero-sub">125+ years of Indian engineering, home appliances, security solutions, and sustainable growth.</div>
         </div>
       </div>
 
       <!-- About Godrej (Admin Synced) -->
       <div class="card">
-        <div class="section-kicker">Company Overview</div>
+        <div class="section-kicker">Corporate Overview</div>
         <h3>About Godrej</h3>
         <p id="aboutDescText">
-          Godrej is a smart life and wealth solution platform dedicated to improving everyday lives and building sustainable value across hardware, digital platforms, and daily-income investment programs across India.
+          Founded in 1897 by Ardeshir Godrej and Pirojsha Godrej in Mumbai, the Godrej Group is one of India's most trusted conglomerates, serving over 1.1 billion consumers globally across home appliances, locks &amp; security, real estate, aerospace, and consumer goods.
         </p>
         <p>
-          Through continuous innovation and people-oriented management, Godrej connects global technology standards with reliable daily returns, transparent operations, and long-term partner growth.
+          Headquartered at Pirojshanagar, Vikhroli (Mumbai), Godrej combines thoughtful Indian engineering with energy-efficient manufacturing and transparent partner programs that deliver sustainable daily value.
         </p>
       </div>
 
-      <!-- Brand Promise & Core Values -->
+      <!-- Brand Promise -->
       <div class="promise-banner">
-        <div class="kicker">Brand Promise</div>
-        <div class="headline">Life's Good with Godrej.</div>
+        <div class="kicker">Brand Ethos</div>
+        <div class="headline">Things Made Thoughtfully.</div>
         <p>
-          A good life means enjoying meaningful everyday moments with financial peace of mind. Godrej empowers members with dependable technology, automated daily income plans, and responsive partner support.
+          From India's first indigenous lock in 1897 and first CFC-free refrigerator to modern AI-enabled appliances and smart security, Godrej builds products designed for real Indian homes and brighter everyday living.
         </p>
       </div>
 
+      <!-- Core Businesses -->
       <div class="card">
-        <div class="section-kicker">Brand Mission &amp; Value</div>
-        <h3>Brand Core Values</h3>
+        <div class="section-kicker">Key Business Verticals</div>
+        <h3>Godrej Businesses &amp; Products</h3>
         <div class="pillar-list">
           <div class="pillar-item">
-            <div class="pillar-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="pillar-icon"><i class="fa-solid fa-snowflake"></i></div>
             <div>
-              <div class="pillar-title">Uncompromising Customer Experience</div>
-              <div class="pillar-desc">Delivering clear daily profit schedules, verified bank settlements, and dependable platform stability.</div>
+              <div class="pillar-title">Godrej Appliances</div>
+              <div class="pillar-desc">Eon Frost-Free Refrigerators, 5-in-1 Convertible Inverter Split ACs, AI Front-Load Washers, and Qube Coolers engineered for Indian climates.</div>
             </div>
           </div>
           <div class="pillar-item">
-            <div class="pillar-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <div>
-              <div class="pillar-title">Human-Centered Innovation</div>
-              <div class="pillar-desc">Designing accessible smart-investment tools, intuitive mobile workflows, and inclusive partner programs.</div>
+              <div class="pillar-title">Godrej Locks &amp; Security Solutions</div>
+              <div class="pillar-desc">Advantis IoT Biometric Smart Locks and Goldilocks personal safes protecting millions of homes and enterprises worldwide.</div>
             </div>
           </div>
           <div class="pillar-item">
-            <div class="pillar-icon"><i class="fa-regular fa-face-smile"></i></div>
+            <div class="pillar-icon"><i class="fa-solid fa-city"></i></div>
             <div>
-              <div class="pillar-title">Warmth to Power a Smile</div>
-              <div class="pillar-desc">Supporting members, families, and local communities through fair rewards and 24/7 service care.</div>
+              <div class="pillar-title">Godrej Properties, Interio &amp; Aerospace</div>
+              <div class="pillar-desc">Sustainable urban developments, ergonomic workspace &amp; home furniture, and precision components for India's space missions.</div>
             </div>
           </div>
         </div>
@@ -400,86 +386,72 @@
       <!-- Corporate Identity -->
       <div class="card">
         <div class="section-kicker">Corporate Identity</div>
-        <h3>The Face of Godrej</h3>
+        <h3>The Godrej Script</h3>
         <div class="brand-id-row">
-          <div class="brand-id-logo"><img src="/assets/img/logo_a.svg" alt="Godrej Emblem" /></div>
+          <img class="brand-id-logo" src="/assets/img/godrej-logo.png" alt="Godrej Logo" />
           <div style="font-size:12.5px;color:var(--muted-dark);line-height:1.5;">
-            The <strong>Godrej</strong> emblem represents forward motion, clarity, humanity, and trust — uniting our Active Crimson identity with modern digital design.
+            Inspired by founder Pirojsha Godrej's own signature, the <strong>Godrej</strong> script emblem symbolizes trust, warmth, integrity, and timeless Indian craftsmanship.
           </div>
         </div>
-        <p>
-          Unified under the Godrej corporate identity, our brand brings together smart consumer ecosystems, energy-efficient living solutions, and structured wealth participation under one transparent standard.
-        </p>
       </div>
 
-      <!-- Organizational Culture -->
+      <!-- Group Highlights -->
       <div class="card">
-        <div class="section-kicker">Godrej Way</div>
-        <h3>Organizational Culture</h3>
-        <p>
-          Guided by Value Creation for Customers and People-Oriented Management, Godrej fosters an open culture of innovation, accountability, and shared success.
-        </p>
+        <div class="section-kicker">Legacy &amp; Scale</div>
+        <h3>Godrej at a Glance</h3>
         <div class="culture-grid">
           <div class="culture-box">
-            <div class="label">Mission</div>
-            <div class="val">Innovation for a Better Life</div>
+            <div class="label">Founded</div>
+            <div class="val">1897, Mumbai (129 Years)</div>
           </div>
           <div class="culture-box">
-            <div class="label">Vision</div>
-            <div class="val">Smart Life Solution Company</div>
+            <div class="label">Headquarters</div>
+            <div class="val">Pirojshanagar, Vikhroli</div>
+          </div>
+          <div class="culture-box">
+            <div class="label">Global Reach</div>
+            <div class="val">1.1+ Billion Consumers</div>
           </div>
           <div class="culture-box">
             <div class="label">Core Values</div>
-            <div class="val">Customer, Challenge, Excellence, Respect, Integrity</div>
-          </div>
-          <div class="culture-box">
-            <div class="label">Management</div>
-            <div class="val">REINVENT Godrej &amp; Open Leadership</div>
+            <div class="val">Trust, Care, Excellence, Green</div>
           </div>
         </div>
       </div>
 
-      <!-- Talent Development & HR System -->
+      <!-- People & Innovation -->
       <div class="card">
-        <div class="section-kicker">Innovation Begins With People</div>
-        <h3>Talent Development &amp; Work-Life Balance</h3>
-        <img class="sub-photo" src="/assets/ref/banners/godrej-slide4.jpg" alt="Godrej Team Collaboration" />
+        <div class="section-kicker">People &amp; Culture</div>
+        <h3>Inclusive Growth &amp; Talent</h3>
+        <img class="sub-photo" src="/assets/ref/banners/godrej-slide4.jpg" alt="Godrej Corporate Team" />
         <p>
-          We build a healthy, barrier-free organizational culture that embraces diversity, fair opportunity, and continuous learning for every team member and partner.
+          Godrej fosters an inclusive, merit-driven workplace across manufacturing hubs in Shirwal, Mohali, and Mumbai, empowering teams and distribution partners through continuous upskilling.
         </p>
         <div class="hr-grid">
           <div class="hr-card">
-            <div class="hr-card-head"><i class="fa-solid fa-scale-balanced"></i> Fair &amp; Transparent Evaluation</div>
-            <p>Ongoing performance management, 360-degree feedback, and merit-based recognition committees.</p>
+            <div class="hr-card-head"><i class="fa-solid fa-award"></i> Fair &amp; Transparent Governance</div>
+            <p>Clear partner commissions, automated daily plan settlements, and ethical business standards since 1897.</p>
           </div>
           <div class="hr-card">
-            <div class="hr-card-head"><i class="fa-solid fa-graduation-cap"></i> Talent Development &amp; Upskilling</div>
-            <p>1:1 Career Development Programs (CDP), coaching &amp; mentoring, job credit frameworks, and AI/eco-tech reskilling.</p>
-          </div>
-          <div class="hr-card">
-            <div class="hr-card-head"><i class="fa-solid fa-heart-pulse"></i> Welfare &amp; Family-Friendly Support</div>
-            <p>Flexible work schedules, remote collaboration, parental leave support, and annual culture &amp; wellness programs.</p>
-          </div>
-          <div class="hr-card">
-            <div class="hr-card-head"><i class="fa-solid fa-comments"></i> Open Communication &amp; Trust</div>
-            <p>Leadership town halls, quarterly performance briefings, Knowledge Concerts, and Culture Day exchanges.</p>
+            <div class="hr-card-head"><i class="fa-solid fa-graduation-cap"></i> Godrej Disha Vocational Program</div>
+            <p>Skill development and technical training empowering youth across appliance servicing, retail, and smart home installation.</p>
           </div>
         </div>
       </div>
 
-      <!-- Social Contribution Vision -->
+      <!-- Good & Green Sustainability -->
       <div class="card">
-        <div class="section-kicker">ESG &amp; Community</div>
-        <h3>Social Contribution Vision</h3>
+        <div class="section-kicker">Good &amp; Green</div>
+        <h3>Sustainability &amp; Social Vision</h3>
         <p>
-          Godrej pursues <strong>"Better Life for ALL"</strong> by aligning business growth with environmental responsibility, technical vocational training, digital accessibility, and community volunteer initiatives.
+          Under <strong>Godrej Good &amp; Green</strong>, we commit to greener India initiatives — zero-waste-to-landfill plants, renewable energy, water positivity, and community upliftment.
         </p>
         <div class="esg-badges">
-          <span class="esg-badge">Skill &amp; TVET Training</span>
-          <span class="esg-badge">Global Volunteer Day</span>
-          <span class="esg-badge">ESG Academy</span>
-          <span class="esg-badge">Digital Accessibility</span>
-          <span class="esg-badge">Community Support</span>
+          <span class="esg-badge">Good &amp; Green 2026</span>
+          <span class="esg-badge">Godrej Disha Skills</span>
+          <span class="esg-badge">Green Manufacturing</span>
+          <span class="esg-badge">Energy Star Appliances</span>
+          <span class="esg-badge">Vikhroli Mangroves</span>
         </div>
       </div>
 
@@ -488,28 +460,28 @@
         <div class="section-kicker">Official Schedule &amp; Downloads</div>
         <h3>Godrej 2026 Corporate Calendar</h3>
         <p style="margin-bottom:6px;">
-          Download the official Godrej 2026 Corporate &amp; Partner Event Calendar (.ics) to sync key milestones, briefings, and community dates directly to your phone or calendar app.
+          Download the official Godrej 2026 Corporate &amp; Partner Event Calendar (.ics) to sync key milestones and product launches to your calendar app.
         </p>
         <div class="cal-list">
           <div class="cal-item">
             <span class="cal-date">Jan 15</span>
-            <span class="cal-name">Godrej Annual Foundation &amp; Partner Summit</span>
+            <span class="cal-name">Godrej Founder's Heritage &amp; Partner Summit</span>
           </div>
           <div class="cal-item">
             <span class="cal-date">Apr 10</span>
-            <span class="cal-name">Q1 Performance &amp; Smart Solutions Briefing</span>
+            <span class="cal-name">Godrej Appliances Summer Innovation Expo</span>
           </div>
           <div class="cal-item">
             <span class="cal-date">Jul 20</span>
-            <span class="cal-name">Godrej Knowledge Concert &amp; Culture Day</span>
+            <span class="cal-name">Godrej Good &amp; Green Sustainability Forum</span>
           </div>
           <div class="cal-item">
             <span class="cal-date">Oct 15</span>
-            <span class="cal-name">Global Volunteer Day &amp; New Year Community Drive</span>
+            <span class="cal-name">Godrej Annual Partner &amp; Festive Drive</span>
           </div>
         </div>
         <div class="cal-actions">
-          <button type="button" class="btn-cal-primary" onclick="downloadNovaCalendar()">
+          <button type="button" class="btn-cal-primary" onclick="downloadGodrejCalendar()">
             <i class="fa-solid fa-calendar-arrow-down"></i> Download Calendar (.ics)
           </button>
           <button type="button" class="btn-cal-secondary" onclick="window.print()">
@@ -531,7 +503,7 @@
       window.__USER_ME__ = null;
     }
 
-    function downloadNovaCalendar() {
+    function downloadGodrejCalendar() {
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -539,32 +511,32 @@
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        'UID:nova-2026-0115@nova',
+        'UID:godrej-2026-0115@godrej',
         'DTSTART;VALUE=DATE:20260115',
         'DTEND;VALUE=DATE:20260116',
-        'SUMMARY:Godrej Annual Foundation & Partner Summit',
-        'DESCRIPTION:Annual corporate keynote, brand mission review, and partner recognition.',
+        'SUMMARY:Godrej Founders Heritage & Partner Summit',
+        'DESCRIPTION:Annual corporate keynote, heritage review, and partner recognition.',
         'END:VEVENT',
         'BEGIN:VEVENT',
-        'UID:nova-2026-0410@nova',
+        'UID:godrej-2026-0410@godrej',
         'DTSTART;VALUE=DATE:20260410',
         'DTEND;VALUE=DATE:20260411',
-        'SUMMARY:Godrej Q1 Performance & Smart Solutions Briefing',
-        'DESCRIPTION:Quarterly operational briefing and product roadmap update.',
+        'SUMMARY:Godrej Appliances Summer Innovation Expo',
+        'DESCRIPTION:Showcase of Eon Refrigerators, 5-in-1 Split ACs, and Smart Home suite.',
         'END:VEVENT',
         'BEGIN:VEVENT',
-        'UID:nova-2026-0720@nova',
+        'UID:godrej-2026-0720@godrej',
         'DTSTART;VALUE=DATE:20260720',
         'DTEND;VALUE=DATE:20260721',
-        'SUMMARY:Godrej Knowledge Concert & Culture Day',
-        'DESCRIPTION:Talent development, upskilling showcase, and team culture celebration.',
+        'SUMMARY:Godrej Good & Green Sustainability Forum',
+        'DESCRIPTION:ESG Good & Green progress, Disha vocational training, and green manufacturing.',
         'END:VEVENT',
         'BEGIN:VEVENT',
-        'UID:nova-2026-1015@nova',
+        'UID:godrej-2026-1015@godrej',
         'DTSTART;VALUE=DATE:20261015',
         'DTEND;VALUE=DATE:20261016',
-        'SUMMARY:Godrej Global Volunteer Day & New Year Community Drive',
-        'DESCRIPTION:ESG Better Life for ALL community outreach and festive partner rewards.',
+        'SUMMARY:Godrej Annual Partner & Festive Drive',
+        'DESCRIPTION:Annual community outreach and festive partner rewards.',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
