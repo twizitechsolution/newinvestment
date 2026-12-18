@@ -248,7 +248,37 @@ async function seedData() {
         [p.id, p.title, p.price, p.daily_income, p.cycle_days, p.total_income, p.is_vip, p.image_url, p.badge, p.sort_order]
       );
     }
+  } else {
+    const godrejMap = {
+      42: ['Godrej Smart Home Bundle (Recommended)', '/img/godrej-p1.jpg'],
+      32: ['Godrej Eon Double Door Refrigerator', '/img/godrej-p3.jpg'],
+      33: ['Godrej 5-in-1 Inverter Split AC', '/img/godrej-p4.jpg'],
+      34: ['Godrej Eon AI Front-Load Washer', '/img/godrej-p5.jpg'],
+      35: ['Godrej Advantis Smart Door Lock', '/img/godrej-p6.jpg'],
+      36: ['Godrej Qube Smart Mini Cooler', '/img/godrej-p7.jpg'],
+      38: ['Godrej VIP Smart OLED Suite', '/img/godrej-p8.jpg'],
+      39: ['Godrej VIP Goldilocks Smart Safe', '/img/godrej-p9.jpg'],
+      40: ['Godrej VIP Executive Gift Edition', '/img/godrej-p2.jpg'],
+    };
+    const existingPlans = await db.all('SELECT id, title, image_url FROM plans');
+    for (let idx = 0; idx < existingPlans.length; idx++) {
+      const ep = existingPlans[idx];
+      const t = String(ep.title || '');
+      const img = String(ep.image_url || '');
+      const needsUpdate = /nova|special plan|daily income|vip plan/i.test(t) || /nova-|17925|godrej-p\.jpg/i.test(img) || !img;
+      if (!needsUpdate) continue;
+      const mapped = godrejMap[ep.id];
+      const newTitle = mapped ? mapped[0] : t.replace(/nova/gi, 'Godrej');
+      const fallbackImg = `/img/godrej-p${(idx % 9) + 1}.jpg`;
+      const newImg = mapped ? mapped[1] : (/nova-|17925|godrej-p\.jpg/i.test(img) || !img ? fallbackImg : img);
+      await db.run('UPDATE plans SET title = ?, image_url = ? WHERE id = ?', [newTitle, newImg, ep.id]);
+    }
   }
+
+  await db.run("UPDATE settings SET value = 'Godrej Pay' WHERE `key` = 'upi_name' AND value LIKE '%NOVA%'");
+  await db.run(
+    "UPDATE settings SET value = 'Celebrate New Year with Exclusive Offers' WHERE `key` = 'popup_headline' AND value LIKE '%Diwali%'"
+  );
 
   const codeRow = await db.get('SELECT COUNT(*) AS cnt FROM checkin_codes');
   if ((codeRow?.cnt || 0) === 0) {
