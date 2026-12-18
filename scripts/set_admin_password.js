@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ override: true });
 const { db, pool, initDb } = require('../src/db');
 const { hashPassword } = require('../src/auth');
 

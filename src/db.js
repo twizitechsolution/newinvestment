@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ override: true });
 if (String(process.env.DB_DRIVER || '').toLowerCase() === 'file') {
   module.exports = require('./db-file');
   return;
