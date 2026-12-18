@@ -75,22 +75,22 @@ window.Gritzo = {
             <span class="nss-title">Customer Service</span>
             <button type="button" class="nss-close" onclick="Gritzo.closeSupportSheet()">&times;</button>
           </div>
-          <a class="nss-item" href="${tgSup}" target="_blank">
-            <div class="nss-left">
-              <div class="nss-ico"><i class="fa-solid fa-headset"></i></div>
-              <div>
-                <div style="font-size:14px;font-weight:700;">Online Customer Service</div>
-                <div style="font-size:11.5px;color:var(--muted);">Telegram Support</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i>
-          </a>
           <a class="nss-item" href="${tgCh}" target="_blank">
             <div class="nss-left">
               <div class="nss-ico"><i class="fa-brands fa-telegram"></i></div>
               <div>
-                <div style="font-size:14px;font-weight:700;">Official Telegram Channel</div>
+                <div style="font-size:14px;font-weight:500;">Official Telegram Channel</div>
                 <div style="font-size:11.5px;color:var(--muted);">Latest news &amp; check-in codes</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i>
+          </a>
+          <a class="nss-item" href="${tgSup}" target="_blank">
+            <div class="nss-left">
+              <div class="nss-ico"><i class="fa-solid fa-headset"></i></div>
+              <div>
+                <div style="font-size:14px;font-weight:500;">Online Customer Service</div>
+                <div style="font-size:11.5px;color:var(--muted);">Telegram Support</div>
               </div>
             </div>
             <i class="fa-solid fa-chevron-right" style="color:var(--muted);font-size:12px;"></i>
@@ -129,7 +129,7 @@ window.Gritzo = {
       { key: 'purchase', label: 'Products', href: '/app/purchase', icon: 'iconfont icon-a-Property1Variant4' },
       { key: 'tass', label: 'Work', href: '/app/tass', icon: 'iconfont icon-task-fill' },
       { key: 'team', label: 'Team', href: '/app/team', icon: 'iconfont icon-a-Property1Variant6' },
-      { key: 'mine', label: 'Assets', href: '/app/mine', icon: 'iconfont icon-a-Property1Variant9' },
+      { key: 'mine', label: 'Account', href: '/app/mine', icon: 'iconfont icon-a-Property1Variant9' },
     ];
     nav.innerHTML = items
       .map(
