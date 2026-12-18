@@ -274,7 +274,7 @@ router.post('/plans/buy', requireUserApi, async (req, res) => {
     return res.status(400).json({
       ok: false,
       code: 'RECOMMENDED_REQUIRED',
-      error: 'You must buy the Recommended plan first before purchasing any other plan.',
+      error: 'You must buy the Featured plan first before purchasing any other plan.',
     });
   }
 

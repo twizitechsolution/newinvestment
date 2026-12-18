@@ -349,7 +349,7 @@ async function seedData() {
     upline_bonus_cap_enabled: '0',
     upline_bonus_cap_amount: '2000',
     announcement_text:
-      '🙏 WELCOME TO Godrej 🙏 Godrej is offering All Plan Daily Income Daily Withdraw. Become a return partner by investing in Godrej today and secure your future. Thank you for joining us.',
+      'Welcome to Godrej! Enjoy daily returns, fast wallet withdrawals, and exclusive partner rewards across all Godrej Smart Home plans. Thank you for choosing Godrej.',
   };
 
   for (const [k, v] of Object.entries(defaultSettings)) {
@@ -376,7 +376,7 @@ async function seedData() {
   const planRow = await db.get('SELECT COUNT(*) AS cnt FROM plans');
   if ((planRow?.cnt || 0) === 0) {
     const plans = [
-      { id: 42, title: 'Godrej Smart Home Bundle (Recommended)', price: 800, daily_income: 5600, cycle_days: 5, total_income: 28000, is_vip: 'no', image_url: '/img/godrej-p1.jpg', badge: 'Recommended', sort_order: 1 },
+      { id: 42, title: 'Godrej Smart Home Bundle (Featured)', price: 800, daily_income: 5600, cycle_days: 5, total_income: 28000, is_vip: 'no', image_url: '/img/godrej-p1.jpg', badge: 'Recommended', sort_order: 1 },
       { id: 32, title: 'Godrej Eon Double Door Refrigerator', price: 295, daily_income: 277, cycle_days: 55, total_income: 15235, is_vip: 'no', image_url: '/img/godrej-p3.jpg', badge: '', sort_order: 2 },
       { id: 33, title: 'Godrej 5-in-1 Inverter Split AC', price: 580, daily_income: 1420, cycle_days: 30, total_income: 42600, is_vip: 'no', image_url: '/img/godrej-p4.jpg', badge: '', sort_order: 3 },
       { id: 34, title: 'Godrej Eon AI Front-Load Washer', price: 1100, daily_income: 3000, cycle_days: 30, total_income: 90000, is_vip: 'no', image_url: '/img/godrej-p5.jpg', badge: '', sort_order: 4 },
@@ -395,6 +395,12 @@ async function seedData() {
       );
     }
   }
+
+  await db.run(
+    "UPDATE settings SET value = ? WHERE `key` = 'announcement_text' AND (value LIKE '%NOVA%' OR value LIKE '%nova%')",
+    [defaultSettings.announcement_text]
+  );
+  await db.run("UPDATE plans SET title = 'Godrej Smart Home Bundle (Featured)' WHERE id = 42 AND title LIKE '%Recommended%'");
 
   const codeRow = await db.get('SELECT COUNT(*) AS cnt FROM checkin_codes');
   if ((codeRow?.cnt || 0) === 0) {

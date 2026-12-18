@@ -373,6 +373,10 @@
   <script src="/js/app.js"></script>
   <script>
     Gritzo.renderBottomNav('mine');
+    if (/GodrejApp/i.test(navigator.userAgent)) {
+      const vb = document.getElementById('novaVerifyBtn');
+      if (vb) vb.style.display = 'none';
+    }
 
     function copyVal(id) {
       const txt = document.getElementById(id)?.textContent || '';
