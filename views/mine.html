@@ -386,7 +386,7 @@
       document.getElementById('userIdText').textContent = `UID #${u.id}`;
       document.getElementById('userPhoneText').textContent = u.masked_phone;
       document.getElementById('balVal').textContent = Gritzo.formatINR(u.balance);
-      const refUrl = `${window.location.origin}/h5/pages/reset/register?id=${u.referral_code}`;
+      const refUrl = `${window.location.origin}/app/register?id=${u.referral_code}`;
       const qrEl = document.getElementById('mineQrImg');
       if (qrEl) qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(refUrl)}`;
       const rechWalletEl = document.getElementById('rechargeWalletVal');

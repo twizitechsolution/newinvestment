@@ -25,7 +25,7 @@ async function requireUserPage(req, res, next) {
   try {
     const user = await getSessionUser(req);
     if (!user) {
-      return res.redirect('/h5/pages/reset/login');
+      return res.redirect('/app/login');
     }
     req.user = user;
     next();

@@ -199,7 +199,7 @@
     function applyInviteData(res) {
       if (!res || !res.user) return;
       const code = res.user.referral_code;
-      refUrl = `${window.location.origin}/h5/pages/reset/register?id=${code}`;
+      refUrl = `${window.location.origin}/app/register?id=${code}`;
       document.getElementById('inviteCode').textContent = code;
       document.getElementById('inviteLink').textContent = refUrl;
       if (res.settings) {

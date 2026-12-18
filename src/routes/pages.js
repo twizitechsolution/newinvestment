@@ -117,16 +117,19 @@ async function sendView(res, filename, req = null, pageData = null) {
 router.get(['/', '/app', '/app/'], async (req, res) => {
   const user = await getSessionUser(req);
   if (user) return res.redirect('/app/home');
-  return res.redirect('/h5/pages/reset/login');
+  return res.redirect('/app/login');
 });
 
 // Auth pages
-router.get('/h5/pages/reset/login', async (req, res) => {
+router.get('/login', (_req, res) => res.redirect('/app/login'));
+router.get('/register', (req, res) => res.redirect(req.query.id ? `/app/register?id=${encodeURIComponent(req.query.id)}` : '/app/register'));
+
+router.get('/app/login', async (req, res) => {
   if (await getSessionUser(req)) return res.redirect('/app/home');
   await sendView(res, 'login.html');
 });
 
-router.get('/h5/pages/reset/register', async (req, res) => {
+router.get('/app/register', async (req, res) => {
   if (await getSessionUser(req)) return res.redirect('/app/home');
   await sendView(res, 'register.html');
 });
@@ -361,7 +364,7 @@ router.get('/app/logout', async (req, res) => {
   const token = req.cookies?.gritzo_session;
   if (token) await db.run('DELETE FROM sessions WHERE token = ?', [token]);
   res.clearCookie('gritzo_session', { path: '/' });
-  res.redirect('/h5/pages/reset/login');
+  res.redirect('/app/login');
 });
 
 // Admin Panel pages (hidden URL + noindex)

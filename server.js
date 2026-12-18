@@ -55,7 +55,7 @@ async function startServer() {
 
   app.listen(PORT, () => {
     console.log(`NOVA server running at http://localhost:${PORT} (MySQL)`);
-    console.log(`User App Login: http://localhost:${PORT}/h5/pages/reset/login`);
+    console.log(`User App Login: http://localhost:${PORT}/app/login`);
     console.log(`Admin Panel Login: http://localhost:${PORT}/nova-manage-area/login`);
   });
 

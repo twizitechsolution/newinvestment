@@ -166,7 +166,7 @@ router.post('/auth/logout', async (req, res) => {
     await db.run('DELETE FROM sessions WHERE token = ?', [token]);
   }
   res.clearCookie('gritzo_session', { path: '/' });
-  res.json({ ok: true, redirect: '/h5/pages/reset/login' });
+  res.json({ ok: true, redirect: '/app/login' });
 });
 
 // Current User Profile & Settings

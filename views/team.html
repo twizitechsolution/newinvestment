@@ -263,7 +263,7 @@
     function applyUserInvite(me) {
       if (!me || !me.user) return;
       const code = me.user.referral_code;
-      teamRefUrl = `${window.location.origin}/h5/pages/reset/register?id=${code}`;
+      teamRefUrl = `${window.location.origin}/app/register?id=${code}`;
       document.getElementById('teamUid').textContent = me.user.id;
       document.getElementById('teamInvLink').textContent = teamRefUrl;
       document.getElementById('teamQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(teamRefUrl)}`;

@@ -50,7 +50,7 @@ window.Gritzo = {
     });
     const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
     if (res.status === 401 && !url.includes('/auth/')) {
-      window.location.href = '/h5/pages/reset/login';
+      window.location.href = '/app/login';
       throw new Error('Unauthorized');
     }
     return { status: res.status, ...data };
