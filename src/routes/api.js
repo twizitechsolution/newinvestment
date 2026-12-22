@@ -387,26 +387,16 @@ router.post('/recharge', requireUserApi, async (req, res) => {
     String(gw2.mch_id || '').trim() &&
     String(gw2.payin_key || '').trim()
   ) {
-    const prevAppA = await db.get("SELECT COUNT(*) AS cnt FROM deposits WHERE user_id = ? AND status = 'approved'", [
-      req.user.id,
-    ]);
-    const prevAppB = await db.get(
-      "SELECT COUNT(*) AS cnt FROM gateway_b_orders WHERE user_id = ? AND status = 'approved'",
-      [req.user.id]
-    );
-    const isFirstTimeDepositor = Number(prevAppA?.cnt || 0) === 0 && Number(prevAppB?.cnt || 0) === 0;
-    if (isFirstTimeDepositor) {
-      const pct = Math.min(100, Math.max(0, Math.round(Number(gw2.split_pct || 0))));
-      const appA = Math.max(0, Number(gw2.approved_a_count || 0));
-      const appB = Math.max(0, Number(gw2.approved_b_count || 0));
-      const totalApp = appA + appB;
-      if (pct >= 100) {
-        useGatewayB = true;
-      } else if (pct > 0) {
-        const actualBShare = totalApp > 0 ? (appB * 100) / totalApp : 0;
-        if (actualBShare < pct) {
-          useGatewayB = crypto.randomInt(0, 100) < pct;
-        }
+    const pct = Math.min(100, Math.max(0, Math.round(Number(gw2.split_pct || 0))));
+    const appA = Math.max(0, Number(gw2.approved_a_count || 0));
+    const appB = Math.max(0, Number(gw2.approved_b_count || 0));
+    const totalApp = appA + appB;
+    if (pct >= 100) {
+      useGatewayB = true;
+    } else if (pct > 0) {
+      const actualBShare = totalApp > 0 ? (appB * 100) / totalApp : 0;
+      if (actualBShare < pct) {
+        useGatewayB = crypto.randomInt(0, 100) < pct;
       }
     }
   }
