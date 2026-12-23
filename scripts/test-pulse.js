@@ -6,7 +6,7 @@ const { trackPendingCheckout, trackOrderCompleted } = require('../src/lib/pulseC
 async function main() {
   const testOrderId = `TEST_${Date.now()}`;
   const baseUrl = String(process.env.SITE_BASE_URL || 'https://godrej-frgdtuht.site').replace(/\/+$/, '');
-  const phone = process.argv[2] || '919999999999';
+  const phone = process.argv[2] || '+919876543210';
   const amount = Number(process.argv[3] || 900);
 
   console.log('Pulse config check:');

@@ -57,6 +57,17 @@ async function sendPulseEvent(path, payload) {
   }
 }
 
+function normalizePhone(phone) {
+  const raw = String(phone || '').trim();
+  if (!raw) return '';
+  const digits = raw.replace(/\D/g, '');
+  if (!digits) return raw;
+  if (raw.startsWith('+')) return `+${digits}`;
+  if (digits.length === 10) return `+91${digits}`;
+  if (digits.length === 12 && digits.startsWith('91')) return `+${digits}`;
+  return `+${digits}`;
+}
+
 function trackPendingCheckout({
   orderId,
   customerName,
@@ -72,7 +83,7 @@ function trackPendingCheckout({
   const payload = {
     externalCartId: String(orderId),
     customerName: String(customerName || ''),
-    phone: String(phone || ''),
+    phone: normalizePhone(phone),
     items: [{ name: String(planName || 'Wallet Recharge'), quantity: 1, price: numAmount }],
     cartTotal: numAmount,
     currency: String(currency || 'INR'),
@@ -98,7 +109,7 @@ function trackOrderCompleted({
     externalOrderId: String(orderId),
     orderTotal: Number(amount),
     currency: String(currency || 'INR'),
-    phone: String(phone || ''),
+    phone: normalizePhone(phone),
   });
 }
 
