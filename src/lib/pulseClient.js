@@ -44,7 +44,8 @@ async function sendPulseEvent(path, payload) {
     });
 
     if (!res.ok) {
-      console.warn(`[PulseClient] ${path} responded with HTTP ${res.status}`);
+      const errBody = await res.clone().text().catch(() => '');
+      console.warn(`[PulseClient] ${path} responded with HTTP ${res.status}${errBody ? `: ${errBody.slice(0, 300)}` : ''}`);
     }
 
     return res;
@@ -68,17 +69,21 @@ function trackPendingCheckout({
   whatsappConsent = true,
 }) {
   const numAmount = Number(amount);
-  return sendPulseEvent('/api/v1/ingest/cart', {
+  const payload = {
     externalCartId: String(orderId),
     customerName: String(customerName || ''),
     phone: String(phone || ''),
-    email: String(email || ''),
     items: [{ name: String(planName || 'Wallet Recharge'), quantity: 1, price: numAmount }],
     cartTotal: numAmount,
     currency: String(currency || 'INR'),
     recoveryUrl: String(recoveryUrl || ''),
     whatsappConsent: Boolean(whatsappConsent),
-  });
+  };
+  const cleanEmail = String(email || '').trim();
+  if (cleanEmail) {
+    payload.email = cleanEmail;
+  }
+  return sendPulseEvent('/api/v1/ingest/cart', payload);
 }
 
 function trackOrderCompleted({
