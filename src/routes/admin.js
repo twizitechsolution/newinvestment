@@ -15,6 +15,7 @@ const {
   reconcilePendingDeposits,
   reconcileRecentWatchPayDeposits,
 } = require('../services/finance');
+const { trackOrderCompleted } = require('../lib/pulseClient');
 
 const router = express.Router();
 
@@ -521,6 +522,13 @@ router.post('/deposits/:id/approve', requireAdminApi, async (req, res) => {
       const who = depositor ? `${depositor.name} (${masked})` : `User #${dep.user_id}`;
       await applyAutoReassignmentBeforeCommission(tx, dep);
       await distributeCommissions(dep.user_id, dep.amount, `Deposit ₹${dep.amount} by ${who}`, tx);
+      trackOrderCompleted({
+        cartId: dep.mch_order_no || String(dep.id),
+        orderId: dep.mch_order_no || String(dep.id),
+        amount: dep.amount,
+        currency: 'INR',
+        phone: depositor ? depositor.phone : '',
+      }).catch(() => {});
     });
   } catch (err) {
     if (err.message === 'ALREADY_PROCESSED') {

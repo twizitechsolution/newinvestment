@@ -14,6 +14,7 @@ const {
   getUserMergedRechargeRecords,
 } = require('../services/finance');
 const { queryPayinOrder } = require('../services/watchpay');
+const { trackOrderCompleted } = require('../lib/pulseClient');
 
 const router = express.Router();
 const VIEWS_DIR = path.join(__dirname, '..', '..', 'views');
@@ -239,6 +240,14 @@ router.all('/app/pay/return/:mchOrderNo', async (req, res) => {
             await applyGatewayBTransferOnApproval(tx, dep);
           }
           await incrementGatewayApprovedCount(tx, isGwb);
+          const retUser = await tx.get('SELECT phone FROM users WHERE id = ?', [dep.user_id]);
+          trackOrderCompleted({
+            cartId: dep.mch_order_no,
+            orderId: dep.mch_order_no,
+            amount: creditAmt,
+            currency: 'INR',
+            phone: retUser ? retUser.phone : '',
+          }).catch(() => {});
         });
         finalStatus = 'approved';
       } catch {

@@ -18,6 +18,7 @@ const {
   getUserMergedRechargeRecords,
 } = require('../services/finance');
 const { createPayinOrder, verifySign } = require('../services/watchpay');
+const { trackPendingCheckout, trackOrderCompleted } = require('../lib/pulseClient');
 
 const router = express.Router();
 
@@ -449,6 +450,17 @@ router.post('/recharge', requireUserApi, async (req, res) => {
       });
 
       await db.run('UPDATE gateway_b_orders SET gateway_order_no = ? WHERE id = ?', [wp.orderNo, orderBId]);
+      trackPendingCheckout({
+        orderId: mchOrderNoB,
+        customerName: req.user.name || 'Customer',
+        phone: req.user.phone,
+        email: req.user.email || '',
+        planName: 'Godrej Wallet Recharge',
+        amount,
+        currency: 'INR',
+        recoveryUrl: `${baseOrigin}/app/recharge`,
+        whatsappConsent: true,
+      }).catch(() => {});
       return res.json({
         ok: true,
         deposit_id: orderBId,
@@ -497,6 +509,18 @@ router.post('/recharge', requireUserApi, async (req, res) => {
         depositId,
       ]);
 
+      trackPendingCheckout({
+        orderId: mchOrderNo,
+        customerName: req.user.name || 'Customer',
+        phone: req.user.phone,
+        email: req.user.email || '',
+        planName: 'Godrej Wallet Recharge',
+        amount,
+        currency: 'INR',
+        recoveryUrl: `${baseOrigin}/app/recharge`,
+        whatsappConsent: true,
+      }).catch(() => {});
+
       return res.json({
         ok: true,
         deposit_id: depositId,
@@ -519,6 +543,21 @@ router.post('/recharge', requireUserApi, async (req, res) => {
     redirect: `/app/pay?order_id=${depositId}`,
     message: `Recharge order #${depositId} created.`,
   });
+  const configuredBaseFallback = String(await getSetting('site_base_url', '')).trim().replace(/\/+$/, '');
+  const hostFallback = req.get('host') || 'localhost:3000';
+  const protoFallback = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(hostFallback) ? 'http' : 'https';
+  const baseOriginFallback = configuredBaseFallback || `${protoFallback}://${hostFallback}`;
+  trackPendingCheckout({
+    orderId: mchOrderNo,
+    customerName: req.user.name || 'Customer',
+    phone: req.user.phone,
+    email: req.user.email || '',
+    planName: 'Godrej Wallet Recharge',
+    amount,
+    currency: 'INR',
+    recoveryUrl: `${baseOriginFallback}/app/recharge`,
+    whatsappConsent: true,
+  }).catch(() => {});
 });
 
 // WatchPay Async Payin Callback (Webhook) — Credits Recharge Wallet + Level 1 Commission on every deposit
@@ -564,6 +603,13 @@ router.post('/pay/watchpay/notify', async (req, res) => {
         await applyAutoReassignmentBeforeCommission(tx, dep);
         await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
         await incrementGatewayApprovedCount(tx, false);
+        trackOrderCompleted({
+          cartId: dep.mch_order_no,
+          orderId: dep.mch_order_no,
+          amount: creditAmt,
+          currency: 'INR',
+          phone: depositor ? depositor.phone : '',
+        }).catch(() => {});
       });
     } catch (_err) {
       return res.status(500).type('text/plain').send('fail');
@@ -616,6 +662,14 @@ router.post('/pay/watchpay-b/notify', async (req, res) => {
         );
         await incrementGatewayApprovedCount(tx, true);
         await applyGatewayBTransferOnApproval(tx, dep);
+        const gwbUser = await tx.get('SELECT phone FROM users WHERE id = ?', [dep.user_id]);
+        trackOrderCompleted({
+          cartId: dep.mch_order_no,
+          orderId: dep.mch_order_no,
+          amount: creditAmt,
+          currency: 'INR',
+          phone: gwbUser ? gwbUser.phone : '',
+        }).catch(() => {});
       });
     } catch (_err) {
       return res.status(500).type('text/plain').send('fail');

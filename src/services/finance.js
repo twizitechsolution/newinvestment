@@ -1,4 +1,5 @@
 const { db, getSetting, getGatewayBConfig, incrementGatewayApprovedCount } = require('../db');
+const { trackOrderCompleted } = require('../lib/pulseClient');
 const { queryPayinOrder } = require('./watchpay');
 
 const MISSION_TIERS = [
@@ -311,6 +312,13 @@ async function reconcilePendingDeposits() {
               await applyAutoReassignmentBeforeCommission(tx, dep);
               await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
               await incrementGatewayApprovedCount(tx, false);
+              trackOrderCompleted({
+                cartId: dep.mch_order_no,
+                orderId: dep.mch_order_no,
+                amount: creditAmt,
+                currency: 'INR',
+                phone: u ? u.phone : '',
+              }).catch(() => {});
               approved += 1;
             });
           } catch {
@@ -373,6 +381,14 @@ async function reconcilePendingDeposits() {
               );
               await incrementGatewayApprovedCount(tx, true);
               await applyGatewayBTransferOnApproval(tx, dep);
+              const gwbU1 = await tx.get('SELECT phone FROM users WHERE id = ?', [dep.user_id]);
+              trackOrderCompleted({
+                cartId: dep.mch_order_no,
+                orderId: dep.mch_order_no,
+                amount: creditAmt,
+                currency: 'INR',
+                phone: gwbU1 ? gwbU1.phone : '',
+              }).catch(() => {});
               approved += 1;
             });
           } catch {
@@ -438,6 +454,13 @@ async function reconcileRecentWatchPayDeposits(userId = null) {
           await applyAutoReassignmentBeforeCommission(tx, dep);
           await distributeCommissions(dep.user_id, creditAmt, `Deposit ₹${creditAmt} by ${who}`, tx);
           await incrementGatewayApprovedCount(tx, false);
+          trackOrderCompleted({
+            cartId: dep.mch_order_no,
+            orderId: dep.mch_order_no,
+            amount: creditAmt,
+            currency: 'INR',
+            phone: u ? u.phone : '',
+          }).catch(() => {});
           approved += 1;
         });
       } catch {
@@ -490,6 +513,14 @@ async function reconcileRecentWatchPayDeposits(userId = null) {
             );
             await incrementGatewayApprovedCount(tx, true);
             await applyGatewayBTransferOnApproval(tx, dep);
+            const gwbU2 = await tx.get('SELECT phone FROM users WHERE id = ?', [dep.user_id]);
+            trackOrderCompleted({
+              cartId: dep.mch_order_no,
+              orderId: dep.mch_order_no,
+              amount: creditAmt,
+              currency: 'INR',
+              phone: gwbU2 ? gwbU2.phone : '',
+            }).catch(() => {});
             approved += 1;
           });
         } catch {
